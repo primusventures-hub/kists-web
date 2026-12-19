@@ -136,6 +136,31 @@ const MAIL_I18N = {
     errConfig: "Las variables de entorno de correo no están configuradas en Vercel.",
     errSend: "Ocurrió un error al enviar el correo. Inténtelo nuevamente.",
     errServer: "Ocurrió un error interno en el servidor."
+  },
+  fr: {
+    subjectPrefix: "KISTS Demande",
+    heading: "Demande via le site officiel du KISTS",
+    subHeading: "과학기술전략연구원 (KISTS) 웹사이트 문의",
+    defaultTopic: "Partenariats et autres propositions",
+    name: "Nom complet",
+    nameSub: "성함",
+    org: "Organisation",
+    orgSub: "소속",
+    email: "E-mail",
+    emailSub: "이메일",
+    topic: "Domaine de demande",
+    topicSub: "문의 분야",
+    langLabel: "Langue",
+    langSub: "언어",
+    consent: "Consentement",
+    consentYes: "Accepté",
+    msgLabel: "Message",
+    errRequired: "Veuillez renseigner votre nom, votre organisation, une adresse e-mail valide et votre message.",
+    errConsent: "Veuillez accepter la collecte et l’utilisation de vos données personnelles.",
+    errLength: "Veuillez limiter votre message à 4 000 caractères.",
+    errConfig: "Les variables d’environnement d’envoi d’e-mails ne sont pas configurées sur Vercel.",
+    errSend: "Une erreur est survenue lors de l’envoi de l’e-mail. Veuillez réessayer.",
+    errServer: "Une erreur interne du serveur est survenue."
   }
 };
 

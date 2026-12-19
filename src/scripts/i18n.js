@@ -1,4 +1,4 @@
-const SUPPORTED_LANGS = ["en", "ko", "ja", "zh", "es"];
+const SUPPORTED_LANGS = ["en", "ko", "ja", "zh", "es", "fr"];
 const DEFAULT_LANG = "en";
 const STORAGE_KEY = "kists_lang";
 
@@ -80,6 +80,21 @@ const FALLBACK_MESSAGES = {
     "grants.deadline": "Fecha límite",
     "grants.cta": "Solicitar asesoría →",
     "grants.empty": "No hay programas que coincidan con los filtros seleccionados."
+  },
+  fr: {
+    "form.required": "Veuillez remplir tous les champs obligatoires (*).",
+    "form.consent": "Veuillez accepter la collecte et l’utilisation de vos données personnelles.",
+    "form.sending": "Envoi de votre demande en cours...",
+    "form.success": "Votre demande a bien été reçue. Nous l’examinerons et vous répondrons rapidement.",
+    "form.offline": "Le point de terminaison /api/contact est inactif sur un serveur statique local. Il s’active automatiquement après le déploiement sur Vercel avec RESEND_API_KEY.",
+    "form.error": "Échec de l’envoi. Veuillez réessayer dans un instant.",
+    "form.network": "Veuillez vérifier votre connexion réseau ou l’état du serveur.",
+    "pdf.missing.title": "PDF institutionnel indisponible",
+    "pdf.missing.body": "{fileName} n’est pas encore disponible à cet emplacement. Veuillez demander la dernière version via l’adresse e-mail de contact ou le formulaire ci-dessous.",
+    "grants.fit": "Adéquation",
+    "grants.deadline": "Échéance",
+    "grants.cta": "Demander un conseil →",
+    "grants.empty": "Aucun programme ne correspond aux filtres sélectionnés."
   }
 };
 
