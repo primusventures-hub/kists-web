@@ -25,14 +25,32 @@
     <section id="adm-auth-box" class="adm-card adm-auth-card">
       <h2>관리자 인증 (Administrator Sign-In)</h2>
       <p class="adm-muted">
-        Vercel 환경변수 <code>ADMIN_PASSWORD</code> 및 <code>GITHUB_TOKEN</code>이 설정되면 변경 사항이 GitHub에 자동 커밋·배포됩니다.
-        설정 전에도 <strong>로컬 프리뷰 모드</strong>로 15년 루틴·통계·32개 협력 트랙을 즉시 테스트할 수 있습니다.
+        관리자 비밀번호는 백엔드에서 직접 설정·변경·이메일 인증 초기화할 수 있습니다.
+        Vercel에 <code>GITHUB_TOKEN</code>(저장용)과 <code>RESEND_API_KEY</code>(이메일 인증용)가 연결되어 있으면 즉시 영구 반영됩니다.
       </p>
       <form id="adm-login-form" class="adm-login-form">
-        <input type="password" id="adm-password" placeholder="ADMIN_PASSWORD 입력" autocomplete="current-password" />
+        <input type="password" id="adm-password" placeholder="관리자 비밀번호 입력" autocomplete="current-password" />
         <button type="submit" class="adm-btn adm-btn-primary">관리자 로그인</button>
         <button type="button" id="adm-preview-enter" class="adm-btn adm-btn-secondary">로컬 프리뷰 모드로 열기</button>
       </form>
+      <div style="margin-top:12px;">
+        <button type="button" id="adm-reset-toggle" class="adm-btn adm-btn-ghost" style="font-size:0.84rem;padding:6px 10px;">비밀번호 최초 설정 / 초기화 (이메일 인증) ▾</button>
+      </div>
+      <div id="adm-reset-box" class="adm-box" style="margin-top:12px;" hidden>
+        <p class="adm-muted" style="margin-bottom:10px;">
+          등록된 관리자 이메일(<strong id="adm-reset-email-hint">확인 중</strong>)로 6자리 인증코드를 발송해 비밀번호를 새로 설정하거나 초기화합니다.
+        </p>
+        <div class="adm-btn-row" style="margin-bottom:10px;">
+          <button type="button" id="adm-send-reset-code" class="adm-btn adm-btn-secondary">인증코드 발송</button>
+        </div>
+        <form id="adm-reset-form" style="display:grid;gap:8px;" hidden>
+          <input type="text" id="adm-reset-code" placeholder="이메일로 받은 6자리 인증코드" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+          <input type="password" id="adm-reset-new-pw" placeholder="새 비밀번호 (최소 8자)" autocomplete="new-password" />
+          <input type="password" id="adm-reset-new-pw2" placeholder="새 비밀번호 확인" autocomplete="new-password" />
+          <button type="submit" class="adm-btn adm-btn-primary">비밀번호 설정/초기화 완료</button>
+        </form>
+        <p id="adm-reset-msg" class="adm-status"></p>
+      </div>
       <p id="adm-auth-msg" class="adm-status"></p>
     </section>
 
@@ -44,6 +62,7 @@
         <button type="button" class="adm-tab" data-tab="stats">15년 추적 통계 &amp; 트렌드</button>
         <button type="button" class="adm-tab" data-tab="partners">조직·32개 협력 R&amp;D 트랙</button>
         <button type="button" class="adm-tab" data-tab="logs">이메일 송수신 &amp; UX 변경 로그</button>
+        <button type="button" class="adm-tab" data-tab="security">보안 · 비밀번호</button>
       </nav>
 
       <div id="adm-toast" class="adm-toast" role="status" aria-live="polite" hidden></div>
@@ -225,6 +244,48 @@
                 </thead>
                 <tbody></tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: Security & Password Management -->
+      <section class="adm-panel" data-panel="security">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>관리자 비밀번호 설정 · 변경 · 초기화</h2>
+              <p class="adm-muted">비밀번호는 솔트 기반 <code>scrypt</code> 해시로만 저장되며(평문 저장 없음), 변경·초기화 시 기존 로그인 토큰은 즉시 만료됩니다.</p>
+            </div>
+            <span id="sec-mode-badge" class="adm-pill">상태 확인 중</span>
+          </div>
+
+          <div class="adm-grid-2">
+            <div class="adm-box">
+              <h3>비밀번호 변경</h3>
+              <form id="sec-change-form" style="display:grid;gap:10px;">
+                <label class="adm-field"><span>현재 비밀번호</span><input type="password" id="sec-cur-pw" required autocomplete="current-password" /></label>
+                <label class="adm-field"><span>새 비밀번호 (최소 8자)</span><input type="password" id="sec-new-pw" required minlength="8" autocomplete="new-password" /></label>
+                <label class="adm-field"><span>새 비밀번호 확인</span><input type="password" id="sec-new-pw2" required minlength="8" autocomplete="new-password" /></label>
+                <button type="submit" class="adm-btn adm-btn-primary">비밀번호 변경 저장</button>
+              </form>
+              <p id="sec-change-msg" class="adm-status"></p>
+            </div>
+
+            <div class="adm-box">
+              <h3>비밀번호 초기화 · 연결 상태</h3>
+              <ul id="sec-status-list" style="margin:0 0 14px;padding-left:18px;font-size:0.9rem;line-height:1.7;">
+                <li>현재 인증 소스: 확인 중</li>
+                <li>GitHub 영구 저장(<code>GITHUB_TOKEN</code>): 확인 중</li>
+                <li>이메일 인증 초기화(<code>RESEND_API_KEY</code>): 확인 중</li>
+              </ul>
+              <div class="adm-btn-row" style="flex-wrap:wrap;gap:8px;">
+                <button type="button" id="sec-reset-env-btn" class="adm-btn adm-btn-secondary">Vercel 환경변수 기본값으로 되돌리기</button>
+              </div>
+              <p class="adm-muted" style="margin-top:10px;font-size:0.84rem;">
+                비밀번호를 잊어버린 경우 로그아웃 후 로그인 화면의 <strong>‘비밀번호 최초 설정 / 초기화 (이메일 인증)’</strong>에서 등록 이메일 6자리 코드로 즉시 재설정할 수 있습니다.
+              </p>
+              <p id="sec-reset-msg" class="adm-status"></p>
             </div>
           </div>
         </div>

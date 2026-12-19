@@ -1,8 +1,10 @@
-// KISTS Admin Console Controller (15-Year Routine, Hero CMS, Longitudinal Stats, 32 Partner Tracks & Audit Logs)
+// KISTS Admin Console Controller (15-Year Routine, Hero CMS, Longitudinal Stats, 32 Partner Tracks, Audit Logs & Security)
 
 const TOKEN_KEY = "kists_admin_token";
 
 let authToken = sessionStorage.getItem(TOKEN_KEY) || "";
+let resetChallengeToken = "";
+let authStatus = null;
 let isPreviewMode = false;
 let siteConfig = null;
 let statsData = null;
@@ -22,6 +24,22 @@ function showToast(msg, isError = false) {
   showToast._t = setTimeout(() => { el.hidden = true; }, 4200);
 }
 
+async function fetchAuthStatus() {
+  try {
+    const res = await fetch("/api/admin-auth", {
+      headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
+    });
+    if (res.ok) {
+      authStatus = await res.json();
+      renderSecurityTab();
+      return authStatus;
+    }
+  } catch (_) {}
+  authStatus = null;
+  renderSecurityTab();
+  return null;
+}
+
 async function fetchStaticData() {
   const [c, s, e, t, a] = await Promise.all([
     fetch("../assets/data/site-config.json", { cache: "no-store" }).then((r) => r.json()),
@@ -38,7 +56,7 @@ async function fetchStaticData() {
 }
 
 async function loadAllData() {
-  await fetchStaticData();
+  await Promise.all([fetchStaticData(), fetchAuthStatus()]);
   if (authToken && !isPreviewMode) {
     try {
       const res = await fetch("/api/admin-sync", {
@@ -70,6 +88,46 @@ function renderAll() {
   renderStatsTab();
   renderPartnersTab();
   renderLogsTab();
+  renderSecurityTab();
+}
+
+function renderSecurityTab() {
+  const emailHint = $("adm-reset-email-hint");
+  if (emailHint) {
+    emailHint.textContent = authStatus?.resetEmailMasked || "미설정 (RESEND_API_KEY / CONTACT_TO_EMAIL 필요)";
+  }
+
+  const badge = $("sec-mode-badge");
+  const list = $("sec-status-list");
+  const resetEnvBtn = $("sec-reset-env-btn");
+  if (!badge || !list) return;
+
+  if (!authStatus) {
+    badge.textContent = "로컬 정적 서버";
+    list.innerHTML = `
+      <li>현재 인증 소스: 로컬 프리뷰 모드</li>
+      <li>GitHub 영구 저장(<code>GITHUB_TOKEN</code>): 배포 후 활성화</li>
+      <li>이메일 인증 초기화(<code>RESEND_API_KEY</code>): 배포 후 활성화</li>
+    `;
+    if (resetEnvBtn) resetEnvBtn.disabled = true;
+    return;
+  }
+
+  const sourceLabel = authStatus.usingCustomPassword
+    ? `백엔드 커스텀 해시 (변경 시각: ${String(authStatus.passwordUpdatedAt || "").slice(0, 19).replace("T", " ") || "-"})`
+    : authStatus.hasEnvPassword
+      ? "Vercel 환경변수 (ADMIN_PASSWORD)"
+      : "미설정";
+
+  badge.textContent = authStatus.usingCustomPassword ? "Custom scrypt Active" : authStatus.hasEnvPassword ? "Env Default Active" : "Not Configured";
+  list.innerHTML = `
+    <li>현재 인증 소스: <strong>${escapeHtml(sourceLabel)}</strong></li>
+    <li>GitHub 영구 저장(<code>GITHUB_TOKEN</code>): <strong>${authStatus.githubPersistence ? "연결됨" : "미설정"}</strong></li>
+    <li>이메일 인증 초기화(<code>RESEND_API_KEY</code>): <strong>${authStatus.emailResetAvailable ? `가능 (${escapeHtml(authStatus.resetEmailMasked)})` : "미설정"}</strong></li>
+  `;
+  if (resetEnvBtn) {
+    resetEnvBtn.disabled = !(authStatus.usingCustomPassword && authStatus.hasEnvPassword && authStatus.githubPersistence && !isPreviewMode);
+  }
 }
 
 function renderRoutineTab() {
@@ -285,7 +343,7 @@ $("adm-login-form")?.addEventListener("submit", async (e) => {
     const res = await fetch("/api/admin-auth", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password })
+      body: JSON.stringify({ action: "login", password })
     });
     const data = await res.json();
     if (res.ok && data.ok && data.token) {
@@ -298,6 +356,166 @@ $("adm-login-form")?.addEventListener("submit", async (e) => {
     }
   } catch (_) {
     $("adm-auth-msg").textContent = "로컬 정적 서버에서는 /api/admin-auth가 비활성입니다. '로컬 프리뷰 모드로 열기'를 사용해 주세요.";
+  }
+});
+
+// Toggle email reset / initial password setup panel
+$("adm-reset-toggle")?.addEventListener("click", () => {
+  const box = $("adm-reset-box");
+  if (!box) return;
+  box.hidden = !box.hidden;
+  if (!box.hidden) fetchAuthStatus();
+});
+
+$("adm-send-reset-code")?.addEventListener("click", async () => {
+  const msg = $("adm-reset-msg");
+  msg.textContent = "인증코드 발송 중...";
+  try {
+    const res = await fetch("/api/admin-auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "request-reset" })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok && data.challengeToken) {
+      resetChallengeToken = data.challengeToken;
+      $("adm-reset-form").hidden = false;
+      msg.textContent = `${data.emailMasked}로 6자리 인증코드를 발송했습니다 (${data.expiresInMinutes}분 유효).`;
+    } else {
+      msg.textContent = data.error || "인증코드 발송에 실패했습니다.";
+    }
+  } catch (_) {
+    msg.textContent = "배포 서버(/api/admin-auth)에 연결할 수 없습니다.";
+  }
+});
+
+$("adm-reset-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("adm-reset-msg");
+  const code = $("adm-reset-code").value.trim();
+  const newPassword = $("adm-reset-new-pw").value;
+  const newPassword2 = $("adm-reset-new-pw2").value;
+
+  if (newPassword.length < 8) {
+    msg.textContent = "비밀번호는 최소 8자 이상이어야 합니다.";
+    return;
+  }
+  if (newPassword !== newPassword2) {
+    msg.textContent = "새 비밀번호 확인이 일치하지 않습니다.";
+    return;
+  }
+
+  msg.textContent = "비밀번호 저장 중...";
+  try {
+    const res = await fetch("/api/admin-auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "confirm-reset",
+        challengeToken: resetChallengeToken,
+        code,
+        newPassword
+      })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok && data.token) {
+      authToken = data.token;
+      isPreviewMode = false;
+      resetChallengeToken = "";
+      sessionStorage.setItem(TOKEN_KEY, authToken);
+      $("adm-reset-form").reset();
+      $("adm-reset-form").hidden = true;
+      enterApp();
+      showToast("비밀번호가 설정/초기화되었습니다.");
+    } else {
+      msg.textContent = data.error || "비밀번호 초기화 실패";
+    }
+  } catch (_) {
+    msg.textContent = "네트워크 오류로 처리하지 못했습니다.";
+  }
+});
+
+$("sec-change-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("sec-change-msg");
+  if (!authToken || isPreviewMode) {
+    msg.textContent = "로컬 프리뷰 모드에서는 비밀번호를 변경할 수 없습니다.";
+    return;
+  }
+  const currentPassword = $("sec-cur-pw").value;
+  const newPassword = $("sec-new-pw").value;
+  const newPassword2 = $("sec-new-pw2").value;
+
+  if (newPassword.length < 8) {
+    msg.textContent = "새 비밀번호는 최소 8자 이상이어야 합니다.";
+    return;
+  }
+  if (newPassword !== newPassword2) {
+    msg.textContent = "새 비밀번호 확인이 일치하지 않습니다.";
+    return;
+  }
+
+  msg.textContent = "비밀번호 변경 중...";
+  try {
+    const res = await fetch("/api/admin-auth", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authToken}`
+      },
+      body: JSON.stringify({
+        action: "change-password",
+        currentPassword,
+        newPassword
+      })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok && data.token) {
+      authToken = data.token;
+      sessionStorage.setItem(TOKEN_KEY, authToken);
+      $("sec-change-form").reset();
+      msg.textContent = "비밀번호가 변경되었습니다. 기존 세션 토큰은 즉시 만료되었습니다.";
+      showToast("비밀번호 변경 완료");
+      await fetchAuthStatus();
+    } else {
+      msg.textContent = data.error || "비밀번호 변경 실패";
+    }
+  } catch (_) {
+    msg.textContent = "네트워크 오류로 변경하지 못했습니다.";
+  }
+});
+
+$("sec-reset-env-btn")?.addEventListener("click", async () => {
+  const msg = $("sec-reset-msg");
+  if (!authToken || isPreviewMode) {
+    msg.textContent = "관리자 로그인 후 사용할 수 있습니다.";
+    return;
+  }
+  if (!window.confirm("커스텀 비밀번호를 제거하고 Vercel 환경변수 ADMIN_PASSWORD로 되돌리시겠습니까?")) {
+    return;
+  }
+  msg.textContent = "초기화 중...";
+  try {
+    const res = await fetch("/api/admin-auth", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authToken}`
+      },
+      body: JSON.stringify({ action: "reset-to-env" })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok && data.token) {
+      authToken = data.token;
+      sessionStorage.setItem(TOKEN_KEY, authToken);
+      msg.textContent = "Vercel 환경변수 기본값으로 복원되었습니다.";
+      showToast("비밀번호 초기화 완료");
+      await fetchAuthStatus();
+    } else {
+      msg.textContent = data.error || "초기화 실패";
+    }
+  } catch (_) {
+    msg.textContent = "네트워크 오류로 초기화하지 못했습니다.";
   }
 });
 
@@ -385,21 +603,16 @@ $("save-eco-btn")?.addEventListener("click", () => {
 
 // Initial session check
 (async () => {
-  try {
-    const res = await fetch("/api/admin-auth", {
-      headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
-    });
-    if (res.ok) {
-      const st = await res.json();
-      if (st.authenticated) {
-        enterApp();
-        return;
-      }
-      $("adm-mode-pill").textContent = st.configured ? "Admin Auth Ready" : "Set ADMIN_PASSWORD on Vercel";
-    } else {
-      $("adm-mode-pill").textContent = "Local Preview Ready";
-    }
-  } catch (_) {
+  const st = await fetchAuthStatus();
+  if (st?.authenticated) {
+    enterApp();
+    return;
+  }
+  if (st) {
+    $("adm-mode-pill").textContent = st.configured
+      ? (st.usingCustomPassword ? "Admin Ready (Custom)" : "Admin Auth Ready")
+      : (st.emailResetAvailable ? "Setup Password via Email" : "Set ADMIN_PASSWORD / GITHUB_TOKEN");
+  } else {
     $("adm-mode-pill").textContent = "Local Preview Ready";
   }
 })();

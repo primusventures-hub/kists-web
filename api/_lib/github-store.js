@@ -1,15 +1,71 @@
-// Shared Admin Auth (HMAC-SHA256) & GitHub Contents API Persistence Store
+// Shared Admin Auth (HMAC-SHA256 / scrypt) & GitHub Contents API Persistence Store
 import crypto from "node:crypto";
 
 const DEFAULT_REPO = "primusventures-hub/kists-web";
 const DEFAULT_BRANCH = "main";
+export const AUTH_STORE_PATH = "private/admin-auth.json";
 
 export function getAdminSecret() {
   return process.env.ADMIN_PASSWORD || "";
 }
 
-export function signToken(payloadObj) {
+export function getTokenSecret() {
+  return (
+    process.env.ADMIN_TOKEN_SECRET ||
+    process.env.ADMIN_PASSWORD ||
+    process.env.RESEND_API_KEY ||
+    ""
+  );
+}
+
+export function hasEmailResetConfig() {
+  return Boolean(process.env.RESEND_API_KEY && (process.env.CONTACT_TO_EMAIL || process.env.ADMIN_EMAIL));
+}
+
+export function getResetRecipientEmail() {
+  return (process.env.ADMIN_EMAIL || process.env.CONTACT_TO_EMAIL || "").trim();
+}
+
+export function maskEmail(email) {
+  if (!email || !email.includes("@")) return "";
+  const [local, domain] = email.split("@");
+  const visible = local.length <= 2 ? local.slice(0, 1) : local.slice(0, 2);
+  return `${visible}${"*".repeat(Math.max(local.length - visible.length, 3))}@${domain}`;
+}
+
+export function hashPasswordScrypt(password) {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const hash = crypto.scryptSync(String(password), salt, 64).toString("hex");
+  return {
+    algo: "scrypt",
+    salt,
+    hash,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+export function verifyPasswordScrypt(password, record) {
+  if (!record || record.algo !== "scrypt" || !record.salt || !record.hash) return false;
+  try {
+    const derived = crypto.scryptSync(String(password), record.salt, 64);
+    const expected = Buffer.from(record.hash, "hex");
+    if (derived.length !== expected.length) return false;
+    return crypto.timingSafeEqual(derived, expected);
+  } catch {
+    return false;
+  }
+}
+
+export function verifyEnvPassword(password) {
   const secret = getAdminSecret();
+  if (!secret) return false;
+  const a = crypto.createHash("sha256").update(String(password)).digest();
+  const b = crypto.createHash("sha256").update(secret).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+export function signToken(payloadObj) {
+  const secret = getTokenSecret();
   if (!secret) return null;
   const payload = Buffer.from(JSON.stringify(payloadObj)).toString("base64url");
   const sig = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
@@ -17,7 +73,7 @@ export function signToken(payloadObj) {
 }
 
 export function verifyToken(token) {
-  const secret = getAdminSecret();
+  const secret = getTokenSecret();
   if (!secret || !token || typeof token !== "string") return null;
   const parts = token.split(".");
   if (parts.length !== 2) return null;
@@ -99,6 +155,20 @@ export async function writeRepoJson(filePath, dataObj, commitMessage) {
   }
   const out = await res.json();
   return { persisted: true, commitSha: out.commit?.sha || null };
+}
+
+export async function readAuthStore() {
+  if (!hasGitHubPersistence()) return null;
+  try {
+    const record = await readRepoJson(AUTH_STORE_PATH);
+    return record?.data || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function writeAuthStore(authObj, commitMessage) {
+  return await writeRepoJson(AUTH_STORE_PATH, authObj, commitMessage);
 }
 
 export async function appendAuditLog(kind, entry) {
