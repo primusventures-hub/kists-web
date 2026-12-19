@@ -239,7 +239,10 @@ document.addEventListener("DOMContentLoaded", () => {
       topic: String(fd.get("topic") || "").trim(),
       message: String(fd.get("message") || "").trim(),
       website: String(fd.get("website") || "").trim(),
-      privacyConsent: fd.get("privacyConsent") === "on"
+      privacyConsent: fd.get("privacyConsent") === "on",
+      lang: (window.kistsI18n && typeof window.kistsI18n.getLang === "function")
+        ? window.kistsI18n.getLang()
+        : (document.documentElement.lang || "en")
     };
 
     if (!payload.name || !payload.organization || !payload.email || !payload.message) {
