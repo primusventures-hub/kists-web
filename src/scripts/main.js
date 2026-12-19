@@ -1,4 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const tr = (key, vars = {}, fallback = "") => {
+    if (window.kistsI18n && typeof window.kistsI18n.t === "function") {
+      const val = window.kistsI18n.t(key, vars);
+      if (val && val !== key) return val;
+    }
+    return fallback || key;
+  };
+
   // 0. Mobile navigation toggle
   const navToggle = document.getElementById("nav-toggle");
   const primaryNav = document.getElementById("primary-nav");
@@ -164,11 +172,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 6. Brochure PDF availability check & graceful missing-file guidance
+  // 6. Brochure PDF availability check & localized missing-file guidance
   document.querySelectorAll("[data-brochure-link]").forEach((link) => {
     link.addEventListener("click", async (e) => {
       const href = link.getAttribute("href");
-      const fileName = link.dataset.brochureName || "기관소개서 PDF";
+      const fileName = link.dataset.brochureName || "Institute Profile PDF";
       if (!href) return;
       e.preventDefault();
       try {
@@ -181,20 +189,43 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
       } catch (_) {
-        // Fallback to modal guidance below
+        // Fallback to localized modal guidance below
       }
       openModal(
-        "기관소개서 PDF 준비 중",
-        `${fileName} 파일이 아직 배포 경로에 배치되지 않았습니다. 최신 기관소개서 사본은 하단 Contact 이메일 또는 문의 폼으로 요청하시거나, 관리자 배포 체크리스트(docs/LAUNCH_CHECKLIST.md)에 따라 assets/docs/ 폴더에 파일을 배치해 주세요.`,
+        tr("pdf.missing.title", {}, "Institute Profile PDF Unavailable"),
+        tr(
+          "pdf.missing.body",
+          { fileName },
+          `${fileName} is not yet available at this deployment path. Please request the latest copy via the contact email or advisory inquiry form below.`
+        ),
         link
       );
     });
   });
 
-  // 7. Contact form submission (Vercel Serverless /api/contact + Resend)
+  // 7. Contact form submission (Vercel Serverless /api/contact + Resend) with full i18n status updates
   const contactForm = document.getElementById("contact-form");
   const contactSubmit = document.getElementById("contact-submit");
   const contactStatus = document.getElementById("contact-status");
+
+  const setStatus = (key, state, customText = "") => {
+    if (!contactStatus) return;
+    contactStatus.dataset.state = state;
+    if (key) {
+      contactStatus.dataset.msgKey = key;
+      contactStatus.textContent = tr(key, {}, customText);
+    } else {
+      delete contactStatus.dataset.msgKey;
+      contactStatus.textContent = customText;
+    }
+  };
+
+  window.addEventListener("kists:langchange", () => {
+    const key = contactStatus?.dataset.msgKey;
+    if (key && contactStatus) {
+      contactStatus.textContent = tr(key);
+    }
+  });
 
   contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -212,19 +243,16 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     if (!payload.name || !payload.organization || !payload.email || !payload.message) {
-      contactStatus.textContent = "필수 항목(*)을 모두 입력해 주세요.";
-      contactStatus.dataset.state = "error";
+      setStatus("form.required", "error", "Please complete all required fields (*).");
       return;
     }
     if (!payload.privacyConsent) {
-      contactStatus.textContent = "개인정보 수집·이용에 동의해 주세요.";
-      contactStatus.dataset.state = "error";
+      setStatus("form.consent", "error", "Please agree to the collection and use of personal information.");
       return;
     }
 
     contactSubmit.disabled = true;
-    contactStatus.textContent = "전송 중입니다...";
-    contactStatus.dataset.state = "pending";
+    setStatus("form.sending", "pending", "Submitting your inquiry...");
 
     try {
       const res = await fetch("/api/contact", {
@@ -235,19 +263,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const contentType = res.headers.get("content-type") || "";
       const data = contentType.includes("application/json") ? await res.json() : {};
       if (res.ok && data.ok) {
-        contactStatus.textContent = "문의가 정상 접수되었습니다. 검토 후 회신드리겠습니다.";
-        contactStatus.dataset.state = "success";
+        setStatus("form.success", "success", "Your inquiry has been received. We will review and respond shortly.");
         contactForm.reset();
       } else if (res.status === 404 || res.status === 501) {
-        contactStatus.textContent = "로컬 정적 서버에서는 /api/contact가 비활성 상태입니다. Vercel 배포 및 RESEND_API_KEY 설정 후 자동 활성화됩니다.";
-        contactStatus.dataset.state = "error";
+        setStatus(
+          "form.offline",
+          "error",
+          "The /api/contact endpoint is inactive on a local static server. It activates automatically after Vercel deployment with RESEND_API_KEY configured."
+        );
       } else {
-        contactStatus.textContent = data.error || "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.";
-        contactStatus.dataset.state = "error";
+        setStatus("form.error", "error", data.error || "Submission failed. Please try again shortly.");
       }
     } catch (_) {
-      contactStatus.textContent = "네트워크 또는 배포 서버 연결을 확인해 주세요.";
-      contactStatus.dataset.state = "error";
+      setStatus("form.network", "error", "Please check your network connection or server status.");
     } finally {
       contactSubmit.disabled = false;
     }

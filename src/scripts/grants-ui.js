@@ -1,3 +1,5 @@
+import { t } from "./i18n.js";
+
 const escapeHtml = (value) =>
   String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -29,6 +31,11 @@ export async function initGrantsSection() {
     const ag = agencySel?.value || "all";
     const tr = trackSel?.value || "all";
     const kw = (keywordInput?.value || "").trim().toLowerCase();
+    const fitLabel = t("grants.fit");
+    const deadlineLabel = t("grants.deadline");
+    const ctaLabel = t("grants.cta");
+    const emptyLabel = t("grants.empty");
+
     const filtered = items.filter((i) => {
       const agencyOk = ag === "all" || i.agency === ag;
       const trackOk = tr === "all" || i.track === tr;
@@ -43,19 +50,20 @@ export async function initGrantsSection() {
         <article class="card">
           <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;align-items:center;">
             <span class="tag" style="margin-bottom:0;">${escapeHtml(i.agency)} · ${escapeHtml(i.track)}</span>
-            <strong style="color:var(--ists-navy);font-size:0.84rem;">적합도 ${escapeHtml(score)}</strong>
+            <strong style="color:var(--ists-navy);font-size:0.84rem;">${escapeHtml(fitLabel)} ${escapeHtml(score)}</strong>
           </div>
           <h3>${escapeHtml(i.title)}</h3>
-          <p style="margin-top:8px;font-size:0.86rem;">마감: ${escapeHtml(i.deadline)}</p>
+          <p style="margin-top:8px;font-size:0.86rem;">${escapeHtml(deadlineLabel)}: ${escapeHtml(i.deadline)}</p>
           <div class="score-bar" aria-hidden="true"><div class="score-bar-fill" style="width:${score}%;"></div></div>
-          <a href="${escapeHtml(targetUrl)}" style="display:inline-block;margin-top:14px;color:var(--ists-blue);font-weight:700;font-size:0.87rem;text-decoration:none;">공고·자문 검토 요청 →</a>
+          <a href="${escapeHtml(targetUrl)}" style="display:inline-block;margin-top:14px;color:var(--ists-blue);font-weight:700;font-size:0.87rem;text-decoration:none;">${escapeHtml(ctaLabel)}</a>
         </article>
       `;
-    }).join("") || `<p class="section-desc">선택한 조건에 맞는 과제가 없습니다.</p>`;
+    }).join("") || `<p class="section-desc">${escapeHtml(emptyLabel)}</p>`;
   };
 
   agencySel?.addEventListener("change", render);
   trackSel?.addEventListener("change", render);
   keywordInput?.addEventListener("input", render);
+  window.addEventListener("kists:langchange", render);
   render();
 }
