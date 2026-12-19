@@ -61,6 +61,28 @@ body {
   transition: background 0.2s;
 }
 .btn-nav:hover { background: var(--ists-blue); }
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--ists-surface);
+  border: 1px solid var(--ists-border);
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--ists-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.lang-btn:hover { color: var(--ists-navy); }
+.lang-btn.active { background: var(--ists-navy); color: #fff; }
 .nav-toggle {
   display: none;
   background: none;
