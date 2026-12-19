@@ -461,6 +461,70 @@ export const DOMAIN_PAGES = [
   }
 ];
 
+
+const DOMAIN_HERO_I18N = {
+  "physical-ai": {
+    ja: { title: "フィジカルAI・産業用ロボティクスおよび自律モビリティ", tagline: "自律システム。現場実証と工学データで検証します。", lead: "KISTSはTRL/MRL実証検証、安全規格適合（ISO・KOLAS）、国家・企業R&Dロードマップ設計を通じて、研究室のロボティクス技術を産業現場へ実装します。" },
+    zh: { title: "具身智能、工业机器人与自主出行", tagline: "自主系统，以工程实证与现场数据验证。", lead: "KISTS通过TRL/MRL现场验证、安全认证对齐（ISO/KOLAS）及国家研发路线图规划，推动机器人技术从实验室走向工业规模部署。" },
+    es: { title: "IA Física, Robótica Industrial y Movilidad Autónoma", tagline: "Sistemas autónomos validados en entornos reales.", lead: "KISTS conecta los avances de laboratorio con el despliegue industrial mediante verificación TRL/MRL, alineación de seguridad y hojas de ruta nacionales de I+D." },
+    fr: { title: "IA Physique, Robotique Industrielle & Mobilité Autonome", tagline: "Systèmes autonomes validés sur le terrain.", lead: "Le KISTS relie la recherche robotique au déploiement industriel via la validation TRL/MRL, la conformité sécurité et les feuilles de route R&D nationales." }
+  },
+  "ai-bio": {
+    ja: { title: "AI × バイオ拠点および自律実験室(SDL)", tagline: "自律実験室(SDL)で創薬・生命科学研究を加速します。", lead: "バイオ基盤モデルデータ拠点、自動化湿式ラボ(SDL)、病院・研究機関の連携R&Dガバナンスを設計します。" },
+    zh: { title: "AI × 生物枢纽与自主实验室(SDL)", tagline: "以闭环自动化实验加速新药与生命科学发现。", lead: "规划生物基础模型数据枢纽、自动化湿实验室(SDL)及医院-院所-药企协同研发治理体系。" },
+    es: { title: "Hubs IA × Bio y Laboratorios Autónomos (SDL)", tagline: "Ciencia automatizada y descubrimiento acelerado.", lead: "Diseñamos nodos de datos bio-fundacionales, laboratorios autónomos (SDL) y gobernanza de I+D hospital-industria." },
+    fr: { title: "Hubs IA × Bio & Laboratoires Autonomes (SDL)", tagline: "Science automatisée et découverte accélérée.", lead: "Conception de hubs de données bio, de laboratoires automatisés (SDL) et de gouvernance R&D hôpital-industrie." }
+  },
+  "smart-logistics": {
+    ja: { title: "スマートロボティクス物流・フルフィルメントデジタルツイン", tagline: "処理量シミュレーションと産業ROIをデータで検証します。", lead: "AMR物流拠点の実証、ISO 3691-4安全基準整合、デジタルツインによるボトルネック解析と投資回収(Payback)モデルを構築します。" },
+    zh: { title: "智慧机器人物流与履约数字孪生", tagline: "以吞吐量仿真与工业投资回报模型验证部署价值。", lead: "面向AMR履约中心试点、异构车队调度(FMS)、ISO 3691-4安全合规及CAPEX/OPEX回收期测算提供端到端工程验证。" },
+    es: { title: "Logística Robótica Inteligente y Gemelo Digital", tagline: "Simulación de flujo operativo y ROI industrial verificado.", lead: "Validación integral para centros logísticos AMR, cumplimiento ISO 3691-4, simulación de cuellos de botella y modelado de payback." },
+    fr: { title: "Logistique Robotisée & Jumeau Numérique d’Entrepôt", tagline: "Simulation de flux et ROI industriel vérifié.", lead: "Validation complète pour entrepôts AMR, conformité ISO 3691-4, simulation de goulots d’étranglement et modélisation du payback." }
+  },
+  "national-rd": {
+    ja: { title: "国家R&D事業企画・政策研究および評価対応", tagline: "RFPアーキテクチャと客観的成果評価の標準を構築します。", lead: "韓国主要省庁(MSIT・MOTIE・MSS)向け大型R&D企画、ロジックモデルKPI設計、模擬審査および規制サンドボックスを支援します。" },
+    zh: { title: "国家R&D项目策划、科技政策与评审答辩", tagline: "建立RFP架构设计与绩效评估答辩的标准体系。", lead: "覆盖韩国主要部委(MSIT/MOTIE/MSS)大型研发策划、逻辑模型KPI构建、模拟评审及监管沙盒政策设计。" },
+    es: { title: "Política Nacional de I+D, Arquitectura RFP y Evaluación", tagline: "Arquitectura RFP y defensa basada en evidencia.", lead: "Planificación integral de programas ministeriales (MSIT, MOTIE, MSS), diseño de KPI en modelo lógico y paneles de evaluación simulada." },
+    fr: { title: "Politique Nationale de R&D, Architecture RFP & Évaluation", tagline: "Architecture RFP et défense d’évaluations fondée sur les preuves.", lead: "Conception de programmes ministériels (MSIT, MOTIE, MSS), ingénierie de KPI logiques et jurys d’évaluation simulés." }
+  },
+  "valuation-ir": {
+    ja: { title: "ディープテック技術価値評価・知財防御力・機関IR", tagline: "工学BOMデータから投資適格rNPVモデルまで。", lead: "特許防御力スコアリング、ユニットエコノミクス、政策金融(TIPS/TCB)対応および機関投資家向けIRデータルームを構築します。" },
+    zh: { title: "硬科技技术估值、知识产权壁垒与机构IR", tagline: "从工程BOM数据到机构投资级rNPV估值模型。", lead: "将硬科技工程与专利资产转化为透明的IP壁垒评分、单位经济模型、政策金融(TIPS/TCB)与机构VC路演数据室。" },
+    es: { title: "Valoración Deep-Tech, Defensibilidad PI e IR Institucional", tagline: "Del BOM de ingeniería al modelo rNPV de grado inversor.", lead: "Traducimos activos de ingeniería en puntajes de PI, economía unitaria, preparación TIPS/TCB y data rooms para capital institucional." },
+    fr: { title: "Valorisation Deep-Tech, Défendabilité PI & IR Institutionnel", tagline: "Du BOM ingénierie à la valorisation rNPV institutionnelle.", lead: "Structuration de scores PI, économie unitaire, préparation TIPS/TCB et data rooms pour investisseurs institutionnels." }
+  },
+  "semicon-energy": {
+    ja: { title: "半導体サプライチェーン・戦略部材および気候テック", tagline: "戦略部材の自立と次世代クリーン電力網への転換。", lead: "AI半導体・先端パッケージング・供給網安定化と、AI時代の電力網・脱炭素産業転換を10の専用R&Dトラックで統合研究します。" },
+    zh: { title: "半导体供应链、关键材料与气候科技转型", tagline: "战略材料自主可控与清洁电网韧性升级。", lead: "围绕AI芯片、先进封装、关键材料供应链安全及脱碳电力网络，通过10条专项协同研发轨道开展中长期预测研究。" },
+    es: { title: "Semiconductores, Cadena de Suministro y Climate Tech", tagline: "Soberanía en materiales estratégicos y redes limpias.", lead: "Integramos hojas de ruta de semiconductores de IA y empaquetado avanzado con descarbonización industrial en 10 líneas sectoriales." },
+    fr: { title: "Semi-conducteurs, Chaînes Stratégiques & Climate Tech", tagline: "Souveraineté matériaux et résilience énergétique.", lead: "Feuilles de route semi-conducteurs IA et emballage avancé associées à la décarbonation industrielle sur 10 axes dédiés." }
+  },
+  "living-twin": {
+    ja: { title: "15年リビングデジタルツインおよび機関型ガバナンス", tagline: "毎年・毎月自律的に進化する機関研究プラットフォーム。", lead: "4大研究・評価委員会、32の産学官連携トラック、180か月の月次自動統計検知エンジンを統合運用します。" },
+    zh: { title: "15年活态数字孪生与机构治理架构", tagline: "按年按月持续演进的机构级研究平台。", lead: "统筹四大研究与评审委员会、32条产学研协同轨道与180个月自动统计监测引擎，确保持续演进与审计透明。" },
+    es: { title: "Gemelo Digital Vivo a 15 Años y Gobernanza Institucional", tagline: "Arquitectura institucional en evolución longitudinal continua.", lead: "Cuatro consejos de gobernanza que coordinan 32 líneas colaborativas y un motor de evidencia automatizado de 180 meses (2026–2040)." },
+    fr: { title: "Jumeau Numérique Vivant 15 Ans & Gouvernance Institutionnelle", tagline: "Une plateforme de recherche qui évolue sur 180 mois.", lead: "Quatre conseils coordonnant 32 axes de R&D collaborative et un moteur de veille statistique automatisée (2026–2040)." }
+  }
+};
+
+const DOMAIN_SOURCE_CAPTIONS = {
+  en: "Evidence & Attribution: Quantitative indicators above reference official public releases linked on each card (MSIT, IFR World Robotics, McKinsey, Fraunhofer ISI, RAND) and KISTS internal longitudinal datasets (2026–2040).",
+  ko: "출처 및 근거 안내: 상단 정량 지표는 각 카드에 연결된 공식 발표 자료(MSIT·IFR World Robotics·McKinsey·Fraunhofer ISI·RAND) 및 KISTS 내부 종단 데이터베이스(2026–2040)를 근거로 표기했습니다.",
+  ja: "出典・根拠注記：上記の定量指標は各カードにリンクされた公式発表（MSIT・IFR・McKinsey・Fraunhofer ISI・RAND）およびKISTS内部縦断DB（2026–2040）に基づいています。",
+  zh: "来源与依据说明：以上量化指标均引自各卡片所链接的官方公开报告（MSIT、IFR、McKinsey、Fraunhofer ISI、RAND）及 KISTS 内部纵向数据库（2026–2040）。",
+  es: "Nota de fuentes: Los indicadores cuantitativos citan publicaciones oficiales enlazadas en cada tarjeta (MSIT, IFR, McKinsey, Fraunhofer ISI, RAND) y bases longitudinales internas de KISTS (2026–2040).",
+  fr: "Note sur les sources : Les indicateurs ci-dessus renvoient aux publications officielles liées sur chaque carte (MSIT, IFR, McKinsey, Fraunhofer ISI, RAND) et aux bases longitudinales du KISTS (2026–2040)."
+};
+
+const DOMAIN_ECO_CAPTION = {
+  en: "Disclosure Note: Individual corporate and partner names remain anonymized under mutual NDA protocols until formal co-disclosure approval.",
+  ko: "공개 기준 안내: 개별 참여 기업·기관 실명은 상호 비밀유지계약(NDA) 및 공식 공동 공개 승인 절차에 따라 익명 코드로 표시됩니다.",
+  ja: "公開基準注記：個別パートナー企業名はNDAおよび相互合意に基づき匿名コードで表示しています。",
+  zh: "披露说明：具体合作企业及机构名称遵循保密协议(NDA)及双方授权原则，现阶段以匿名代码展示。",
+  es: "Nota de confidencialidad: Los nombres de socios corporativos se mantienen anonimizados bajo acuerdos NDA mutuos.",
+  fr: "Note de confidentialité : Les noms des partenaires industriels restent anonymisés selon les accords NDA mutuels."
+};
+
 const esc = (v) =>
   String(v ?? "")
     .replace(/&/g, "&amp;")
@@ -493,7 +557,11 @@ export async function initDomainPage() {
     const lang = getLang();
     const isKo = lang === "ko";
     const ui = UI_LABELS[lang] || UI_LABELS.en;
-    const copy = (isKo ? page.ko : page.en) || page.en;
+    const baseCopy = (isKo ? page.ko : page.en) || page.en;
+    const heroOverride = DOMAIN_HERO_I18N[page.slug]?.[lang] || {};
+    const copy = { ...baseCopy, ...heroOverride };
+    const srcCaption = DOMAIN_SOURCE_CAPTIONS[lang] || DOMAIN_SOURCE_CAPTIONS.en;
+    const ecoCaption = DOMAIN_ECO_CAPTION[lang] || DOMAIN_ECO_CAPTION.en;
 
     document.title = `${page.num} · ${copy.title} | KISTS`;
 
@@ -550,6 +618,7 @@ export async function initDomainPage() {
               `;
             }).join("")}
           </div>
+          <p class="source-caption-dark">${esc(srcCaption)}</p>
         </div>
       </section>
 
@@ -620,6 +689,7 @@ export async function initDomainPage() {
                 : `<p style="color:#cbd5e1;font-size:0.9rem;">${esc(ui.ecoEmpty)}</p>`
               }
             </div>
+            <p class="source-caption-dark">${esc(ecoCaption)}</p>
           </div>
         </div>
       </section>

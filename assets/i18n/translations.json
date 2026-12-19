@@ -27,7 +27,7 @@
     "kpi.4": "Est. Founded",
     "about.eyebrow": "About KISTS",
     "about.title": "Combining Engineering Precision with Policy & Market Execution",
-    "about.desc": "KISTS integrates doctoral engineering depth, national R&D evaluation expertise, and deep-tech venture strategy to produce actionable policy frameworks and investment-grade technology assessments.",
+    "about.desc": "KISTS integrates deep engineering expertise, national R&D evaluation experience, and deep-tech venture strategy to produce actionable policy frameworks and investment-grade technology assessments.",
     "about.c1.title": "Lab to Market Impact",
     "about.c1.desc": "Advancing innovation ecosystems where frontier science translates into measurable industrial competitiveness and commercial scale.",
     "about.c2.title": "Policy & Industry Bridge",
@@ -142,7 +142,12 @@
     "media.d2.desc": "AMR fulfillment center pilots, throughput simulation, safety standards, and industrial ROI modeling.",
     "media.d3.title": "AI × Bio Hubs & Deep-Tech Commercialization",
     "media.d3.desc": "Bio-foundation model data hubs, automated lab infrastructure strategy, and deep-tech valuation.",
-    "media.cta": "Explore Dedicated Page →"
+    "media.cta": "Explore Dedicated Page →",
+    "form.consent.html": "I have reviewed the <a href=\"./privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and consent to the collection of minimal contact data strictly for responding to this inquiry. (Required)",
+    "caption.hero.kpi": "Sources: MSIT 2026 National R&D Budget Announcement (35.3T KRW, +19.3% YoY; AI 2.3T KRW, +106.1% YoY); IFR World Robotics 2026 (South Korea 1,066 industrial robots per 10,000 employees vs. 152 global average); KISTS Internal Digital-Twin Matrix (32 sectoral tracks, 2026–2040 horizon).",
+    "caption.methods": "Reference Note: Global institutions (Fraunhofer ISI, RAND, NISTEP, STEPI/KISTEP) are cited solely as international public methodological benchmarks and do not imply formal affiliation or endorsement.",
+    "caption.grants": "Source Note: Program notices are aggregated from official public portals (NTIS, MSIT, MOTIE, MSS). Applicants should confirm final RFP criteria and submission deadlines directly on each issuing agency's official website.",
+    "caption.insights": "Basis Note: Analytical briefs synthesize publicly released official statistics (MSIT, IFR, McKinsey) alongside KISTS engineering evaluation practice for executive reference."
   },
   "ko": {
     "meta.title": "과학기술전략연구원 (KISTS) | Korea Institute for Science and Technology Strategy",
@@ -249,7 +254,7 @@
     "topic.media": "언론·미디어 취재 및 간행물 문의",
     "inquiry.info.institute": "과학기술전략연구원 (KISTS)",
     "inquiry.info.leadership": "대표원장 박대한",
-    "footer.org.sub": "과학기술전략연구원 (KISTS)",
+    "footer.org.sub": "독립 민간 과학기술 정책·전략 연구 및 자문기관",
     "footer.leadership": "대표원장: 박대한",
     "brand.full": "과학기술전략연구원",
     "footer.org.title": "과학기술전략연구원 (KISTS)",
@@ -287,7 +292,12 @@
     "media.d2.desc": "AMR 풀필먼트 센터 실증, 물동량 시뮬레이션, 안전 표준 및 산업 ROI 모델링을 수행합니다.",
     "media.d3.title": "AI × 바이오 허브 및 딥테크 사업화",
     "media.d3.desc": "바이오 파운데이션 모델 데이터 허브, 자율실험실(SDL) 인프라 전략 및 딥테크 가치평가를 지원합니다.",
-    "media.cta": "전용 상세 페이지 보기 →"
+    "media.cta": "전용 상세 페이지 보기 →",
+    "form.consent.html": "<a href=\"./privacy.html\" target=\"_blank\" rel=\"noopener\">개인정보처리방침</a>을 확인했으며, 문의 회신 목적에 한한 최소 연락처 수집·이용에 동의합니다. (필수)",
+    "caption.hero.kpi": "출처 및 근거: 과학기술정보통신부(MSIT) 2026년 국가 R&D 예산 발표(35.3조 원, 전년 대비 +19.3% · AI 분야 2.3조 원 +106.1%), 국제로봇연맹(IFR) World Robotics 2026(한국 제조업 로봇 밀도 1만 명당 1,066대 vs. 글로벌 평균 152대), KISTS 내부 32개 협력 트랙 종단 추적 DB(2026–2040).",
+    "caption.methods": "참고 안내: Fraunhofer ISI, RAND, NISTEP, STEPI/KISTEP은 글로벌 공공 과학기술정책 연구방법론 벤치마킹 기준을 설명하기 위한 인용이며, 해당 기관과의 공식 제휴·승인을 의미하지 않습니다.",
+    "caption.grants": "출처 안내: 국가 R&D 공고 피드는 과기정통부·산업부·중기부·NTIS 등 공식 공공 포털 자료를 기반으로 구조화되며, 최종 신청 요건 및 마감 일정은 주관기관 원문 공고를 반드시 확인해 주시기 바랍니다.",
+    "caption.insights": "근거 안내: 본 인사이트 브리프는 공식 발표 통계(MSIT·IFR·McKinsey)와 KISTS 공학·평가 실무 방법론을 종합한 참고 자료입니다."
   },
   "ja": {
     "meta.title": "KISTS | 韓国科学技術戦略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -394,7 +404,7 @@
     "topic.media": "メディア取材・刊行物のお問い合わせ",
     "inquiry.info.institute": "韓国科学技術戦略研究院 (KISTS)",
     "inquiry.info.leadership": "代表院長 朴大韓",
-    "footer.org.sub": "韓国科学技術戦略研究院 (KISTS)",
+    "footer.org.sub": "独立民間 科学技術政策・戦略研究および助言機関",
     "footer.leadership": "代表院長: 朴大韓",
     "brand.full": "韓国科学技術戦略研究院",
     "footer.org.title": "韓国科学技術戦略研究院 (KISTS)",
@@ -432,7 +442,12 @@
     "media.d2.desc": "AMR物流拠点実証、処理量シミュレーション、安全基準および投資回収モデルを構築します。",
     "media.d3.title": "AI × バイオ拠点およびディープテック事業化",
     "media.d3.desc": "バイオ基盤モデルデータ拠点、自律実験室(SDL)構想および技術価値評価を支援します。",
-    "media.cta": "専用ページを見る →"
+    "media.cta": "専用ページを見る →",
+    "form.consent.html": "<a href=\"./privacy.html\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>を確認のうえ、お問い合わせへの回答目的に限り最小限の連絡先情報の収集・利用に同意します。（必須）",
+    "caption.hero.kpi": "出典・根拠：韓国科学技術情報通信部(MSIT) 2026年国家R&D予算発表（35.3兆ウォン・前年比+19.3%）、国際ロボット連盟(IFR) World Robotics 2026（韓国ロボット密度1万人あたり1,066台・世界平均152台）、KISTS 32トラック縦断DB（2026–2040）。",
+    "caption.methods": "注記：Fraunhofer ISI、RAND、NISTEP、STEPI/KISTEPは国際的な研究手法ベンチマークとしての参照であり、各機関との公式提携・認証を示すものではありません。",
+    "caption.grants": "出典注記：公募情報はNTISおよび各省庁（MSIT・MOTIE・MSS）の公式発表に基づき集計されています。最終的な応募要件・締切は各公募機関の公式ページでご確認ください。",
+    "caption.insights": "根拠注記：各ブリーフは公開公式統計（MSIT・IFR・McKinsey）およびKISTSの工学評価実務知見を統合した参考資料です。"
   },
   "zh": {
     "meta.title": "KISTS | 韩国科学技术战略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -539,7 +554,7 @@
     "topic.media": "媒体采访与出版物咨询",
     "inquiry.info.institute": "韩国科学技术战略研究院 (KISTS)",
     "inquiry.info.leadership": "代表院长 朴大韩",
-    "footer.org.sub": "韩国科学技术战略研究院 (KISTS)",
+    "footer.org.sub": "独立民间科学技术政策与战略研究咨询机构",
     "footer.leadership": "代表院长: 朴大韩",
     "brand.full": "韩国科学技术战略研究院",
     "footer.org.title": "韩国科学技术战略研究院 (KISTS)",
@@ -577,10 +592,15 @@
     "media.d2.desc": "提供AMR履约中心试点、吞吐量仿真、安全标准对齐与工业投资回报建模。",
     "media.d3.title": "AI × 生物枢纽与硬科技商业化",
     "media.d3.desc": "布局生物基础模型数据枢纽、自主实验室(SDL)基础设施与硬科技估值。",
-    "media.cta": "进入专题详情页 →"
+    "media.cta": "进入专题详情页 →",
+    "form.consent.html": "我已阅读<a href=\"./privacy.html\" target=\"_blank\" rel=\"noopener\">隐私政策</a>，并同意仅出于回复本次咨询之目的收集和使用最少必要的联系信息。（必填）",
+    "caption.hero.kpi": "数据来源：韩国科学技术信息通信部(MSIT) 2026年国家研发预算公告（35.3万亿韩元，同比+19.3%）；国际机器人联合会(IFR) World Robotics 2026（韩国机器人密度1,066台/万人，全球均值152台）；KISTS 32条协同轨道纵向数据库（2026–2040）。",
+    "caption.methods": "参考说明：提及 Fraunhofer ISI、RAND、NISTEP 及 STEPI/KISTEP 仅作为国际公共科技政策研究方法论的学术对标参考，不代表存在官方隶属或背书关系。",
+    "caption.grants": "来源说明：项目公报整理自 NTIS 及韩国各部委（MSIT、MOTIE、MSS）官方公开渠道，最终申报条件与截止时间请以发布机构原文公告为准。",
+    "caption.insights": "依据说明：本洞察简报综合公开官方统计数据（MSIT、IFR、McKinsey）与 KISTS 工程评估实践撰写，供决策参考。"
   },
   "es": {
-    "meta.title": "KISTS | Korea Institute for Science and Technology Strategy",
+    "meta.title": "KISTS | Instituto Coreano de Estrategia en Ciencia y Tecnología",
     "nav.about": "Nosotros",
     "nav.methods": "Metodologías",
     "nav.research": "Dominios",
@@ -682,7 +702,7 @@
     "topic.global": "Consorcios Globales y Cooperación Internacional",
     "topic.speaking": "Sesiones Ejecutivas, Talleres y Conferencias",
     "topic.media": "Medios, Prensa y Publicaciones",
-    "inquiry.info.institute": "Korea Institute for Science and Technology Strategy (KISTS)",
+    "inquiry.info.institute": "Instituto Coreano de Estrategia en Ciencia y Tecnología (KISTS)",
     "inquiry.info.leadership": "Dae-Han Park · Presidente y Director Principal",
     "footer.org.sub": "Instituto Independiente de Investigación y Asesoría",
     "footer.leadership": "Presidente y Director Principal: Dae-Han Park",
@@ -722,7 +742,12 @@
     "media.d2.desc": "Pilotos AMR en centros logísticos, simulación de flujo, normas de seguridad y modelado de ROI.",
     "media.d3.title": "Hubs IA × Bio y Comercialización Deep-Tech",
     "media.d3.desc": "Nodos de datos bio-fundacionales, laboratorios autónomos (SDL) y valoración deep-tech.",
-    "media.cta": "Ver página dedicada →"
+    "media.cta": "Ver página dedicada →",
+    "form.consent.html": "He revisado la <a href=\"./privacy.html\" target=\"_blank\" rel=\"noopener\">Política de Privacidad</a> y acepto la recopilación mínima de datos de contacto únicamente para responder a esta consulta. (Obligatorio)",
+    "caption.hero.kpi": "Fuentes: Anuncio del Presupuesto Nacional de I+D 2026 del MSIT (35.3T KRW, +19.3% YoY); IFR World Robotics 2026 (densidad robótica de Corea: 1,066 por cada 10,000 empleados frente a 152 promedio global); Matriz Digital-Twin interna de KISTS (32 líneas, horizonte 2026–2040).",
+    "caption.methods": "Nota de referencia: Fraunhofer ISI, RAND, NISTEP y STEPI/KISTEP se citan únicamente como referentes metodológicos públicos internacionales y no implican afiliación ni respaldo institucional.",
+    "caption.grants": "Nota de fuente: Los programas se recopilan de portales ministeriales oficiales (NTIS, MSIT, MOTIE, MSS). Verifique siempre los requisitos y plazos definitivos en el portal de la agencia convocante.",
+    "caption.insights": "Nota de respaldo: Las notas analíticas sintetizan estadísticas oficiales públicas (MSIT, IFR, McKinsey) junto con la práctica de evaluación técnica de KISTS."
   },
   "fr": {
     "meta.title": "KISTS | Institut Coréen de Stratégie Scientifique et Technologique",
@@ -753,7 +778,7 @@
     "kpi.4": "Année de création (Est.)",
     "about.eyebrow": "À propos du KISTS",
     "about.title": "Allier précision d’ingénierie et exécution politique et industrielle",
-    "about.desc": "Le KISTS combine expertise doctorale en ingénierie, évaluation de la R&D nationale et stratégie d’innovation deep-tech pour produire des cadres politiques actionnables et des évaluations technologiques de niveau investisseur.",
+    "about.desc": "Le KISTS combine expertise approfondie en ingénierie, évaluation de la R&D nationale et stratégie d’innovation deep-tech pour produire des cadres politiques actionnables et des évaluations technologiques de niveau investisseur.",
     "about.c1.title": "Du laboratoire au marché",
     "about.c1.desc": "Soutenir des écosystèmes d’innovation où la science de pointe se traduit en compétitivité industrielle mesurable.",
     "about.c2.title": "Passerelle politique et industrie",
@@ -867,6 +892,11 @@
     "media.d2.desc": "Pilotes d’entrepôts AMR, simulation de flux, normes de sécurité et modélisation du ROI industriel.",
     "media.d3.title": "Hubs IA × Bio & Valorisation Deep-Tech",
     "media.d3.desc": "Hubs de données bio, stratégie de laboratoires autonomes (SDL) et valorisation deep-tech.",
-    "media.cta": "Voir la page dédiée →"
+    "media.cta": "Voir la page dédiée →",
+    "form.consent.html": "J’ai consulté la <a href=\"./privacy.html\" target=\"_blank\" rel=\"noopener\">Politique de confidentialité</a> et j’accepte la collecte minimale de mes coordonnées uniquement pour répondre à cette demande. (Obligatoire)",
+    "caption.hero.kpi": "Sources : Annonce du budget national R&D 2026 du MSIT (35,3T KRW, +19,3 % YoY) ; IFR World Robotics 2026 (densité robotique coréenne : 1 066 pour 10 000 salariés contre 152 en moyenne mondiale) ; Matrice Jumeau Numérique KISTS (32 axes, horizon 2026–2040).",
+    "caption.methods": "Note de référence : Fraunhofer ISI, RAND, NISTEP et STEPI/KISTEP sont cités uniquement à titre de repères méthodologiques publics internationaux, sans impliquer d’affiliation ou d’approbation officielle.",
+    "caption.grants": "Note sur les sources : Les appels à projets proviennent des portails publics officiels (NTIS, MSIT, MOTIE, MSS). Veuillez vérifier les critères et dates limites définitifs directement auprès de l’organisme émetteur.",
+    "caption.insights": "Note méthodologique : Ces notes synthétisent des statistiques officielles publiques (MSIT, IFR, McKinsey) ainsi que la pratique d’évaluation technique du KISTS."
   }
 }

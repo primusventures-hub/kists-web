@@ -1896,3 +1896,20 @@ html[lang="fr"] .brand-full {
 @media (max-width: 900px) {
   .domain-kpi-grid { grid-template-columns: 1fr; }
 }
+
+
+/* === Subtle Source & Evidence Captions === */
+.source-caption {
+  margin-top: 16px;
+  font-size: 0.73rem;
+  line-height: 1.55;
+  color: var(--ists-muted);
+  letter-spacing: -0.005em;
+}
+.source-caption-dark {
+  margin-top: 16px;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: rgba(203, 213, 225, 0.76);
+  letter-spacing: -0.005em;
+}
