@@ -182,6 +182,52 @@
         </div>
       </div>
     </section>
+
+    <section id="inquiry" class="section">
+      <div class="container reveal">
+        <h2 class="section-title">Contact &amp; Advisory Inquiry</h2>
+        <p class="section-desc">연구용역, 정부 R&amp;D 기획·평가 자문 및 기술가치평가 문의를 남겨주시면 검토 후 회신합니다.</p>
+        <form id="contact-form" class="card contact-form" novalidate>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-honeypot" aria-hidden="true" />
+          <div class="form-grid">
+            <label class="form-field">
+              <span>성함 *</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="홍길동" />
+            </label>
+            <label class="form-field">
+              <span>소속 기관 / 기업 *</span>
+              <input type="text" name="organization" required autocomplete="organization" placeholder="기관명 또는 기업명" />
+            </label>
+            <label class="form-field">
+              <span>회신 이메일 *</span>
+              <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" />
+            </label>
+            <label class="form-field">
+              <span>문의 분야</span>
+              <select name="topic">
+                <option value="정부 R&D 기획·평가">정부 R&amp;D 기획·평가</option>
+                <option value="과학기술 정책연구">과학기술 정책연구</option>
+                <option value="AI·로보틱스·물류 자문">AI·로보틱스·물류 자문</option>
+                <option value="기술가치평가·IR 고도화">기술가치평가·IR 고도화</option>
+                <option value="기타 연구·협력">기타 연구·협력</option>
+              </select>
+            </label>
+          </div>
+          <label class="form-field" style="margin-top:16px;">
+            <span>문의 내용 *</span>
+            <textarea name="message" rows="4" required maxlength="4000" placeholder="검토 요청 배경, 일정, 대상 기술·과제 개요를 간략히 적어 주세요."></textarea>
+          </label>
+          <label class="form-consent">
+            <input type="checkbox" name="privacyConsent" required />
+            <span><a href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했으며, 문의 접수 및 회신을 위한 최소 개인정보 수집·이용에 동의합니다. (필수)</span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="contact-submit">문의 전송</button>
+            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer id="contact" class="site-footer">
