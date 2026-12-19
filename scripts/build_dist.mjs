@@ -28,6 +28,7 @@ const REWRITE_TARGETS = [
   path.join("scripts", "main.js"),
   path.join("scripts", "tracks-data.js"),
   path.join("scripts", "living-engine.js"),
+  path.join("scripts", "hero-accordion.js"),
   path.join("scripts", "ecosystem-ui.js"),
   path.join("scripts", "admin.js")
 ];
