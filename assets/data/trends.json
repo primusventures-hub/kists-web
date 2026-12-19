@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "lastDetectedAt": "2026-12-19T07:25:22.963Z",
+  "mode": "curated+automated",
+  "monitoredInstitutes": [
+    "MSIT (Korea)",
+    "Fraunhofer ISI (Germany)",
+    "RAND Corporation (US)",
+    "NISTEP (Japan)",
+    "SRI International (US)",
+    "STEPI / KISTEP (Korea)",
+    "IFR World Robotics"
+  ],
+  "items": [
+    {
+      "id": "T-2026-01",
+      "source": "MSIT",
+      "category": "National R&D",
+      "date": "2026-12",
+      "titleEn": "2026 Korea National R&D Budget Reaches KRW 35.3T (+19.3% YoY) with AI Pillar +106.1%",
+      "titleKo": "2026년 대한민국 국가 R&D 예산 35.3조 원(+19.3%) 및 AI 분야 2.3조 원(+106.1%) 확대",
+      "url": "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159"
+    },
+    {
+      "id": "T-2026-02",
+      "source": "IFR World Robotics",
+      "category": "Physical AI & Robotics",
+      "date": "2026-11",
+      "titleEn": "Global Industrial Robot Installations Hit 603,000 (+11%); Korea Leads World Robot Density at 1,066",
+      "titleKo": "글로벌 산업용 로봇 설치 60.3만 대(+11%) 돌파 · 한국 로봇 밀도 1,066대 세계 1위",
+      "url": "https://ifr.org/worldrobotics/report-2026"
+    },
+    {
+      "id": "T-2026-03",
+      "source": "Fraunhofer ISI",
+      "category": "Foresight & Policy",
+      "date": "2026-11",
+      "titleEn": "Strategic Foresight & Horizon Scanning Methods for Mission-Oriented Innovation Policy",
+      "titleKo": "임무지향적 혁신정책을 위한 프라운호퍼 ISI 기술예측·호라이즌 스캐닝 방법론",
+      "url": "https://www.isi.fraunhofer.de/en/competence-center/foresight.html"
+    },
+    {
+      "id": "T-2026-04",
+      "source": "McKinsey Tech Trends",
+      "category": "AI × Bio & Robotics",
+      "date": "2026-10",
+      "titleEn": "Physical AI Deployment Value Projected at $1T+ by 2035; Bioengineering Capital Reaches $101B",
+      "titleKo": "피지컬 AI 현장 배치 가치 2035년 1조 달러 전망 · 바이오엔지니어링 투자 1,010억 달러",
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech"
+    },
+    {
+      "id": "T-2026-05",
+      "source": "RAND Corporation",
+      "category": "R&D Evaluation",
+      "date": "2026-10",
+      "titleEn": "Evidence-Based Research Methods & Independent Policy Evaluation Frameworks",
+      "titleKo": "RAND 기반 근거중심 정책연구 방법론 및 독립 R&D 성과평가 프레임워크",
+      "url": "https://www.rand.org/topics/research-methods.html"
+    },
+    {
+      "id": "T-2026-06",
+      "source": "NISTEP (Japan)",
+      "category": "S&T Indicators",
+      "date": "2026-09",
+      "titleEn": "Science and Technology Indicators & Delphi Foresight Survey Methodology",
+      "titleKo": "일본 NISTEP 과학기술지표 및 델파이(Delphi) 미래기술예측 조사 체계",
+      "url": "https://www.nistep.go.jp/en/?page_id=56"
+    }
+  ]
+}

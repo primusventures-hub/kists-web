@@ -1,6 +1,8 @@
 // Vercel Serverless Function: KISTS Contact Form via Resend API
 // Required env vars on Vercel: RESEND_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL
 
+import { appendAuditLog } from "./_lib/github-store.js";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const escapeHtml = (str) =>
@@ -278,6 +280,17 @@ export default async function handler(req, res) {
     }
 
     const data = await resendRes.json();
+    // Non-blocking audit log record when GITHUB_TOKEN is configured
+    appendAuditLog("email", {
+      id: data.id || `MAIL-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      direction: "inbound+outbound",
+      lang,
+      topic,
+      organization,
+      status: "delivered",
+      provider: "Resend"
+    }).catch(() => {});
     return res.status(200).json({ ok: true, id: data.id || null });
   } catch (err) {
     console.error("[CONTACT_HANDLER_ERROR]", err.message);

@@ -546,45 +546,85 @@ const getLang = () =>
     ? window.kistsI18n.getLang()
     : document.documentElement.lang || "en");
 
-export function initTracksExperience() {
+export async function initTracksExperience() {
   const dashEl = document.getElementById("evidence-dashboard");
   const trackModal = document.getElementById("track-detail-modal");
   const trackModalContent = document.getElementById("track-modal-content");
   const trackModalClose = document.getElementById("track-modal-close");
 
+  let statsData = {
+    trackingHorizon: "2026-2040",
+    lastDetectedAt: "2026-12-19",
+    rdBudgetSeries: [
+      { year: "2024", label: "26.5T", pct: 75, highlight: false },
+      { year: "2025", label: "29.6T", pct: 84, highlight: false },
+      { year: "2026 (+19.3%)", label: "35.3T", pct: 100, highlight: true }
+    ],
+    robotDensitySeries: [
+      { key: "koreaLabel", value: 1066, pct: 100, highlight: true, muted: false },
+      { key: "sgLabel", value: 873, pct: 82, highlight: false, muted: false },
+      { key: "deLabel", value: 469, pct: 44, highlight: false, muted: false },
+      { key: "jpLabel", value: 452, pct: 42, highlight: false, muted: false },
+      { key: "usLabel", value: 323, pct: 30, highlight: false, muted: false },
+      { key: "avgLabel", value: 152, pct: 14, highlight: false, muted: true }
+    ],
+    frontierBenchmarks: [
+      { key: "c3m1Label", value: "$101B" },
+      { key: "c3m2Label", value: "603K" },
+      { key: "c3m3Label", value: "$21B" },
+      { key: "c3m4Label", value: "$1T+" }
+    ],
+    sources: [
+      { label: "MSIT 2026 R&D", url: "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159" },
+      { label: "IFR World Robotics 2026", url: "https://ifr.org/worldrobotics/report-2026" },
+      { label: "IFR Robot Density", url: "https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany" },
+      { label: "McKinsey Tech Trends 2026", url: "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech" }
+    ]
+  };
+
+  try {
+    const res = await fetch("../assets/data/statistics.json", { cache: "no-store" });
+    if (res.ok) {
+      const loaded = await res.json();
+      if (loaded && loaded.rdBudgetSeries) statsData = loaded;
+    }
+  } catch (_) {}
+
+  try {
+    const previewStats = localStorage.getItem("kists_admin_preview_stats");
+    if (previewStats) {
+      const parsed = JSON.parse(previewStats);
+      if (parsed && parsed.rdBudgetSeries) statsData = parsed;
+    }
+  } catch (_) {}
+
   const renderDashboard = () => {
     if (!dashEl) return;
     const lang = getLang();
     const d = DASHBOARD_I18N[lang] || DASHBOARD_I18N.en;
+    const syncedDate = String(statsData.lastDetectedAt || "").slice(0, 10);
 
     dashEl.innerHTML = `
-      <div class="ev-header">
+      <div class="ev-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
         <div>
-          <div class="ev-eyebrow">${d.eyebrow}</div>
+          <div class="ev-eyebrow">${d.eyebrow} · ${statsData.trackingHorizon || "2026-2040"}</div>
           <h3 class="ev-title">${d.title}</h3>
           <p class="ev-sub">${d.sub}</p>
         </div>
+        <span class="eco-count-pill">Auto-Synced · ${syncedDate}</span>
       </div>
       <div class="ev-grid">
         <div class="ev-card" data-ev-track="policy">
           <div class="ev-card-title">${d.c1Title}</div>
           <div class="ev-card-sub">${d.c1Sub}</div>
           <div class="ev-bars-vertical">
-            <div class="ev-vbar-col">
-              <div class="ev-vbar-val">26.5T</div>
-              <div class="ev-vbar-track"><div class="ev-vbar-fill" style="--target-h: 75%;"></div></div>
-              <div class="ev-vbar-yr">2024</div>
-            </div>
-            <div class="ev-vbar-col">
-              <div class="ev-vbar-val">29.6T</div>
-              <div class="ev-vbar-track"><div class="ev-vbar-fill" style="--target-h: 84%;"></div></div>
-              <div class="ev-vbar-yr">2025</div>
-            </div>
-            <div class="ev-vbar-col is-highlight">
-              <div class="ev-vbar-val">35.3T</div>
-              <div class="ev-vbar-track"><div class="ev-vbar-fill" style="--target-h: 100%;"></div></div>
-              <div class="ev-vbar-yr">2026 (+19.3%)</div>
-            </div>
+            ${(statsData.rdBudgetSeries || []).map((b) => `
+              <div class="ev-vbar-col ${b.highlight ? "is-highlight" : ""}">
+                <div class="ev-vbar-val">${b.label}</div>
+                <div class="ev-vbar-track"><div class="ev-vbar-fill" style="--target-h: ${b.pct}%;"></div></div>
+                <div class="ev-vbar-yr">${b.year}</div>
+              </div>
+            `).join("")}
           </div>
         </div>
 
@@ -592,12 +632,13 @@ export function initTracksExperience() {
           <div class="ev-card-title">${d.c2Title}</div>
           <div class="ev-card-sub">${d.c2Sub}</div>
           <div class="ev-bars-horiz">
-            <div class="ev-hbar-row is-highlight"><span class="ev-hbar-lbl">${d.koreaLabel}</span><div class="ev-hbar-track"><div class="ev-hbar-fill" style="--target-w: 100%;"></div></div><strong class="ev-hbar-num">1,066</strong></div>
-            <div class="ev-hbar-row"><span class="ev-hbar-lbl">${d.sgLabel}</span><div class="ev-hbar-track"><div class="ev-hbar-fill" style="--target-w: 82%;"></div></div><strong class="ev-hbar-num">873</strong></div>
-            <div class="ev-hbar-row"><span class="ev-hbar-lbl">${d.deLabel}</span><div class="ev-hbar-track"><div class="ev-hbar-fill" style="--target-w: 44%;"></div></div><strong class="ev-hbar-num">469</strong></div>
-            <div class="ev-hbar-row"><span class="ev-hbar-lbl">${d.jpLabel}</span><div class="ev-hbar-track"><div class="ev-hbar-fill" style="--target-w: 42%;"></div></div><strong class="ev-hbar-num">452</strong></div>
-            <div class="ev-hbar-row"><span class="ev-hbar-lbl">${d.usLabel}</span><div class="ev-hbar-track"><div class="ev-hbar-fill" style="--target-w: 30%;"></div></div><strong class="ev-hbar-num">323</strong></div>
-            <div class="ev-hbar-row is-muted"><span class="ev-hbar-lbl">${d.avgLabel}</span><div class="ev-hbar-track"><div class="ev-hbar-fill" style="--target-w: 14%;"></div></div><strong class="ev-hbar-num">152</strong></div>
+            ${(statsData.robotDensitySeries || []).map((r) => `
+              <div class="ev-hbar-row ${r.highlight ? "is-highlight" : ""} ${r.muted ? "is-muted" : ""}">
+                <span class="ev-hbar-lbl">${d[r.key] || r.key}</span>
+                <div class="ev-hbar-track"><div class="ev-hbar-fill" style="--target-w: ${r.pct}%;"></div></div>
+                <strong class="ev-hbar-num">${Number(r.value).toLocaleString()}</strong>
+              </div>
+            `).join("")}
           </div>
         </div>
 
@@ -605,19 +646,15 @@ export function initTracksExperience() {
           <div class="ev-card-title">${d.c3Title}</div>
           <div class="ev-card-sub">${d.c3Sub}</div>
           <div class="ev-mini-kpis">
-            <div class="ev-mini-kpi"><strong>$101B</strong><span>${d.c3m1Label}</span></div>
-            <div class="ev-mini-kpi"><strong>603K</strong><span>${d.c3m2Label}</span></div>
-            <div class="ev-mini-kpi"><strong>$21B</strong><span>${d.c3m3Label}</span></div>
-            <div class="ev-mini-kpi"><strong>$1T+</strong><span>${d.c3m4Label}</span></div>
+            ${(statsData.frontierBenchmarks || []).map((m) => `
+              <div class="ev-mini-kpi"><strong>${m.value}</strong><span>${d[m.key] || m.key}</span></div>
+            `).join("")}
           </div>
         </div>
       </div>
       <div class="ev-sources">
         <span>${d.sourcesLabel}</span>
-        <a href="https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159" target="_blank" rel="noopener">MSIT 2026 R&amp;D</a>
-        <a href="https://ifr.org/worldrobotics/report-2026" target="_blank" rel="noopener">IFR World Robotics 2026</a>
-        <a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany" target="_blank" rel="noopener">IFR Robot Density</a>
-        <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech" target="_blank" rel="noopener">McKinsey Tech Trends 2026</a>
+        ${(statsData.sources || []).map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join("")}
       </div>
     `;
 

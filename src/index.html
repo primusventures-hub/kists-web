@@ -102,6 +102,8 @@
           </aside>
         </div>
 
+        <div id="living-ribbon" class="living-ribbon" aria-label="15-Year Annual & Seasonal Concept"></div>
+
         <div class="kpi-strip">
           <div class="kpi-item"><div class="kpi-num" data-count="4" data-suffix="">0</div><div class="kpi-label" data-i18n="kpi.1">Core Strategic Domains</div></div>
           <div class="kpi-item"><div class="kpi-num" data-count="6" data-suffix="">0</div><div class="kpi-label" data-i18n="kpi.2">Research Methodologies</div></div>
@@ -110,6 +112,8 @@
         </div>
       </div>
     </section>
+
+    <div id="global-trend-ticker" class="trend-ticker" aria-label="Global Think-Tank Intelligence"></div>
 
     <section id="about" class="section">
       <div class="container reveal">
@@ -323,7 +327,11 @@
       </div>
     </section>
 
-    <section id="advisory" class="section section-alt">
+    <section id="ecosystem" class="section section-alt">
+      <div class="container reveal" id="ecosystem-root"></div>
+    </section>
+
+    <section id="advisory" class="section">
       <div class="container reveal">
         <div class="section-eyebrow" data-i18n="advisory.eyebrow">Engagement Process</div>
         <h2 class="section-title" data-i18n="advisory.title">4-Stage Advisory &amp; Deliverable Framework</h2>
@@ -577,7 +585,7 @@
             data-i18n="footer.legal"
           >Copyright &amp; Legal Notice</button>
         </div>
-        <div class="footer-copy">© 2026 Korea Institute for Science and Technology Strategy (KISTS). All rights reserved.</div>
+        <div class="footer-copy">© 2026 Korea Institute for Science and Technology Strategy (KISTS). All rights reserved. · <a href="./admin.html" class="footer-link">Institute Admin Console</a></div>
       </div>
     </div>
   </footer>
@@ -618,9 +626,13 @@
     import { initI18n } from "./scripts/i18n.js";
     import { initGrantsSection } from "./scripts/grants-ui.js";
     import { initTracksExperience } from "./scripts/tracks-data.js";
+    import { initLivingEngine } from "./scripts/living-engine.js";
+    import { initEcosystemSection } from "./scripts/ecosystem-ui.js";
     initI18n();
     initGrantsSection();
     initTracksExperience();
+    initLivingEngine();
+    initEcosystemSection();
   </script>
 </body>
 </html>

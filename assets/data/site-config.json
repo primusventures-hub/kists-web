@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0",
+  "updatedAt": "2026-12-19T07:20:00Z",
+  "automation": {
+    "autoAnnualTheme": true,
+    "autoSeasonalTheme": true,
+    "autoMonthlyFocus": true,
+    "autoTrendDetection": true,
+    "manualYearOverride": null,
+    "manualSeasonOverride": null,
+    "manualMonthOverride": null
+  },
+  "heroOverride": {
+    "enabled": false,
+    "eyebrowEn": "",
+    "eyebrowKo": "",
+    "titleEn": "",
+    "titleKo": "",
+    "leadEn": "",
+    "leadKo": "",
+    "heroImage": "../assets/media/hero-atrium.webp",
+    "diagramMode": "constellation"
+  },
+  "annualThemes": [
+    { "year": 2026, "code": "Y01", "conceptEn": "Foundation of Physical AI & R&D Architecture", "conceptKo": "피지컬 AI 및 국가 R&D 아키텍처 원년", "focus": "Physical AI · Robotics · Bio-Data Hubs", "accent": "#38bdf8" },
+    { "year": 2027, "code": "Y02", "conceptEn": "Self-Driving Labs & Autonomous Logistics Scale-Up", "conceptKo": "자율실험실(SDL) 및 자율물류 현장 확산", "focus": "SDL · AMR Fleet · National Evaluation", "accent": "#22d3ee" },
+    { "year": 2028, "code": "Y03", "conceptEn": "Industrial Digital-Twin Standardization", "conceptKo": "산업 디지털 트윈 표준화 및 실증 고도화", "focus": "Digital Twin · MRL · Global Consortia", "accent": "#60a5fa" },
+    { "year": 2029, "code": "Y04", "conceptEn": "Humanoid & Embodied Intelligence Governance", "conceptKo": "휴머노이드·체화지능 안전규범 및 정책 설계", "focus": "Embodied AI · Safety Standards · Policy", "accent": "#818cf8" },
+    { "year": 2030, "code": "Y05", "conceptEn": "Mid-Term S&T Foresight 2035 & Deep-Tech Capital", "conceptKo": "2035 중장기 기술예측 및 딥테크 자본 연계", "focus": "Foresight 2035 · rNPV Valuation · VC IR", "accent": "#34d399" },
+    { "year": 2031, "code": "Y06", "conceptEn": "Bio-Convergence & Precision Healthcare Infrastructure", "conceptKo": "바이오 융합 및 정밀의료 데이터 거점 고도화", "focus": "AI×Bio · Clinical Data · Regulatory Sandbox", "accent": "#2dd4bf" },
+    { "year": 2032, "code": "Y07", "conceptEn": "Autonomous Supply Chain & Resilient Manufacturing", "conceptKo": "자율 공급망 및 회복탄력적 첨단제조 전략", "focus": "Smart Factory · Supply Chain Twin · ROI", "accent": "#38bdf8" },
+    { "year": 2033, "code": "Y08", "conceptEn": "Next-Gen Semiconductors & Photonic Computing Policy", "conceptKo": "차세대 반도체·광컴퓨팅 국가 R&D 전략", "focus": "AI Chips · Advanced Packaging · IP Moat", "accent": "#60a5fa" },
+    { "year": 2034, "code": "Y09", "conceptEn": "Clean Energy Robotics & Net-Zero Industrial Systems", "conceptKo": "클린에너지 로보틱스 및 탄소중립 산업 시스템", "focus": "Energy AI · Grid Twin · Green Tech Eval", "accent": "#10b981" },
+    { "year": 2035, "code": "Y10", "conceptEn": "Decade Review: Sovereign Tech & Global Co-R&D", "conceptKo": "설립 10주년: 주권기술 및 글로벌 공동 R&D", "focus": "EU-US-KR Co-R&D · Horizon · Impact Audit", "accent": "#38bdf8" },
+    { "year": 2036, "code": "Y11", "conceptEn": "Quantum-AI Hybrid Simulation & Materials Discovery", "conceptKo": "양자-AI 하이브리드 시뮬레이션 및 신소재 발굴", "focus": "Quantum-AI · Materials SDL · Valuation", "accent": "#a78bfa" },
+    { "year": 2037, "code": "Y12", "conceptEn": "Space-Robotics & Extreme-Environment Autonomy", "conceptKo": "우주·극한환경 자율로보틱스 전략 연구", "focus": "Aerospace Autonomy · Mission R&D · RFP", "accent": "#60a5fa" },
+    { "year": 2038, "code": "Y13", "conceptEn": "Human-AI Co-Evolution & Labor Productivity Policy", "conceptKo": "인간-AI 공진화 및 산업 생산성 정책 아키텍처", "focus": "Workforce Policy · Cobot Safety · Ethics", "accent": "#34d399" },
+    { "year": 2039, "code": "Y14", "conceptEn": "Global Deep-Tech Standardization & IP Alliances", "conceptKo": "글로벌 딥테크 표준화 및 국제 IP 얼라이언스", "focus": "ISO/IEC Standards · Patent Pools · IR", "accent": "#38bdf8" },
+    { "year": 2040, "code": "Y15", "conceptEn": "KISTS 2040 Vision: Next-Generation Science Strategy", "conceptKo": "KISTS 2040 비전: 차세대 과학기술 전략 패러다임", "focus": "2050 Foresight · Global Think-Tank Network", "accent": "#22d3ee" }
+  ],
+  "seasonalProfiles": {
+    "spring": {
+      "labelEn": "Spring Cycle · New R&D Initiation",
+      "labelKo": "봄 시즌 · 신규 국가 R&D 기획",
+      "accent": "#2dd4bf",
+      "glow": "rgba(45, 212, 191, 0.16)"
+    },
+    "summer": {
+      "labelEn": "Summer Cycle · Field Testbed & Validation",
+      "labelKo": "여름 시즌 · 현장 테스트베드 실증",
+      "accent": "#38bdf8",
+      "glow": "rgba(56, 189, 248, 0.18)"
+    },
+    "autumn": {
+      "labelEn": "Autumn Cycle · Mid-Term Evaluation & IR",
+      "labelKo": "가을 시즌 · 중간평가 및 투자 IR",
+      "accent": "#60a5fa",
+      "glow": "rgba(96, 165, 250, 0.17)"
+    },
+    "winter": {
+      "labelEn": "Winter Cycle · Annual Foresight & Budget Strategy",
+      "labelKo": "겨울 시즌 · 차년도 예산·기술예측 전략",
+      "accent": "#93c5fd",
+      "glow": "rgba(147, 197, 253, 0.16)"
+    }
+  },
+  "monthlyRoutines": [
+    { "month": 1, "focusEn": "National R&D Budget & Annual RFP Outlook", "focusKo": "국가 R&D 예산 분석 및 연간 RFP 전망" },
+    { "month": 2, "focusEn": "Global Robotics & Physical AI Benchmarking", "focusKo": "글로벌 로보틱스·피지컬 AI 벤치마킹" },
+    { "month": 3, "focusEn": "Ministry Grant Matching & Consortium Structuring", "focusKo": "부처별 대형과제 매칭 및 컨소시엄 설계" },
+    { "month": 4, "focusEn": "Patent Landscape & IP Defensibility Audit", "focusKo": "글로벌 특허 지형도 및 IP 방어력 진단" },
+    { "month": 5, "focusEn": "AI×Bio & Self-Driving Lab Infrastructure Review", "focusKo": "AI×바이오 및 자율실험실(SDL) 인프라 점검" },
+    { "month": 6, "focusEn": "H1 Field Testbed & Digital-Twin KPI Verification", "focusKo": "상반기 현장 실증 및 디지털 트윈 KPI 검증" },
+    { "month": 7, "focusEn": "Mid-Year S&T Policy & Regulatory Sandbox Brief", "focusKo": "하반기 과학기술 정책·규제 샌드박스 브리프" },
+    { "month": 8, "focusEn": "Deep-Tech Unit Economics & BOM Cost Modeling", "focusKo": "딥테크 유닛 이코노믹스·BOM 원가 모델링" },
+    { "month": 9, "focusEn": "Global Think-Tank Forum & Cross-Border Co-R&D", "focusKo": "글로벌 연구소 협력 및 국제 공동 R&D 포럼" },
+    { "month": 10, "focusEn": "National R&D Mid-Term & Final Evaluation Defense", "focusKo": "국가 R&D 중간·최종 평가 모의심사 집중기간" },
+    { "month": 11, "focusEn": "Institutional VC / Policy Finance IR & Valuation", "focusKo": "기관투자·정책금융 연계 기술가치평가 IR" },
+    { "month": 12, "focusEn": "Annual Horizon Scanning & Next-Year Strategy", "focusKo": "연간 호라이즌 스캐닝 및 차년도 전략 수립" }
+  ]
+}

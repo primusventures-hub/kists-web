@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-19T07:20:00Z",
+  "divisions": [
+    {
+      "id": "div-physical-ai",
+      "code": "DIV-01",
+      "nameEn": "Physical AI & Autonomous Robotics Division",
+      "nameKo": "피지컬 AI·자율로보틱스 연구본부",
+      "rolesEn": "Principal Engineering Fellows · Digital-Twin Architects · AMR/Cobot Field Validators",
+      "rolesKo": "책임공학연구위원 · 디지털 트윈 아키텍트 · AMR/협동로봇 현장검증팀",
+      "focusEn": "Industrial fleet simulation, safety certification alignment, and TRL/MRL field validation.",
+      "focusKo": "산업 플릿 시뮬레이션, 안전인증 정합성 검증 및 TRL/MRL 현장 실증 총괄."
+    },
+    {
+      "id": "div-bio-sdl",
+      "code": "DIV-02",
+      "nameEn": "AI × Bio & Self-Driving Lab Division",
+      "nameKo": "AI×바이오·자율실험실(SDL) 연구본부",
+      "rolesEn": "Bio-Informatics Fellows · Lab Automation Specialists · Clinical Data Governance Leads",
+      "rolesKo": "바이오인포매틱스 연구위원 · 실험자동화 전문가 · 임상데이터 거버넌스팀",
+      "focusEn": "Bio-foundation model data hubs, closed-loop SDL pipelines, and pre-clinical feasibility.",
+      "focusKo": "바이오 파운데이션 데이터 허브, 폐루프 SDL 파이프라인 및 전임상 타당성 연구."
+    },
+    {
+      "id": "div-policy-eval",
+      "code": "DIV-03",
+      "nameEn": "National R&D Policy & Evaluation Panel",
+      "nameKo": "국가 R&D 기획·성과평가 심의위원회",
+      "rolesEn": "S&T Policy Fellows · Ex-Ante Feasibility Reviewers · Mock Evaluation Panelists",
+      "rolesKo": "과학기술정책 연구위원 · 사전타당성 심사위원 · 부처 모의평가 패널단",
+      "focusEn": "MSIT/MOTIE/MSS RFP architecture, logic-model KPI auditing, and regulatory sandbox design.",
+      "focusKo": "과기정통부·산업부·중기부 RFP 설계, 논리모형 KPI 심사 및 규제 샌드박스 자문."
+    },
+    {
+      "id": "div-valuation-ir",
+      "code": "DIV-04",
+      "nameEn": "Deep-Tech Valuation & Investment Council",
+      "nameKo": "딥테크 기술가치평가·투자자문위원회",
+      "rolesEn": "Technology Valuation Analysts · IP/Patent Strategists · Institutional VC & TCB Advisors",
+      "rolesKo": "기술가치평가 애널리스트 · IP/특허 전략가 · 기관 VC·정책금융 자문위원",
+      "focusEn": "rNPV/DCF valuation, BOM unit-economics audits, and global deep-tech IR syndication.",
+      "focusKo": "rNPV/DCF 밸류에이션, BOM 유닛 이코노믹스 실사 및 글로벌 딥테크 IR 연계."
+    }
+  ],
+  "processStages": [
+    { "step": "01", "id": "scoping", "labelEn": "Scoping & RFP", "labelKo": "과제 진단·RFP" },
+    { "step": "02", "id": "twin", "labelEn": "Digital-Twin Sim", "labelKo": "디지털 트윈 시뮬" },
+    { "step": "03", "id": "testbed", "labelEn": "Field Testbed", "labelKo": "현장 실증 검증" },
+    { "step": "04", "id": "eval", "labelEn": "Panel Evaluation", "labelKo": "평가·심사 대응" },
+    { "step": "05", "id": "scale", "labelEn": "Valuation & Scale", "labelKo": "가치평가·사업화" }
+  ],
+  "partnerNetwork": [
+    { "id": "P-01", "sector": "mobility", "nameEn": "Tier-1 Automotive & Autonomous Platform Consortium", "nameKo": "완성차·자율주행 플랫폼 대기업 협력 트랙", "stage": "testbed", "scopeEn": "L4 perception validation & sensor-fusion KPI", "scopeKo": "L4 인지 검증 및 센서퓨전 정량 KPI 실증", "status": "NDA Track" },
+    { "id": "P-02", "sector": "mobility", "nameEn": "Industrial Humanoid & Actuator OEM Track", "nameKo": "산업용 휴머노이드·액추에이터 OEM 트랙", "stage": "twin", "scopeEn": "Torque/thermal digital-twin & BOM modeling", "scopeKo": "토크·열관리 디지털 트윈 및 BOM 원가 모델링", "status": "NDA Track" },
+    { "id": "P-03", "sector": "mobility", "nameEn": "Heavy-Duty Autonomous Field Machinery Track", "nameKo": "건설·중장비 자율작업 기계 협력 트랙", "stage": "scoping", "scopeEn": "Off-road safety envelope & national RFP design", "scopeKo": "비정형 현장 안전규격 및 국가 R&D 기획", "status": "Active Scope" },
+    { "id": "P-04", "sector": "mobility", "nameEn": "Collaborative Robot (Cobot) Manufacturing Line Track", "nameKo": "협동로봇 스마트 제조라인 실증 트랙", "stage": "eval", "scopeEn": "ISO/TS 15066 safety audit & mid-term eval", "scopeKo": "협동로봇 안전인증 감사 및 중간평가 대응", "status": "NDA Track" },
+    { "id": "P-05", "sector": "mobility", "nameEn": "Aerospace & UAM Autonomy Verification Track", "nameKo": "항공우주·UAM 자율비행 검증 트랙", "stage": "scoping", "scopeEn": "Regulatory sandbox & airworthiness foresight", "scopeKo": "규제 샌드박스 및 감항 인증 기술예측", "status": "Active Scope" },
+    { "id": "P-06", "sector": "mobility", "nameEn": "Maritime & Port Autonomous Vessel Track", "nameKo": "해양·항만 자율운항 선박 협력 트랙", "stage": "twin", "scopeEn": "Port-terminal digital twin & throughput ROI", "scopeKo": "스마트 항만 디지털 트윈 및 처리효율 ROI", "status": "NDA Track" },
+
+    { "id": "P-07", "sector": "logistics", "nameEn": "E-Commerce Mega-Fulfillment AMR Track", "nameKo": "이커머스 대형 풀필먼트 AMR 실증 트랙", "stage": "testbed", "scopeEn": "Multi-robot fleet orchestration & payback audit", "scopeKo": "다중 로봇 군집제어 및 투자회수기간 실사", "status": "NDA Track" },
+    { "id": "P-08", "sector": "logistics", "nameEn": "Cold-Chain Automated Warehouse Track", "nameKo": "콜드체인 자동화 물류센터 협력 트랙", "stage": "twin", "scopeEn": "Low-temp battery & AMR cycle simulation", "scopeKo": "저온 배터리·AMR 가동률 시뮬레이션", "status": "NDA Track" },
+    { "id": "P-09", "sector": "logistics", "nameEn": "Global Parcel Hub Sorting Robotics Track", "nameKo": "글로벌 택배 허브 분류로봇 실증 트랙", "stage": "eval", "scopeEn": "Throughput KPI certification & grant defense", "scopeKo": "시간당 분류량 KPI 공인인증 및 평가 대응", "status": "NDA Track" },
+    { "id": "P-10", "sector": "logistics", "nameEn": "Hospital & Pharma Internal Logistics AGV Track", "nameKo": "대형병원·제약 원내 물류 AGV 트랙", "stage": "testbed", "scopeEn": "Cleanroom compliance & infection-safe routing", "scopeKo": "클린룸 규격 및 무균 동선 최적화 실증", "status": "Active Scope" },
+    { "id": "P-11", "sector": "logistics", "nameEn": "Retail Micro-Fulfillment Automation Track", "nameKo": "도심형 마이크로 풀필먼트 자동화 트랙", "stage": "scale", "scopeEn": "Unit economics & franchise deployment valuation", "scopeKo": "유닛 이코노믹스 및 확산 투자 IR 밸류에이션", "status": "NDA Track" },
+
+    { "id": "P-12", "sector": "bio", "nameEn": "Tertiary Hospital Bio-Data Hub Consortium", "nameKo": "상급종합병원 바이오 데이터 허브 컨소시엄", "stage": "scoping", "scopeEn": "Multi-hospital IRB & federated data governance", "scopeKo": "다기관 IRB 및 연합학습 데이터 거버넌스", "status": "NDA Track" },
+    { "id": "P-13", "sector": "bio", "nameEn": "AI Drug Discovery & Molecular Foundation Track", "nameKo": "AI 신약개발·분자 파운데이션 모델 트랙", "stage": "eval", "scopeEn": "Pre-clinical pipeline rNPV & national R&D eval", "scopeKo": "전임상 파이프라인 rNPV 및 국가과제 평가", "status": "NDA Track" },
+    { "id": "P-14", "sector": "bio", "nameEn": "Automated Self-Driving Wet-Lab (SDL) Track", "nameKo": "자동화 자율실험실(SDL) 구축 협력 트랙", "stage": "twin", "scopeEn": "Liquid-handling throughput & closed-loop design", "scopeKo": "액체핸들링 처리량 및 폐루프 실험 설계", "status": "NDA Track" },
+    { "id": "P-15", "sector": "bio", "nameEn": "Biomanufacturing & CDMO Smart Process Track", "nameKo": "바이오의약품 CDMO 스마트 공정 트랙", "stage": "testbed", "scopeEn": "GMP digital-twin yield optimization", "scopeKo": "GMP 디지털 트윈 수율 최적화 실증", "status": "Active Scope" },
+    { "id": "P-16", "sector": "bio", "nameEn": "Digital Diagnostics & MedTech Regulatory Track", "nameKo": "디지털 진단·의료기기 인허가 전략 트랙", "stage": "scale", "scopeEn": "FDA/MFDS comparative regulatory & IR deck", "scopeKo": "FDA·식약처 비교 인허가 및 투자 IR 전략", "status": "NDA Track" },
+
+    { "id": "P-17", "sector": "semicon", "nameEn": "AI Accelerator & Edge NPU Architecture Track", "nameKo": "AI 가속기·온디바이스 NPU 아키텍처 트랙", "stage": "eval", "scopeEn": "Patent white-space & performance/watt benchmark", "scopeKo": "특허 공백영역 및 전성비(Perf/W) 벤치마크", "status": "NDA Track" },
+    { "id": "P-18", "sector": "semicon", "nameEn": "Advanced Semiconductor Packaging & FOPLP Track", "nameKo": "첨단 반도체 패키징·소부장 협력 트랙", "stage": "testbed", "scopeEn": "MRL readiness & certified reliability test", "scopeKo": "제조성숙도(MRL) 및 신뢰성 공인시험 검증", "status": "NDA Track" },
+    { "id": "P-19", "sector": "semicon", "nameEn": "Autonomous Fab AMHS Overhead Transport Track", "nameKo": "반도체 팹 자율물류(AMHS) 고도화 트랙", "stage": "twin", "scopeEn": "Cleanroom vibration & dispatching twin model", "scopeKo": "클린룸 진동·배차 디지털 트윈 모델링", "status": "NDA Track" },
+    { "id": "P-20", "sector": "semicon", "nameEn": "Secondary Battery & Solid-State Materials Track", "nameKo": "이차전지·전고체 핵심소재 전략 트랙", "stage": "scoping", "scopeEn": "Global supply chain foresight & R&D roadmap", "scopeKo": "글로벌 공급망 예측 및 중장기 R&D 로드맵", "status": "Active Scope" },
+    { "id": "P-21", "sector": "semicon", "nameEn": "Precision Optical & LiDAR Sensor Track", "nameKo": "정밀 광학·라이다(LiDAR) 센서 협력 트랙", "stage": "scale", "scopeEn": "Automotive BOM cost-down & TCB valuation", "scopeKo": "전장용 BOM 원가절감 및 TCB 기술가치평가", "status": "NDA Track" },
+
+    { "id": "P-22", "sector": "energy", "nameEn": "Smart Grid & AI Energy Management (EMS) Track", "nameKo": "스마트그리드·AI 에너지관리(EMS) 트랙", "stage": "twin", "scopeEn": "Peak-load forecasting & virtual power plant twin", "scopeKo": "피크부하 예측 및 가상발전소(VPP) 트윈", "status": "Active Scope" },
+    { "id": "P-23", "sector": "energy", "nameEn": "Industrial Carbon-Neutral Process Twin Track", "nameKo": "제조공정 탄소중립 디지털 트윈 트랙", "stage": "eval", "scopeEn": "LCA verification & green-tech R&D evaluation", "scopeKo": "전과정평가(LCA) 검증 및 그린테크 R&D 심사", "status": "NDA Track" },
+    { "id": "P-24", "sector": "energy", "nameEn": "Hydrogen Infrastructure Safety Robotics Track", "nameKo": "수소 인프라 안전점검 로보틱스 트랙", "stage": "testbed", "scopeEn": "Hazardous-zone inspection robot field KPI", "scopeKo": "위험구역 점검로봇 현장 실증 KPI 검증", "status": "NDA Track" },
+    { "id": "P-25", "sector": "energy", "nameEn": "Data Center Liquid Cooling & Thermal AI Track", "nameKo": "AI 데이터센터 액침냉각·열관리 트랙", "stage": "scoping", "scopeEn": "PUE optimization & national infrastructure brief", "scopeKo": "PUE 최적화 및 국가 인프라 정책 브리프", "status": "Active Scope" },
+    { "id": "P-26", "sector": "energy", "nameEn": "Smart City Urban Mobility Digital Twin Track", "nameKo": "스마트시티 도시모빌리티 디지털 트윈 트랙", "stage": "twin", "scopeEn": "Municipal traffic-robot integration blueprint", "scopeKo": "지자체 교통·배달로봇 통합 운영 청사진", "status": "NDA Track" },
+
+    { "id": "P-27", "sector": "public", "nameEn": "National Ministry S&T Policy Advisory Track", "nameKo": "중앙부처 과학기술 정책·RFP 자문 트랙", "stage": "scoping", "scopeEn": "Multi-year budget logic model & policy mix", "scopeKo": "중장기 예산 논리모형 및 혁신정책 믹스", "status": "Institutional" },
+    { "id": "P-28", "sector": "public", "nameEn": "Government-Funded Research Institute (GRI) Co-R&D", "nameKo": "정부출연연구기관(GRI) 임무중심 공동연구", "stage": "eval", "scopeEn": "Mission-oriented KPI & tech-transfer audit", "scopeKo": "임무중심형 KPI 설계 및 기술이전 실사", "status": "Institutional" },
+    { "id": "P-29", "sector": "public", "nameEn": "Metropolitan & Regional Innovation Cluster Track", "nameKo": "광역지자체·지역 혁신클러스터 기획 트랙", "stage": "scoping", "scopeEn": "Regional Physical AI & Bio hub masterplan", "scopeKo": "지역 피지컬 AI·바이오 거점 마스터플랜", "status": "Institutional" },
+    { "id": "P-30", "sector": "public", "nameEn": "University Industry-Academic Cooperation Track", "nameKo": "주요 공과대학 산학협력·기술지주 트랙", "stage": "scale", "scopeEn": "Lab-to-market spinout valuation & TIPS prep", "scopeKo": "실험실 창업 가치평가 및 팁스(TIPS) 연계", "status": "Institutional" },
+    { "id": "P-31", "sector": "public", "nameEn": "Policy Finance & Institutional VC Syndication Track", "nameKo": "정책금융·기관 VC 딥테크 실사 연계 트랙", "stage": "scale", "scopeEn": "Independent technical due diligence & rNPV", "scopeKo": "독립 공학 기술실사(TDD) 및 rNPV 산정", "status": "Institutional" },
+    { "id": "P-32", "sector": "public", "nameEn": "Global Think-Tank & EU/US/JP Co-Research Track", "nameKo": "해외 글로벌 연구소(EU·미·일) 공동협력 트랙", "stage": "scoping", "scopeEn": "Horizon Europe & cross-border foresight exchange", "scopeKo": "호라이즌 유럽 및 국제 기술예측 공동교류", "status": "Global Track" }
+  ]
+}

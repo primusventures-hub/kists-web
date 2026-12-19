@@ -13,7 +13,23 @@ const EXPECTED_MEDIA = [
   "hero-atrium.webp",
   "track-ai-robotics.webp",
   "track-logistics-twin.webp",
-  "track-bio-deeptech.webp"
+  "track-bio-deeptech.webp",
+  "team-ai-robotics.webp",
+  "team-bio-sdl.webp",
+  "team-policy-roundtable.webp",
+  "team-valuation-advisory.webp"
+];
+
+const REWRITE_TARGETS = [
+  "index.html",
+  "admin.html",
+  path.join("scripts", "grants-ui.js"),
+  path.join("scripts", "i18n.js"),
+  path.join("scripts", "main.js"),
+  path.join("scripts", "tracks-data.js"),
+  path.join("scripts", "living-engine.js"),
+  path.join("scripts", "ecosystem-ui.js"),
+  path.join("scripts", "admin.js")
 ];
 
 const EXPECTED_BROCHURE = "과학기술전략연구원(KISTS)_기관소개서_2026.pdf";
@@ -28,6 +44,7 @@ async function exists(p) {
 }
 
 async function rewriteAssetPaths(filePath) {
+  if (!(await exists(filePath))) return;
   const raw = await fs.readFile(filePath, "utf8");
   const updated = raw.replace(/\.\.\/assets\//g, "./assets/");
   if (updated !== raw) {
@@ -40,14 +57,15 @@ async function build() {
   await fs.cp(SRC_DIR, DIST_DIR, { recursive: true, force: true });
   await fs.cp(ASSETS_DIR, path.join(DIST_DIR, "assets"), { recursive: true, force: true });
 
-  await rewriteAssetPaths(path.join(DIST_DIR, "index.html"));
-  await rewriteAssetPaths(path.join(DIST_DIR, "scripts", "grants-ui.js"));
-  await rewriteAssetPaths(path.join(DIST_DIR, "scripts", "i18n.js"));
-  await rewriteAssetPaths(path.join(DIST_DIR, "scripts", "main.js"));
+  for (const rel of REWRITE_TARGETS) {
+    await rewriteAssetPaths(path.join(DIST_DIR, rel));
+  }
 
   const robotsTxt = [
     "User-agent: *",
     "Allow: /",
+    "Disallow: /admin",
+    "Disallow: /admin.html",
     ""
   ].join("\n");
   await fs.writeFile(path.join(DIST_DIR, "robots.txt"), robotsTxt, "utf8");
@@ -69,7 +87,7 @@ async function build() {
       {
         status: "ok",
         distDir: DIST_DIR,
-        rewrittenFiles: ["dist/index.html", "dist/scripts/grants-ui.js", "dist/scripts/main.js"],
+        rewrittenFiles: REWRITE_TARGETS.map((f) => `dist/${f}`),
         mediaStatus,
         brochureStatus: brochurePresent ? "present" : "missing_notice_active"
       },

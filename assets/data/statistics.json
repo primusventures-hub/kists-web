@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0",
+  "trackingHorizon": "2026-2040",
+  "lastDetectedAt": "2026-12-19T07:25:22.963Z",
+  "detectionMode": "automated+admin",
+  "rdBudgetSeries": [
+    {
+      "year": "2024",
+      "value": 26.5,
+      "label": "26.5T",
+      "pct": 75,
+      "highlight": false
+    },
+    {
+      "year": "2025",
+      "value": 29.6,
+      "label": "29.6T",
+      "pct": 84,
+      "highlight": false
+    },
+    {
+      "year": "2026 (+19.3%)",
+      "value": 35.3,
+      "label": "35.3T",
+      "pct": 100,
+      "highlight": true
+    }
+  ],
+  "robotDensitySeries": [
+    {
+      "key": "koreaLabel",
+      "value": 1066,
+      "pct": 100,
+      "highlight": true,
+      "muted": false
+    },
+    {
+      "key": "sgLabel",
+      "value": 873,
+      "pct": 82,
+      "highlight": false,
+      "muted": false
+    },
+    {
+      "key": "deLabel",
+      "value": 469,
+      "pct": 44,
+      "highlight": false,
+      "muted": false
+    },
+    {
+      "key": "jpLabel",
+      "value": 452,
+      "pct": 42,
+      "highlight": false,
+      "muted": false
+    },
+    {
+      "key": "usLabel",
+      "value": 323,
+      "pct": 30,
+      "highlight": false,
+      "muted": false
+    },
+    {
+      "key": "avgLabel",
+      "value": 152,
+      "pct": 14,
+      "highlight": false,
+      "muted": true
+    }
+  ],
+  "frontierBenchmarks": [
+    {
+      "key": "c3m1Label",
+      "value": "$101B",
+      "source": "McKinsey 2026"
+    },
+    {
+      "key": "c3m2Label",
+      "value": "603K",
+      "source": "IFR 2026"
+    },
+    {
+      "key": "c3m3Label",
+      "value": "$21B",
+      "source": "McKinsey 2026"
+    },
+    {
+      "key": "c3m4Label",
+      "value": "$1T+",
+      "source": "McKinsey 2035 Est."
+    }
+  ],
+  "sources": [
+    {
+      "label": "MSIT 2026 R&D",
+      "url": "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159"
+    },
+    {
+      "label": "IFR World Robotics 2026",
+      "url": "https://ifr.org/worldrobotics/report-2026"
+    },
+    {
+      "label": "IFR Robot Density",
+      "url": "https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany"
+    },
+    {
+      "label": "McKinsey Tech Trends 2026",
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech"
+    }
+  ],
+  "longitudinalSnapshots": [
+    {
+      "period": "2026-12",
+      "detectedAt": "2026-12-19T07:22:00Z",
+      "koreaRdTrillionKrw": 35.3,
+      "koreaRobotDensity": 1066,
+      "globalRobotInstallsK": 603,
+      "note": "Baseline 15-year longitudinal tracking snapshot initialized."
+    }
+  ]
+}

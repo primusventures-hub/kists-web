@@ -1,0 +1,40 @@
+name: Monthly Global S&T Trend & 15-Year Statistics Sync
+
+on:
+  schedule:
+    # Runs at 01:00 UTC on the 1st of every month (2026–2040 living routine)
+    - cron: "0 1 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  detect-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Global Institute Trend & Statistics Detector
+        run: node scripts/detect_trends.mjs
+
+      - name: Verify Static Build
+        run: node scripts/build_dist.mjs
+
+      - name: Commit and Push Updated Intelligence Data
+        run: |
+          git config user.name "kists-living-bot"
+          git config user.email "bot@kists.or.kr"
+          git add assets/data/trends.json assets/data/statistics.json assets/data/audit-logs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(auto): monthly global trend & 15-year statistics sync"
+            git push
+          else
+            echo "No changes to commit."
+          fi

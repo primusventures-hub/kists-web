@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>KISTS Admin Console | 15-Year Living Platform &amp; Operations</title>
+  <link rel="stylesheet" href="./styles/admin.css" />
+</head>
+<body>
+  <header class="adm-header">
+    <div class="adm-brand">
+      <span class="adm-badge">KISTS ADMIN</span>
+      <h1>15-Year Living Platform &amp; Research Operations Console</h1>
+    </div>
+    <div class="adm-header-actions">
+      <span id="adm-mode-pill" class="adm-pill">Checking backend...</span>
+      <a href="./index.html" target="_blank" rel="noopener" class="adm-btn adm-btn-ghost">Live Site ↗</a>
+      <button type="button" id="adm-logout" class="adm-btn adm-btn-ghost" hidden>Sign Out</button>
+    </div>
+  </header>
+
+  <main class="adm-main">
+    <!-- Auth Gate -->
+    <section id="adm-auth-box" class="adm-card adm-auth-card">
+      <h2>관리자 인증 (Administrator Sign-In)</h2>
+      <p class="adm-muted">
+        Vercel 환경변수 <code>ADMIN_PASSWORD</code> 및 <code>GITHUB_TOKEN</code>이 설정되면 변경 사항이 GitHub에 자동 커밋·배포됩니다.
+        설정 전에도 <strong>로컬 프리뷰 모드</strong>로 15년 루틴·통계·32개 협력 트랙을 즉시 테스트할 수 있습니다.
+      </p>
+      <form id="adm-login-form" class="adm-login-form">
+        <input type="password" id="adm-password" placeholder="ADMIN_PASSWORD 입력" autocomplete="current-password" />
+        <button type="submit" class="adm-btn adm-btn-primary">관리자 로그인</button>
+        <button type="button" id="adm-preview-enter" class="adm-btn adm-btn-secondary">로컬 프리뷰 모드로 열기</button>
+      </form>
+      <p id="adm-auth-msg" class="adm-status"></p>
+    </section>
+
+    <!-- Main Dashboard -->
+    <div id="adm-app" hidden>
+      <nav class="adm-tabs" role="tablist">
+        <button type="button" class="adm-tab active" data-tab="routine">15년 연·계절·월 루틴</button>
+        <button type="button" class="adm-tab" data-tab="hero">메인 텍스트·이미지·다이어그램</button>
+        <button type="button" class="adm-tab" data-tab="stats">15년 추적 통계 &amp; 트렌드</button>
+        <button type="button" class="adm-tab" data-tab="partners">조직·32개 협력 R&amp;D 트랙</button>
+        <button type="button" class="adm-tab" data-tab="logs">이메일 송수신 &amp; UX 변경 로그</button>
+      </nav>
+
+      <div id="adm-toast" class="adm-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- TAB 1: 15-Year Routine & Seasonal Automation -->
+      <section class="adm-panel active" data-panel="routine">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>자동화 vs 수동 전환 제어 (2026–2040)</h2>
+              <p class="adm-muted">자동화 ON 시 연도·계절·월별로 사이트 컨셉·컬러 분위기·월간 포커스가 자동 전환됩니다. 수동 오버라이드도 즉시 가능합니다.</p>
+            </div>
+            <div class="adm-btn-row">
+              <button type="button" class="adm-btn adm-btn-secondary" data-preview-config>브라우저 즉시 프리뷰</button>
+              <button type="button" class="adm-btn adm-btn-primary" id="save-routine-btn">저장 및 배포 반영</button>
+            </div>
+          </div>
+
+          <div class="adm-grid-2">
+            <div class="adm-box">
+              <h3>자동화 스위치 (Auto Routine)</h3>
+              <label class="adm-check"><input type="checkbox" id="auto-annual" /> 매년 컨셉 아이덴티티 자동 전환 (2026–2040)</label>
+              <label class="adm-check"><input type="checkbox" id="auto-seasonal" /> 계절별(봄·여름·가을·겨울) 컬러·무드 자동 전환</label>
+              <label class="adm-check"><input type="checkbox" id="auto-monthly" /> 매월 중점 연구 아젠다 자동 전환 (1–12월)</label>
+              <label class="adm-check"><input type="checkbox" id="auto-trends" /> 글로벌 연구소 트렌드·통계 자동 디텍션 (GitHub Actions)</label>
+            </div>
+            <div class="adm-box">
+              <h3>수동 오버라이드 (Manual Override)</h3>
+              <div class="adm-field-row">
+                <label>강제 연도 (자동 OFF 시)
+                  <select id="manual-year"></select>
+                </label>
+                <label>강제 계절 (자동 OFF 시)
+                  <select id="manual-season">
+                    <option value="">자동(현재 계절)</option>
+                    <option value="spring">Spring (봄)</option>
+                    <option value="summer">Summer (여름)</option>
+                    <option value="autumn">Autumn (가을)</option>
+                    <option value="winter">Winter (겨울)</option>
+                  </select>
+                </label>
+                <label>강제 월 (자동 OFF 시)
+                  <select id="manual-month"></select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:22px;">15개년 연간 컨셉 아이덴티티 테이블 (2026–2040)</h3>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="annual-themes-table">
+              <thead>
+                <tr><th>연도</th><th>코드</th><th>영문 연간 컨셉 (EN)</th><th>국문 연간 컨셉 (KO)</th><th>핵심 포커스</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Hero & Media CMS -->
+      <section class="adm-panel" data-panel="hero">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>주 메인 타이틀·이미지·동적 다이어그램 CMS</h2>
+              <p class="adm-muted">연간 특집이나 주요 행사 시 메인 타이틀, 소개 문구, 배경 이미지, 다이어그램 모드를 직접 수정할 수 있습니다.</p>
+            </div>
+            <div class="adm-btn-row">
+              <button type="button" class="adm-btn adm-btn-secondary" data-preview-config>브라우저 즉시 프리뷰</button>
+              <button type="button" class="adm-btn adm-btn-primary" id="save-hero-btn">메인 CMS 저장·반영</button>
+            </div>
+          </div>
+
+          <label class="adm-check" style="margin-bottom:16px;">
+            <input type="checkbox" id="hero-override-enabled" />
+            <strong>메인 타이틀·리드 수동 오버라이드 활성화</strong> (체크 해제 시 기본 6개 언어 사전 사용)
+          </label>
+
+          <div class="adm-grid-2">
+            <label class="adm-field"><span>영문 메인 타이틀 (HTML &lt;br /&gt; 허용)</span><input type="text" id="hero-title-en" placeholder="Decoding Frontier Tech,<br />Designing Policy, Opening Markets." /></label>
+            <label class="adm-field"><span>국문 메인 타이틀 (HTML &lt;br /&gt; 허용)</span><input type="text" id="hero-title-ko" placeholder="기술을 읽고, 정책을 설계하며,<br />시장을 엽니다." /></label>
+            <label class="adm-field"><span>영문 리드 문구</span><textarea id="hero-lead-en" rows="3"></textarea></label>
+            <label class="adm-field"><span>국문 리드 문구</span><textarea id="hero-lead-ko" rows="3"></textarea></label>
+            <label class="adm-field"><span>배경 이미지 경로</span><input type="text" id="hero-image" /></label>
+            <label class="adm-field"><span>인터랙티브 다이어그램 모드</span>
+              <select id="hero-diagram-mode">
+                <option value="constellation">Interactive Research Network Constellation</option>
+                <option value="minimal">Minimal Architectural Depth</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 15-Year Longitudinal Statistics & Trend Detection -->
+      <section class="adm-panel" data-panel="stats">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>15년 추적관찰 통계 &amp; 글로벌 연구소 트렌드 디텍션</h2>
+              <p class="adm-muted"><code>assets/data/statistics.json</code> 및 <code>trends.json</code>을 관리하며, 매월·매년 추적 스냅샷을 누적 기록합니다.</p>
+            </div>
+            <div class="adm-btn-row">
+              <button type="button" class="adm-btn adm-btn-secondary" id="preview-stats-btn">통계 즉시 프리뷰</button>
+              <button type="button" class="adm-btn adm-btn-primary" id="save-stats-btn">통계 스냅샷 저장·반영</button>
+            </div>
+          </div>
+
+          <div class="adm-grid-2">
+            <div class="adm-box">
+              <h3>최신 통계 지표 편집 (JSON)</h3>
+              <textarea id="stats-json-editor" class="adm-code" rows="14"></textarea>
+            </div>
+            <div class="adm-box">
+              <h3>월간·연간 15년 추적 스냅샷 추가</h3>
+              <div class="adm-field-stack">
+                <label class="adm-field"><span>기준 연월 (YYYY-MM)</span><input type="text" id="snap-period" placeholder="2027-01" /></label>
+                <label class="adm-field"><span>한국 국가 R&amp;D 예산 (조 원)</span><input type="number" step="0.1" id="snap-rd" placeholder="37.5" /></label>
+                <label class="adm-field"><span>한국 로봇 밀도 (1만 명당)</span><input type="number" id="snap-density" placeholder="1120" /></label>
+                <label class="adm-field"><span>글로벌 산업용 로봇 설치 (천 대)</span><input type="number" id="snap-installs" placeholder="640" /></label>
+                <label class="adm-field"><span>관찰 메모 / 출처</span><input type="text" id="snap-note" placeholder="MSIT / IFR 공식 발표 반영" /></label>
+                <button type="button" id="add-snapshot-btn" class="adm-btn adm-btn-secondary">스냅샷 리스트에 추가</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:22px;">글로벌 연구소 자동 디텍션 최신 목록 (<span id="trends-updated-at">-</span>)</h3>
+          <div id="trends-list" class="adm-trends-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 32 Partner Network Manager -->
+      <section class="adm-panel" data-panel="partners">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>32개 산학연·대기업 협력 R&amp;D 트랙 관리</h2>
+              <p class="adm-muted">NDA 체결 및 공개 승인된 파트너사 실명, R&amp;D 진행 단계, 수행 범위를 실시간으로 편집·반영할 수 있습니다.</p>
+            </div>
+            <div class="adm-btn-row">
+              <button type="button" class="adm-btn adm-btn-secondary" id="preview-eco-btn">트랙 즉시 프리뷰</button>
+              <button type="button" class="adm-btn adm-btn-primary" id="save-eco-btn">협력 트랙 저장·반영</button>
+            </div>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" id="partners-table">
+              <thead>
+                <tr><th>ID</th><th>분야</th><th>파트너/트랙명 (EN)</th><th>파트너/트랙명 (KO)</th><th>R&amp;D 단계</th><th>상태</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Email & UX Audit Logs -->
+      <section class="adm-panel" data-panel="logs">
+        <div class="adm-grid-2">
+          <div class="adm-card">
+            <h2>이메일 수신·발신 기록 (Email Audit Log)</h2>
+            <p class="adm-muted"><code>/api/contact</code> + Resend를 통해 처리된 문의 송수신 이력입니다.</p>
+            <div class="adm-table-wrap">
+              <table class="adm-table" id="email-logs-table">
+                <thead>
+                  <tr><th>시각 (UTC)</th><th>언어</th><th>소속</th><th>문의 분야</th><th>상태</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="adm-card">
+            <h2>UX·콘텐츠 변경 감사 로그 (UX Change Log)</h2>
+            <p class="adm-muted">자동화 스케줄 및 관리자의 모든 변경 이력을 시간순으로 추적합니다.</p>
+            <div class="adm-table-wrap">
+              <table class="adm-table" id="ux-logs-table">
+                <thead>
+                  <tr><th>시각 (UTC)</th><th>모드</th><th>영역</th><th>변경 요약</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./scripts/admin.js"></script>
+</body>
+</html>
