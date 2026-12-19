@@ -91,7 +91,17 @@
     "grants.fit": "Fit",
     "grants.deadline": "Deadline",
     "grants.cta": "Request Program Advisory →",
-    "grants.empty": "No programs match your selected filters."
+    "grants.empty": "No programs match your selected filters.",
+    "topic.partnership": "Business Partnership & Other Proposals",
+    "topic.commissioned": "Commissioned Research & Joint R&D",
+    "topic.national_rd": "National R&D Planning & Evaluation",
+    "topic.policy": "S&T Policy, Foresight & Regulatory Research",
+    "topic.physical_ai": "Physical AI, Robotics & Autonomous Logistics",
+    "topic.bio": "AI × Bio, Self-Driving Labs & Healthcare",
+    "topic.valuation": "Deep-Tech Valuation, Tech Transfer & IR",
+    "topic.global": "Global Consortium & International Cooperation",
+    "topic.speaking": "Executive Briefing, Workshop & Speaking",
+    "topic.media": "Media, Press & Publications"
   },
   "ko": {
     "meta.title": "과학기술전략연구원 (KISTS) | Korea Institute for Science and Technology Strategy",
@@ -185,7 +195,17 @@
     "grants.fit": "적합도",
     "grants.deadline": "마감",
     "grants.cta": "공고·자문 검토 요청 →",
-    "grants.empty": "선택한 조건에 맞는 과제가 없습니다."
+    "grants.empty": "선택한 조건에 맞는 과제가 없습니다.",
+    "topic.partnership": "업무제휴 및 기타 제안",
+    "topic.commissioned": "위탁연구 및 공동 R&D 수행",
+    "topic.national_rd": "국가 R&D 기획·RFP 설계 및 평가 자문",
+    "topic.policy": "과학기술 정책·기술예측·규제 샌드박스 연구",
+    "topic.physical_ai": "피지컬 AI·로보틱스·자율물류 현장 실증",
+    "topic.bio": "AI×바이오·자율실험실(SDL)·헬스케어",
+    "topic.valuation": "딥테크 기술가치평가·기술이전·투자 IR",
+    "topic.global": "글로벌 컨소시엄 및 해외 기관 공동 협력",
+    "topic.speaking": "임원 브리핑·워크숍·초청 강연",
+    "topic.media": "언론·미디어 취재 및 간행물 문의"
   },
   "ja": {
     "meta.title": "KISTS | 韓国科学技術戦略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -279,7 +299,17 @@
     "grants.fit": "適合度",
     "grants.deadline": "締切",
     "grants.cta": "公募・助言の相談 →",
-    "grants.empty": "選択した条件に一致する公募はありません。"
+    "grants.empty": "選択した条件に一致する公募はありません。",
+    "topic.partnership": "業務提携・その他のご提案",
+    "topic.commissioned": "受託研究・共同R&Dの実施",
+    "topic.national_rd": "国家R&D企画・RFP設計・評価助言",
+    "topic.policy": "科学技術政策・技術予測・規制サンドボックス",
+    "topic.physical_ai": "フィジカルAI・ロボティクス・自律物流実証",
+    "topic.bio": "AI×バイオ・自律実験室(SDL)・ヘルスケア",
+    "topic.valuation": "ディープテック技術価値評価・技術移転・IR",
+    "topic.global": "国際コンソーシアム・海外機関連携",
+    "topic.speaking": "エグゼクティブブリーフィング・講演・研修",
+    "topic.media": "メディア取材・刊行物のお問い合わせ"
   },
   "zh": {
     "meta.title": "KISTS | 韩国科学技术战略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -373,7 +403,17 @@
     "grants.fit": "匹配度",
     "grants.deadline": "截止日期",
     "grants.cta": "申请项目咨询 →",
-    "grants.empty": "没有符合当前筛选条件的项目。"
+    "grants.empty": "没有符合当前筛选条件的项目。",
+    "topic.partnership": "业务合作及其他提案",
+    "topic.commissioned": "委托研究与联合研发 (R&D)",
+    "topic.national_rd": "国家研发项目规划、RFP设计与评审咨询",
+    "topic.policy": "科技政策、技术预见与监管沙盒研究",
+    "topic.physical_ai": "具身智能 (Physical AI)、机器人与自主物流验证",
+    "topic.bio": "AI×生物、自主实验室 (SDL) 与医疗健康",
+    "topic.valuation": "硬科技价值评估、技术转移与投融资 IR",
+    "topic.global": "全球联合体与国际机构合作",
+    "topic.speaking": "高管简报、研讨会与专题演讲",
+    "topic.media": "媒体采访与出版物咨询"
   },
   "es": {
     "meta.title": "KISTS | Korea Institute for Science and Technology Strategy",
@@ -467,6 +507,16 @@
     "grants.fit": "Afinidad",
     "grants.deadline": "Fecha límite",
     "grants.cta": "Solicitar asesoría →",
-    "grants.empty": "No hay programas que coincidan con los filtros seleccionados."
+    "grants.empty": "No hay programas que coincidan con los filtros seleccionados.",
+    "topic.partnership": "Alianzas Comerciales y Otras Propuestas",
+    "topic.commissioned": "Investigación por Encargo e I+D Conjunta",
+    "topic.national_rd": "Planificación y Evaluación de I+D Nacional",
+    "topic.policy": "Política CTI, Prospectiva y Regulación",
+    "topic.physical_ai": "IA Física, Robótica y Logística Autónoma",
+    "topic.bio": "IA × Bio, Laboratorios Autónomos (SDL) y Salud",
+    "topic.valuation": "Valoración Deep-Tech, Transferencia e IR",
+    "topic.global": "Consorcios Globales y Cooperación Internacional",
+    "topic.speaking": "Sesiones Ejecutivas, Talleres y Conferencias",
+    "topic.media": "Medios, Prensa y Publicaciones"
   }
 }
