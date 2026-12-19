@@ -1,4 +1,4 @@
-// KISTS 15-Year Living Engine (2026–2040 Annual Routine + Seasonal/Monthly Atmosphere + Live Global Trend Ticker)
+// KISTS 15-Year Living Engine (2026–2040 Annual Routine + Seasonal/Monthly Atmosphere + Dynamic Empirical KPIs + Live Global Trend Ticker)
 
 const PREVIEW_STORAGE_KEY = "kists_admin_preview_config";
 
@@ -24,20 +24,120 @@ const escapeHtml = (v) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
+const KPI_I18N = {
+  en: {
+    rdUnit: "T KRW",
+    rdLabel: "{year} Korea National R&D (+{yoy}% YoY)",
+    rdSrc: "MSIT {year} ↗",
+    robUnit: "",
+    robLabel: "KR Robot Density (#1 · {ratio}× global avg)",
+    robSrc: "IFR World Robotics ↗",
+    netUnit: "+",
+    netLabel: "Joint R&D & Advisory Tracks ({sectors} sectors)",
+    netSrc: "KISTS Digital-Twin Matrix ↓",
+    lonUnit: " mo",
+    lonLabel: "15-Yr Longitudinal Tracking (M{n} live)",
+    lonSrc: "Monthly Auto-Detection DB ↓"
+  },
+  ko: {
+    rdUnit: "조 원",
+    rdLabel: "{year} 국가 R&D 추적 예산 (+{yoy}% YoY)",
+    rdSrc: "과기정통부(MSIT) {year} ↗",
+    robUnit: "대",
+    robLabel: "제조 로봇 밀도 세계 1위 (평균 {ratio}배)",
+    robSrc: "IFR World Robotics ↗",
+    netUnit: "",
+    netLabel: "공동 R&D·자문 트랙 ({sectors}대 산업군)",
+    netSrc: "32개 디지털트윈 DB ↓",
+    lonUnit: "개월",
+    lonLabel: "15년 종단 통계 추적 (M{n} 누적)",
+    lonSrc: "월간 자동 디텍션 DB ↓"
+  },
+  ja: {
+    rdUnit: "兆₩",
+    rdLabel: "{year} 韓国国家R&D予算 (+{yoy}% YoY)",
+    rdSrc: "MSIT {year} ↗",
+    robUnit: "台",
+    robLabel: "製造業ロボット密度 世界1位 (平均{ratio}倍)",
+    robSrc: "IFR World Robotics ↗",
+    netUnit: "+",
+    netLabel: "共同R&D・助言トラック ({sectors}分野)",
+    netSrc: "デジタルツインDB ↓",
+    lonUnit: "か月",
+    lonLabel: "15年縦断統計追跡 (M{n}蓄積)",
+    lonSrc: "月次自動検知DB ↓"
+  },
+  zh: {
+    rdUnit: "万亿韩元",
+    rdLabel: "{year} 韩国国家研发预算 (+{yoy}% YoY)",
+    rdSrc: "MSIT {year} ↗",
+    robUnit: "台",
+    robLabel: "制造业机器人密度 全球第1 (均值{ratio}倍)",
+    robSrc: "IFR World Robotics ↗",
+    netUnit: "+",
+    netLabel: "联合研发与咨询轨道 ({sectors}大产业)",
+    netSrc: "数字孪生矩阵 ↓",
+    lonUnit: "个月",
+    lonLabel: "15年纵向统计追踪 (已累计M{n})",
+    lonSrc: "月度自动监测库 ↓"
+  },
+  es: {
+    rdUnit: "B KRW",
+    rdLabel: "I+D Nacional de Corea {year} (+{yoy}% YoY)",
+    rdSrc: "MSIT {year} ↗",
+    robUnit: "",
+    robLabel: "Densidad robótica KR (#1 · {ratio}× prom.)",
+    robSrc: "IFR World Robotics ↗",
+    netUnit: "+",
+    netLabel: "Líneas de I+D conjunta ({sectors} sectores)",
+    netSrc: "Matriz Gemelo Digital ↓",
+    lonUnit: " m",
+    lonLabel: "Seguimiento longitudinal 15 años (M{n})",
+    lonSrc: "BD Auto-detección ↓"
+  },
+  fr: {
+    rdUnit: "T KRW",
+    rdLabel: "R&D nationale Corée {year} (+{yoy}% YoY)",
+    rdSrc: "MSIT {year} ↗",
+    robUnit: "",
+    robLabel: "Densité robotique KR (#1 · {ratio}× moy.)",
+    robSrc: "IFR World Robotics ↗",
+    netUnit: "+",
+    netLabel: "Axes R&D conjoints ({sectors} secteurs)",
+    netSrc: "Matrice Jumeau Numérique ↓",
+    lonUnit: " mois",
+    lonLabel: "Suivi longitudinal 15 ans (M{n} actif)",
+    lonSrc: "Base auto-détection ↓"
+  }
+};
+
+function fmt(template, vars) {
+  let out = template;
+  for (const [k, v] of Object.entries(vars)) {
+    out = out.replaceAll("{" + k + "}", String(v));
+  }
+  return out;
+}
+
 export async function initLivingEngine() {
   let config = null;
   let trends = null;
+  let stats = null;
+  let ecosystem = null;
 
   try {
-    const [cfgRes, trRes] = await Promise.all([
+    const [cfgRes, trRes, stRes, ecRes] = await Promise.all([
       fetch("../assets/data/site-config.json", { cache: "no-store" }),
-      fetch("../assets/data/trends.json", { cache: "no-store" })
+      fetch("../assets/data/trends.json", { cache: "no-store" }),
+      fetch("../assets/data/statistics.json", { cache: "no-store" }),
+      fetch("../assets/data/ecosystem.json", { cache: "no-store" })
     ]);
     if (cfgRes.ok) config = await cfgRes.json();
     if (trRes.ok) trends = await trRes.json();
+    if (stRes.ok) stats = await stRes.json();
+    if (ecRes.ok) ecosystem = await ecRes.json();
   } catch (_) {}
 
-  // Allow local admin preview overrides if set in localStorage
   try {
     const localPreview = localStorage.getItem(PREVIEW_STORAGE_KEY);
     if (localPreview) {
@@ -50,6 +150,7 @@ export async function initLivingEngine() {
 
   const ribbonEl = document.getElementById("living-ribbon");
   const tickerEl = document.getElementById("global-trend-ticker");
+  const kpiStripEl = document.getElementById("hero-kpi-strip");
 
   const applyLivingState = () => {
     const now = new Date();
@@ -68,7 +169,6 @@ export async function initLivingEngine() {
     const season = config.seasonalProfiles?.[seasonKey] || config.seasonalProfiles?.winter;
     const monthly = (config.monthlyRoutines || []).find((m) => Number(m.month) === month) || config.monthlyRoutines?.[0];
 
-    // Apply seasonal & annual CSS variables subtly
     const accent = season?.accent || annual?.accent || "#38bdf8";
     document.documentElement.style.setProperty("--ists-cyan", accent);
     if (season?.glow) {
@@ -79,8 +179,8 @@ export async function initLivingEngine() {
 
     const lang = getLang();
     const isKo = lang === "ko";
+    const kt = KPI_I18N[lang] || KPI_I18N.en;
 
-    // Apply Admin Hero Overrides if explicitly enabled
     const ov = config.heroOverride;
     if (ov && ov.enabled) {
       const h1 = document.querySelector(".hero h1");
@@ -93,7 +193,51 @@ export async function initLivingEngine() {
       if (heroImg && ov.heroImage) heroImg.src = ov.heroImage;
     }
 
-    // Render Living Cycle Ribbon
+    // Dynamic Statistically Grounded Hero KPIs
+    if (kpiStripEl && stats) {
+      const rdSeries = stats.rdBudgetSeries || [];
+      const latestRd = rdSeries[rdSeries.length - 1] || { year: "2026", value: 35.3 };
+      const prevRd = rdSeries[rdSeries.length - 2] || { value: 29.6 };
+      const rdYearMatch = String(latestRd.year || "2026").match(/\d{4}/);
+      const rdYear = rdYearMatch ? rdYearMatch[0] : "2026";
+      const yoy = prevRd.value > 0 ? (((latestRd.value - prevRd.value) / prevRd.value) * 100).toFixed(1) : "0.0";
+      const msitUrl = (stats.sources || []).find((s) => /msit/i.test(s.label))?.url || "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159";
+
+      const robSeries = stats.robotDensitySeries || [];
+      const krRob = robSeries.find((r) => r.key === "koreaLabel")?.value || 1066;
+      const avgRob = robSeries.find((r) => r.key === "avgLabel")?.value || 152;
+      const robRatio = avgRob > 0 ? (krRob / avgRob).toFixed(1) : "7.0";
+      const ifrUrl = (stats.sources || []).find((s) => /density/i.test(s.label))?.url || "https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany";
+
+      const partners = ecosystem?.partnerNetwork || [];
+      const partnerCount = partners.length || 32;
+      const sectorCount = new Set(partners.map((p) => p.sector)).size || 6;
+      const snapCount = String((stats.longitudinalSnapshots || []).length || 1).padStart(2, "0");
+
+      kpiStripEl.innerHTML = `
+        <div class="kpi-item">
+          <div class="kpi-num">${escapeHtml(latestRd.value.toFixed(1))}<span class="kpi-unit">${escapeHtml(kt.rdUnit)}</span></div>
+          <div class="kpi-label">${escapeHtml(fmt(kt.rdLabel, { year: rdYear, yoy }))}</div>
+          <a class="kpi-meta" href="${escapeHtml(msitUrl)}" target="_blank" rel="noopener">${escapeHtml(fmt(kt.rdSrc, { year: rdYear }))}</a>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">${escapeHtml(Number(krRob).toLocaleString())}<span class="kpi-unit">${escapeHtml(kt.robUnit)}</span></div>
+          <div class="kpi-label">${escapeHtml(fmt(kt.robLabel, { ratio: robRatio }))}</div>
+          <a class="kpi-meta" href="${escapeHtml(ifrUrl)}" target="_blank" rel="noopener">${escapeHtml(kt.robSrc)}</a>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">${escapeHtml(partnerCount)}<span class="kpi-unit">${escapeHtml(kt.netUnit)}</span></div>
+          <div class="kpi-label">${escapeHtml(fmt(kt.netLabel, { sectors: sectorCount }))}</div>
+          <a class="kpi-meta" href="#ecosystem">${escapeHtml(kt.netSrc)}</a>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">180<span class="kpi-unit">${escapeHtml(kt.lonUnit)}</span></div>
+          <div class="kpi-label">${escapeHtml(fmt(kt.lonLabel, { n: snapCount }))}</div>
+          <a class="kpi-meta" href="#evidence-dashboard">${escapeHtml(kt.lonSrc)}</a>
+        </div>
+      `;
+    }
+
     if (ribbonEl && annual && season && monthly) {
       const concept = isKo ? annual.conceptKo : annual.conceptEn;
       const seasonLabel = isKo ? season.labelKo : season.labelEn;
@@ -108,7 +252,6 @@ export async function initLivingEngine() {
       `;
     }
 
-    // Render Global Trend Intelligence Ticker
     if (tickerEl && trends?.items?.length) {
       const label = isKo ? "글로벌 연구소 트렌드 디텍션" : "Global Think-Tank Intelligence";
       const itemsHtml = trends.items.map((item) => {

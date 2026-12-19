@@ -430,6 +430,19 @@ html[lang="zh"] .brand-full {
 }
 .kpi-num { font-size: 2rem; font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -0.02em; }
 .kpi-label { font-size: 0.84rem; color: #cbd5e1; margin-top: 5px; }
+.kpi-unit { font-size: 1rem; font-weight: 700; color: var(--ists-blue-light); margin-left: 3px; letter-spacing: 0; }
+.kpi-meta {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ists-cyan);
+  text-decoration: none;
+  opacity: 0.88;
+  transition: opacity 0.2s, text-decoration-color 0.2s;
+}
+.kpi-meta:hover { opacity: 1; text-decoration: underline; }
+
 
 /* Sections & Grids */
 .section { padding: 88px 0; }
