@@ -14,6 +14,14 @@
   ],
   "uxChangeLogs": [
     {
+      "id": "UX-1797668714387",
+      "timestamp": "2026-12-19T08:25:13.344Z",
+      "actor": "Institute Admin",
+      "mode": "manual",
+      "scope": "site-config",
+      "summary": "Updated GITHUB_TOKEN expiry alert date to 2027-12-19"
+    },
+    {
       "id": "UX-2026-001",
       "timestamp": "2026-12-19T07:10:00Z",
       "actor": "System / Admin",
