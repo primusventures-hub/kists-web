@@ -10,6 +10,11 @@
     "manualSeasonOverride": null,
     "manualMonthOverride": null
   },
+  "securityAlerts": {
+    "githubTokenExpiresAt": "2027-12-19",
+    "warnDays": [30, 7, 0],
+    "lastReminderSentFor": ""
+  },
   "heroOverride": {
     "enabled": false,
     "eyebrowEn": "",

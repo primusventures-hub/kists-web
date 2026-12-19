@@ -1,0 +1,43 @@
+name: Daily GitHub Token Expiration Alert (D-30 / D-7 / D-0)
+
+on:
+  schedule:
+    # Runs daily at 00:30 UTC (09:30 KST)
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-token-expiry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Token Expiration & Send Reminder Email
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CONTACT_FROM_EMAIL: ${{ secrets.CONTACT_FROM_EMAIL }}
+          CONTACT_TO_EMAIL: ${{ secrets.CONTACT_TO_EMAIL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          GITHUB_TOKEN_EXPIRES_AT: ${{ secrets.GITHUB_TOKEN_EXPIRES_AT }}
+        run: node scripts/check_token_expiry.mjs
+
+      - name: Commit Alert Dedupe State if Sent
+        run: |
+          git config user.name "kists-living-bot"
+          git config user.email "bot@kists.or.kr"
+          git add assets/data/site-config.json assets/data/audit-logs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(alert): record GITHUB_TOKEN expiry reminder dispatch"
+            git push
+          else
+            echo "No alert state changes to commit."
+          fi

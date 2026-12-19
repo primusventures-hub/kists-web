@@ -128,6 +128,66 @@ function renderSecurityTab() {
   if (resetEnvBtn) {
     resetEnvBtn.disabled = !(authStatus.usingCustomPassword && authStatus.hasEnvPassword && authStatus.githubPersistence && !isPreviewMode);
   }
+  renderTokenExpiryBanner();
+}
+
+function calcDaysUntil(dateStr) {
+  const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const targetMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const now = new Date();
+  const todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.round((targetMs - todayMs) / (1000 * 60 * 60 * 24));
+}
+
+function renderTokenExpiryBanner() {
+  const expiresAt = siteConfig?.securityAlerts?.githubTokenExpiresAt || "";
+  const input = $("sec-token-expiry");
+  const pill = $("sec-token-dday");
+  const banner = $("adm-token-banner");
+  const title = $("adm-token-banner-title");
+  const desc = $("adm-token-banner-desc");
+
+  if (input && expiresAt && !input.value) {
+    input.value = expiresAt;
+  }
+
+  const days = calcDaysUntil(expiresAt);
+  if (pill) {
+    if (days === null) {
+      pill.textContent = "만료일 미설정";
+    } else if (days > 0) {
+      pill.textContent = `D-${days} (${expiresAt})`;
+    } else if (days === 0) {
+      pill.textContent = `D-Day (${expiresAt})`;
+    } else {
+      pill.textContent = `만료 +${Math.abs(days)}일 (${expiresAt})`;
+    }
+  }
+
+  if (!banner || !title || !desc) return;
+  if (days === null || days > 30) {
+    banner.hidden = true;
+    return;
+  }
+
+  banner.hidden = false;
+  if (days <= 7) {
+    banner.style.borderLeftColor = "#dc2626";
+    banner.style.background = "#fef2f2";
+    title.style.color = "#991b1b";
+    desc.style.color = "#7f1d1d";
+    title.textContent = days <= 0
+      ? `긴급: GITHUB_TOKEN 만료${days === 0 ? " 당일" : ` (+${Math.abs(days)}일 경과)`} — 즉시 갱신 필요`
+      : `경고: GITHUB_TOKEN 만료 임박 (D-${days}, ${expiresAt})`;
+  } else {
+    banner.style.borderLeftColor = "#d97706";
+    banner.style.background = "#fffbeb";
+    title.style.color = "#92400e";
+    desc.style.color = "#78350f";
+    title.textContent = `안내: GITHUB_TOKEN 만료 예고 (D-${days}, ${expiresAt})`;
+  }
+  desc.textContent = "만료 시 공개 사이트는 정상 작동하며 관리자 GitHub 저장만 중지됩니다. GitHub에서 새 repo 토큰 발급 → Vercel 환경변수 교체 후 Redeploy → 아래 만료일을 갱신하세요.";
 }
 
 function renderRoutineTab() {
@@ -517,6 +577,36 @@ $("sec-reset-env-btn")?.addEventListener("click", async () => {
   } catch (_) {
     msg.textContent = "네트워크 오류로 초기화하지 못했습니다.";
   }
+});
+
+$("adm-token-banner-open-sec")?.addEventListener("click", () => {
+  document.querySelectorAll(".adm-tab").forEach((b) => b.classList.remove("active"));
+  document.querySelectorAll(".adm-panel").forEach((p) => p.classList.remove("active"));
+  document.querySelector('.adm-tab[data-tab="security"]')?.classList.add("active");
+  document.querySelector('[data-panel="security"]')?.classList.add("active");
+});
+
+$("sec-save-token-expiry")?.addEventListener("click", async () => {
+  const msg = $("sec-token-msg");
+  const val = ($("sec-token-expiry")?.value || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+    msg.textContent = "만료일을 YYYY-MM-DD 형식으로 선택해 주세요.";
+    return;
+  }
+  if (!siteConfig) {
+    msg.textContent = "설정 데이터를 불러오는 중입니다. 잠시 후 다시 시도해 주세요.";
+    return;
+  }
+  siteConfig.securityAlerts = {
+    ...(siteConfig.securityAlerts || {}),
+    githubTokenExpiresAt: val,
+    warnDays: [30, 7, 0],
+    lastReminderSentFor: ""
+  };
+  renderTokenExpiryBanner();
+  msg.textContent = `만료일(${val}) 저장 중...`;
+  await syncTarget("site-config", siteConfig, `Updated GITHUB_TOKEN expiry alert date to ${val}`);
+  msg.textContent = `만료일이 ${val}로 업데이트되었습니다. (D-30 / D-7 / 당일 알림 예약됨)`;
 });
 
 $("adm-preview-enter")?.addEventListener("click", () => {

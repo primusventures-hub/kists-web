@@ -56,6 +56,15 @@
 
     <!-- Main Dashboard -->
     <div id="adm-app" hidden>
+      <div id="adm-token-banner" class="adm-card" style="margin-bottom:14px;border-left:4px solid #d97706;background:#fffbeb;" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong id="adm-token-banner-title" style="color:#92400e;">GITHUB_TOKEN 만료 안내</strong>
+            <p id="adm-token-banner-desc" class="adm-muted" style="margin:4px 0 0;color:#78350f;"></p>
+          </div>
+          <button type="button" id="adm-token-banner-open-sec" class="adm-btn adm-btn-secondary" style="font-size:0.82rem;padding:6px 12px;">보안 · 만료일 관리</button>
+        </div>
+      </div>
       <nav class="adm-tabs" role="tablist">
         <button type="button" class="adm-tab active" data-tab="routine">15년 연·계절·월 루틴</button>
         <button type="button" class="adm-tab" data-tab="hero">메인 텍스트·이미지·다이어그램</button>
@@ -287,6 +296,22 @@
               </p>
               <p id="sec-reset-msg" class="adm-status"></p>
             </div>
+          </div>
+
+          <div class="adm-box" style="margin-top:16px;">
+            <h3>GITHUB_TOKEN 만료 알림 설정 (D-30 배너 · 일일 자동 이메일)</h3>
+            <p class="adm-muted" style="margin-bottom:10px;font-size:0.86rem;">
+              만료일 30일 전 / 7일 전 / 당일에 상단 경고 배지가 표시되며, GitHub Actions + Resend 설정 시 등록 이메일로 자동 알림이 발송됩니다.
+            </p>
+            <div class="adm-btn-row" style="align-items:flex-end;flex-wrap:wrap;gap:10px;">
+              <label class="adm-field" style="min-width:200px;">
+                <span>현재 토큰 만료 예정일 (YYYY-MM-DD)</span>
+                <input type="date" id="sec-token-expiry" />
+              </label>
+              <span id="sec-token-dday" class="adm-pill">D-?</span>
+              <button type="button" id="sec-save-token-expiry" class="adm-btn adm-btn-primary">만료일 저장·반영</button>
+            </div>
+            <p id="sec-token-msg" class="adm-status"></p>
           </div>
         </div>
       </section>
