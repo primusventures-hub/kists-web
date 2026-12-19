@@ -1,3 +1,11 @@
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export async function initGrantsSection() {
   const listEl = document.getElementById("grants-list");
   const agencySel = document.getElementById("grant-agency");
@@ -17,17 +25,18 @@ export async function initGrantsSection() {
   ];
 
   const render = () => {
-    const ag = agencySel?.value || "all", tr = trackSel?.value || "all";
+    const ag = agencySel?.value || "all";
+    const tr = trackSel?.value || "all";
     const filtered = items.filter((i) => (ag === "all" || i.agency === ag) && (tr === "all" || i.track === tr));
     listEl.innerHTML = filtered.map((i) => `
       <article class="card">
         <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <span class="tag">${i.agency} · ${i.track}</span>
-          <strong style="color:var(--ists-navy);font-size:0.85rem;">적합도 ${i.fitScore}</strong>
+          <span class="tag">${escapeHtml(i.agency)} · ${escapeHtml(i.track)}</span>
+          <strong style="color:var(--ists-navy);font-size:0.85rem;">적합도 ${escapeHtml(i.fitScore)}</strong>
         </div>
-        <h3>${i.title}</h3>
-        <p style="margin-top:8px;font-size:0.86rem;">마감: ${i.deadline}</p>
-        <a href="${i.url}" style="display:inline-block;margin-top:12px;color:var(--ists-blue);font-weight:600;font-size:0.88rem;text-decoration:none;">공고·자문 검토 →</a>
+        <h3>${escapeHtml(i.title)}</h3>
+        <p style="margin-top:8px;font-size:0.86rem;">마감: ${escapeHtml(i.deadline)}</p>
+        <a href="${escapeHtml(i.url)}" style="display:inline-block;margin-top:12px;color:var(--ists-blue);font-weight:600;font-size:0.88rem;text-decoration:none;">공고·자문 검토 →</a>
       </article>
     `).join("") || `<p class="section-desc">선택한 조건에 맞는 과제가 없습니다.</p>`;
   };
