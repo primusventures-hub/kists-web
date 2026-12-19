@@ -599,6 +599,34 @@
     </div>
   </div>
 
+
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="Scroll to top"
+    title="TOP"
+  >
+    <svg class="scroll-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="55%" stop-color="#2563eb" />
+          <stop offset="100%" stop-color="#0f2942" />
+        </linearGradient>
+      </defs>
+      <circle class="scroll-top-track" cx="24" cy="24" r="21" />
+      <circle class="scroll-top-progress" cx="24" cy="24" r="21" />
+    </svg>
+    <span class="scroll-top-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5" />
+        <path d="M6 11l6-6 6 6" />
+      </svg>
+    </span>
+    <span class="scroll-top-label">TOP</span>
+  </button>
+
   <script src="./scripts/main.js"></script>
   <script type="module">
     import { initI18n } from "./scripts/i18n.js";

@@ -30,6 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const scrollProgress = document.getElementById("scroll-progress");
   const heroSection = document.querySelector(".hero");
   const heroMedia = document.querySelector(".hero-media");
+  const scrollTopBtn = document.getElementById("scroll-top-btn");
+  const scrollTopProgress = scrollTopBtn?.querySelector(".scroll-top-progress");
+  const RING_CIRC = 2 * Math.PI * 21;
+  if (scrollTopProgress) {
+    scrollTopProgress.style.strokeDasharray = `${RING_CIRC}`;
+    scrollTopProgress.style.strokeDashoffset = `${RING_CIRC}`;
+  }
 
   let scrollTicking = false;
   const updateScrollEffects = () => {
@@ -40,6 +47,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (siteHeader) {
       siteHeader.classList.toggle("is-scrolled", y > 24);
+    }
+    const ratio = Math.min(1, Math.max(0, y / maxScroll));
+    if (scrollTopBtn) {
+      scrollTopBtn.classList.toggle("is-visible", y > 260);
+    }
+    if (scrollTopProgress) {
+      scrollTopProgress.style.strokeDashoffset = `${(RING_CIRC * (1 - ratio)).toFixed(2)}`;
     }
     if (!prefersReducedMotion && heroMedia && heroSection && y < heroSection.offsetHeight + 120) {
       heroMedia.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0)`;
@@ -52,6 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(updateScrollEffects);
     }
   }, { passive: true });
+  scrollTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  });
   updateScrollEffects();
 
   // 0-2. Interactive Research Network Canvas (Hero ambient constellation)
