@@ -1641,3 +1641,8 @@ html[lang="zh"] .brand-full {
 @media (prefers-reduced-motion: reduce) {
   .scroll-top-btn, .scroll-top-arrow, .scroll-top-progress { transition: none !important; }
 }
+
+.brand-emblem.admin-pulse {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.55), 0 8px 22px rgba(37, 99, 235, 0.4) !important;
+  transform: scale(0.95) !important;
+}

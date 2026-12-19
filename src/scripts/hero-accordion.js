@@ -570,7 +570,7 @@ const PANELS = [
     num: "07",
     image: "../assets/media/team-ai-robotics.webp",
     ctaHref: "#ecosystem",
-    cta2Href: "./admin.html",
+    cta2Href: "#evidence-dashboard",
     metric1Key: "partners",
     metric2Val: "180 mo",
     srcUrl: "https://www.rand.org/topics/research-methods.html",
@@ -586,7 +586,7 @@ const PANELS = [
       cardTitle: "180-Month Living Architecture",
       cardBody: "Annual concepts, seasonal moods, and longitudinal statistics updated via /admin.",
       cta1: "Open 32-Track DB",
-      cta2: "Admin Console"
+      cta2: "Evidence DB"
     },
     ko: {
       strip: "15년 디지털트윈",
@@ -600,7 +600,7 @@ const PANELS = [
       cardTitle: "180개월 살아있는 아키텍처",
       cardBody: "연간 컨셉·계절 톤·종단 통계를 관리자 백엔드(/admin)에서 상시 추적·업데이트합니다.",
       cta1: "32개 매트릭스",
-      cta2: "관리자 콘솔"
+      cta2: "실증 통계 DB"
     },
     ja: {
       strip: "15年ツインDB",
@@ -614,7 +614,7 @@ const PANELS = [
       cardTitle: "180か月の縦断アーキテクチャ",
       cardBody: "年次テーマ・季節表現・統計を管理画面(/admin)から継続更新。",
       cta1: "32トラックDB",
-      cta2: "管理コンソール"
+      cta2: "統計データ"
     },
     zh: {
       strip: "15年数字孪生",
@@ -628,7 +628,7 @@ const PANELS = [
       cardTitle: "180个月活态架构",
       cardBody: "年度主题、季节风格与纵向统计可通过管理后台(/admin)实时更新。",
       cta1: "32轨道矩阵",
-      cta2: "管理控制台"
+      cta2: "实证数据"
     },
     es: {
       strip: "GEMELO 15 AÑOS",
@@ -642,7 +642,7 @@ const PANELS = [
       cardTitle: "Arquitectura de 180 Meses",
       cardBody: "Conceptos anuales, estaciones y estadísticas gestionadas desde /admin.",
       cta1: "Abrir Matriz 32",
-      cta2: "Consola Admin"
+      cta2: "Ver evidencia"
     },
     fr: {
       strip: "JUMEAU 15 ANS",
@@ -656,7 +656,7 @@ const PANELS = [
       cardTitle: "Architecture sur 180 mois",
       cardBody: "Thèmes annuels, saisons et statistiques pilotés depuis /admin.",
       cta1: "Matrice 32 axes",
-      cta2: "Console Admin"
+      cta2: "Voir données"
     }
   }
 ];

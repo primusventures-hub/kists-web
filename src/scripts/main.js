@@ -467,4 +467,36 @@ document.addEventListener("DOMContentLoaded", () => {
       contactSubmit.disabled = false;
     }
   });
+
+  // 8. Hidden Top-Header Backend Access (5 rapid clicks on K-prism emblem within 2.5s, or Ctrl+Shift+A / Cmd+Shift+.)
+  const adminEmblem = document.querySelector(".brand-emblem");
+  let adminClicks = [];
+  const openHiddenAdmin = () => {
+    window.location.href = "./admin.html";
+  };
+  adminEmblem?.addEventListener("click", (e) => {
+    const now = Date.now();
+    adminClicks = adminClicks.filter((t) => now - t < 2500);
+    adminClicks.push(now);
+    if (adminClicks.length >= 2) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (adminClicks.length >= 3 && adminClicks.length < 5) {
+      adminEmblem.classList.add("admin-pulse");
+      setTimeout(() => adminEmblem.classList.remove("admin-pulse"), 220);
+    }
+    if (adminClicks.length >= 5) {
+      adminClicks = [];
+      openHiddenAdmin();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") || (e.metaKey && e.shiftKey && e.key === ".")) {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      e.preventDefault();
+      openHiddenAdmin();
+    }
+  });
 });

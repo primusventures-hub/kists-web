@@ -244,7 +244,7 @@ export async function initEcosystemSection() {
 
         <div class="eco-nda-note">
           <span>${escapeHtml(t.ndaNote)}</span>
-          <a href="./admin.html" class="eco-admin-link">Admin Console →</a>
+          <a href="#inquiry" class="eco-admin-link">Partnership Inquiry →</a>
         </div>
       </div>
     `;
