@@ -51,6 +51,7 @@ async function build() {
     ""
   ].join("\n");
   await fs.writeFile(path.join(DIST_DIR, "robots.txt"), robotsTxt, "utf8");
+  await fs.writeFile(path.join(DIST_DIR, ".nojekyll"), "", "utf8");
 
   const mediaStatus = {};
   for (const name of EXPECTED_MEDIA) {
