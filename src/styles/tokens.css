@@ -68,55 +68,73 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   text-decoration: none;
   color: var(--ists-navy);
   flex-shrink: 0;
   min-width: 0;
 }
 .brand-emblem {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--ists-navy-dark) 0%, var(--ists-navy-mid) 60%, var(--ists-blue) 100%);
-  box-shadow: 0 4px 12px rgba(15, 41, 66, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: linear-gradient(145deg, #07182b 0%, #0f2942 58%, #1d4e89 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  box-shadow: 0 5px 16px rgba(8, 23, 38, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 .brand:hover .brand-emblem {
   transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 6px 18px rgba(47, 108, 176, 0.34);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32);
 }
-.brand-emblem svg { width: 24px; height: 24px; display: block; }
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  line-height: 1.15;
+.brand-emblem svg { width: 26px; height: 26px; display: block; }
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
   min-width: 0;
 }
 .brand-mark {
-  font-size: 1.18rem;
+  font-family: "SF Pro Display", "Avenir Next", "Helvetica Neue", "Pretendard", var(--font-sans);
+  font-size: 1.46rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--ists-navy);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ists-navy-dark);
+  flex-shrink: 0;
+}
+.brand-divider {
+  width: 1.5px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(47, 108, 176, 0.22), rgba(15, 41, 66, 0.55), rgba(47, 108, 176, 0.22));
+  flex-shrink: 0;
 }
 .brand-full {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--ists-muted);
-  letter-spacing: 0.01em;
-  margin-top: 2px;
-  max-width: 245px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--ists-navy-mid);
+  letter-spacing: -0.01em;
+  line-height: 1.24;
+  max-width: 220px;
   white-space: normal;
-  line-height: 1.22;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+html[lang="ko"] .brand-full,
+html[lang="ja"] .brand-full,
+html[lang="zh"] .brand-full {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 240px;
+  white-space: nowrap;
 }
 
 .nav-wrap {

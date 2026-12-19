@@ -162,6 +162,17 @@ export async function initI18n() {
       }
     });
 
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      if (!key || dict[key] === undefined) return;
+      el.setAttribute("placeholder", dict[key]);
+    });
+
+    const brandEl = document.querySelector(".brand");
+    if (brandEl && dict["brand.full"]) {
+      brandEl.setAttribute("aria-label", `KISTS — ${dict["brand.full"]}`);
+    }
+
     if (selectEl) {
       selectEl.value = safeLang;
     }

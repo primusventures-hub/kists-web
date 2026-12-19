@@ -13,18 +13,21 @@
     <div class="container header-inner">
       <a href="#" class="brand" aria-label="KISTS Home">
         <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="16,2.5 27.5,9.2 27.5,22.8 16,29.5 4.5,22.8 4.5,9.2" stroke="#93C5FD" stroke-width="1.6" stroke-linejoin="round"/>
-            <line x1="16" y1="7.5" x2="16" y2="24.5" stroke="#E0F2FE" stroke-width="1.4" stroke-linecap="round"/>
-            <line x1="9" y1="12" x2="23" y2="20" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-            <line x1="23" y1="12" x2="9" y2="20" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-            <circle cx="16" cy="16" r="2.7" fill="#38BDF8"/>
-            <circle cx="16" cy="7.5" r="1.5" fill="#FFFFFF"/>
-            <circle cx="16" cy="24.5" r="1.5" fill="#FFFFFF"/>
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="kistsPrism" x1="12" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7DD3FC"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <rect x="8.5" y="7" width="4.4" height="22" rx="1.6" fill="#FFFFFF"/>
+            <path d="M15.4 18L25 7.6C25.5 7.1 26.2 7 26.9 7H29.6L19.6 18L29.6 29H26.9C26.2 29 25.4 28.7 24.9 28.1L15.4 18Z" fill="url(#kistsPrism)"/>
+            <circle cx="26.8" cy="18" r="2.1" fill="#E0F2FE"/>
           </svg>
         </span>
-        <span class="brand-text">
+        <span class="brand-lockup">
           <span class="brand-mark">KISTS</span>
+          <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-full" data-i18n="brand.full">Korea Institute for Science and Technology Strategy</span>
         </span>
       </a>
@@ -275,11 +278,11 @@
         <div id="evidence-dashboard" class="evidence-dashboard" aria-label="Empirical Evidence Dashboard"></div>
 
         <div class="filter-bar" role="group" aria-label="Research Domain Filter">
-          <button type="button" class="filter-btn active" data-filter="all">All Tracks</button>
-          <button type="button" class="filter-btn" data-filter="ai">Physical AI &amp; Robotics</button>
-          <button type="button" class="filter-btn" data-filter="bio">AI × Bio</button>
-          <button type="button" class="filter-btn" data-filter="policy">S&amp;T Policy</button>
-          <button type="button" class="filter-btn" data-filter="biz">Valuation &amp; IR</button>
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">All Tracks</button>
+          <button type="button" class="filter-btn" data-filter="ai" data-i18n="filter.ai">Physical AI &amp; Robotics</button>
+          <button type="button" class="filter-btn" data-filter="bio" data-i18n="filter.bio">AI × Bio</button>
+          <button type="button" class="filter-btn" data-filter="policy" data-i18n="filter.policy">S&amp;T Policy</button>
+          <button type="button" class="filter-btn" data-filter="biz" data-i18n="filter.biz">Valuation &amp; IR</button>
         </div>
 
         <div class="grid-2">
@@ -291,7 +294,7 @@
               <li>AMR &amp; cobot field KPI alignment and certified test-report auditing</li>
               <li>Digital-twin throughput simulation and industrial payback analysis</li>
             </ul>
-            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
+            <span class="track-card-cta" data-track-cta data-i18n="track.cta">Explore Research Team &amp; Process →</span>
           </article>
           <article class="card research-item track-card-interactive" data-category="bio" data-track-open="bio" role="button" tabindex="0">
             <span class="tag">AI × Bio</span>
@@ -301,7 +304,7 @@
               <li>Public-hospital-institute bio data hub governance masterplans</li>
               <li>Pre-clinical technical &amp; commercial feasibility assessments</li>
             </ul>
-            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
+            <span class="track-card-cta" data-track-cta data-i18n="track.cta">Explore Research Team &amp; Process →</span>
           </article>
           <article class="card research-item track-card-interactive" data-category="policy" data-track-open="policy" role="button" tabindex="0">
             <span class="tag">S&amp;T Policy</span>
@@ -311,7 +314,7 @@
               <li>MSIT, MOTIE &amp; MSS large-scale R&amp;D program architecture</li>
               <li>Mock evaluation panels and quantitative indicator verification</li>
             </ul>
-            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
+            <span class="track-card-cta" data-track-cta data-i18n="track.cta">Explore Research Team &amp; Process →</span>
           </article>
           <article class="card research-item track-card-interactive" data-category="biz" data-track-open="biz" role="button" tabindex="0">
             <span class="tag">Valuation &amp; IR</span>
@@ -321,7 +324,7 @@
               <li>rNPV / DCF modeling grounded in engineering BOM &amp; adoption curves</li>
               <li>Institutional VC, policy finance (TIPS/TCB), and global partner IR</li>
             </ul>
-            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
+            <span class="track-card-cta" data-track-cta data-i18n="track.cta">Explore Research Team &amp; Process →</span>
           </article>
         </div>
       </div>
@@ -340,26 +343,26 @@
         <div class="grid-4">
           <article class="card">
             <div class="step-num">01</div>
-            <h3>Scoping &amp; Diagnostics</h3>
-            <p>Aligning policy mandates, RFP criteria, and baseline Technology Readiness Levels (TRL).</p>
+            <h3 data-i18n="adv.s1.title">Scoping &amp; Diagnostics</h3>
+            <p data-i18n="adv.s1.desc">Aligning policy mandates, RFP criteria, and baseline Technology Readiness Levels (TRL).</p>
             <span class="deliverable-tag">Deliverable: Diagnostic Brief</span>
           </article>
           <article class="card">
             <div class="step-num">02</div>
-            <h3>Evidence &amp; Field Validation</h3>
-            <p>Cross-verifying test reports, patent/bibliometric datasets, and operational unit economics.</p>
+            <h3 data-i18n="adv.s2.title">Evidence &amp; Field Validation</h3>
+            <p data-i18n="adv.s2.desc">Cross-verifying test reports, patent/bibliometric datasets, and operational unit economics.</p>
             <span class="deliverable-tag">Deliverable: Validation Dossier</span>
           </article>
           <article class="card">
             <div class="step-num">03</div>
-            <h3>Strategy &amp; Policy Design</h3>
-            <p>Structuring decision-ready policy proposals, R&amp;D roadmaps, and deep-tech valuation models.</p>
+            <h3 data-i18n="adv.s3.title">Strategy &amp; Policy Design</h3>
+            <p data-i18n="adv.s3.desc">Structuring decision-ready policy proposals, R&amp;D roadmaps, and deep-tech valuation models.</p>
             <span class="deliverable-tag">Deliverable: Strategy Report</span>
           </article>
           <article class="card">
             <div class="step-num">04</div>
-            <h3>Evaluation &amp; Market Execution</h3>
-            <p>Mock panel defense, follow-on grant matching, and institutional investor communications.</p>
+            <h3 data-i18n="adv.s4.title">Evaluation &amp; Market Execution</h3>
+            <p data-i18n="adv.s4.desc">Mock panel defense, follow-on grant matching, and institutional investor communications.</p>
             <span class="deliverable-tag">Deliverable: Defense &amp; IR Deck</span>
           </article>
         </div>
@@ -384,7 +387,7 @@
             <option value="로봇물류·자율주행">Robotics &amp; Autonomy (로봇물류·자율주행)</option>
             <option value="사업화·평가">Commercialization &amp; Eval (사업화·평가)</option>
           </select>
-          <input type="search" id="grant-keyword" class="search-input" placeholder="Search keyword (AI, Robotics, Eval...)" aria-label="Search R&D Programs" />
+          <input type="search" id="grant-keyword" class="search-input" placeholder="Search keyword (AI, Robotics, Eval...)" data-i18n-placeholder="grants.ph.search" aria-label="Search R&D Programs" />
         </div>
         <div id="grants-list" class="grid-3"></div>
       </div>
@@ -462,19 +465,19 @@
             <p style="font-size:0.9rem;color:var(--ists-muted);" data-i18n="inquiry.info.desc">All inquiries are handled under strict confidentiality. Mutual NDA execution is available prior to sharing technical documentation.</p>
             <ul class="contact-info-list">
               <li>
-                <strong>Institute</strong>
+                <strong data-i18n="info.label.institute">Institute</strong>
                 <span data-i18n="inquiry.info.institute">Korea Institute for Science and Technology Strategy (KISTS)</span>
               </li>
               <li>
-                <strong>Leadership</strong>
+                <strong data-i18n="info.label.leadership">Leadership</strong>
                 <span data-i18n="inquiry.info.leadership">Dae-Han Park, Ph.D. · President &amp; Principal Director</span>
               </li>
               <li>
-                <strong>Official Email</strong>
+                <strong data-i18n="info.label.email">Official Email</strong>
                 director@kists.or.kr (active upon domain launch)
               </li>
               <li>
-                <strong>Location</strong>
+                <strong data-i18n="info.label.location">Location</strong>
                 Hwaseong-si, Gyeonggi-do, Republic of Korea (official office address pending registration)
               </li>
             </ul>
@@ -492,19 +495,19 @@
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-honeypot" aria-hidden="true" />
             <div class="form-grid">
               <label class="form-field">
-                <span>Full Name *</span>
-                <input type="text" name="name" required autocomplete="name" placeholder="Jane Doe" />
+                <span data-i18n="form.label.name">Full Name *</span>
+                <input type="text" name="name" required autocomplete="name" placeholder="Jane Doe" data-i18n-placeholder="form.ph.name" />
               </label>
               <label class="form-field">
-                <span>Organization / Institution *</span>
-                <input type="text" name="organization" required autocomplete="organization" placeholder="Ministry, Research Institute, or Company" />
+                <span data-i18n="form.label.org">Organization / Institution *</span>
+                <input type="text" name="organization" required autocomplete="organization" placeholder="Ministry, Research Institute, or Company" data-i18n-placeholder="form.ph.org" />
               </label>
               <label class="form-field">
-                <span>Email Address *</span>
-                <input type="email" name="email" required autocomplete="email" placeholder="name@organization.org" />
+                <span data-i18n="form.label.email">Email Address *</span>
+                <input type="email" name="email" required autocomplete="email" placeholder="name@organization.org" data-i18n-placeholder="form.ph.email" />
               </label>
               <label class="form-field">
-                <span>Inquiry Track</span>
+                <span data-i18n="form.label.topic">Inquiry Track</span>
                 <select name="topic" id="contact-topic">
                   <option value="Business Partnership &amp; Other Proposals" selected data-i18n="topic.partnership">Business Partnership &amp; Other Proposals</option>
                   <option value="Commissioned Research &amp; Joint R&amp;D" data-i18n="topic.commissioned">Commissioned Research &amp; Joint R&amp;D</option>
@@ -520,8 +523,8 @@
               </label>
             </div>
             <label class="form-field" style="margin-top:16px;">
-              <span>Project Overview / Message *</span>
-              <textarea name="message" rows="4" required maxlength="4000" placeholder="Briefly describe the research scope, target timeline, or advisory objective."></textarea>
+              <span data-i18n="form.label.message">Project Overview / Message *</span>
+              <textarea name="message" rows="4" required maxlength="4000" placeholder="Briefly describe the research scope, target timeline, or advisory objective." data-i18n-placeholder="form.ph.message"></textarea>
             </label>
             <label class="form-consent">
               <input type="checkbox" name="privacyConsent" required />
@@ -541,7 +544,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-title">Korea Institute for Science and Technology Strategy (KISTS)</div>
+          <div class="footer-title" data-i18n="footer.org.title">Korea Institute for Science and Technology Strategy (KISTS)</div>
           <div data-i18n="footer.org.sub">Independent Research &amp; Advisory Institute</div>
           <div data-i18n="footer.leadership">President &amp; Principal Director: Dae-Han Park, Ph.D.</div>
           <div>Hwaseong-si, Gyeonggi-do, Republic of Korea (official office address pending registration)</div>
