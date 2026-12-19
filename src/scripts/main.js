@@ -169,9 +169,71 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       openModal(
         "기관소개서 PDF 준비 중",
-        `${fileName} 파일이 아직 배포 경로에 배치되지 않았습니다. 최신 기관소개서 사본은 하단 Contact 이메일로 요청하시거나, 관리자 배포 체크리스트(docs/LAUNCH_CHECKLIST.md)에 따라 assets/docs/ 폴더에 파일을 배치해 주세요.`,
+        `${fileName} 파일이 아직 배포 경로에 배치되지 않았습니다. 최신 기관소개서 사본은 하단 Contact 이메일 또는 문의 폼으로 요청하시거나, 관리자 배포 체크리스트(docs/LAUNCH_CHECKLIST.md)에 따라 assets/docs/ 폴더에 파일을 배치해 주세요.`,
         link
       );
     });
+  });
+
+  // 7. Contact form submission (Vercel Serverless /api/contact + Resend)
+  const contactForm = document.getElementById("contact-form");
+  const contactSubmit = document.getElementById("contact-submit");
+  const contactStatus = document.getElementById("contact-status");
+
+  contactForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!contactStatus || !contactSubmit) return;
+
+    const fd = new FormData(contactForm);
+    const payload = {
+      name: String(fd.get("name") || "").trim(),
+      organization: String(fd.get("organization") || "").trim(),
+      email: String(fd.get("email") || "").trim(),
+      topic: String(fd.get("topic") || "").trim(),
+      message: String(fd.get("message") || "").trim(),
+      website: String(fd.get("website") || "").trim(),
+      privacyConsent: fd.get("privacyConsent") === "on"
+    };
+
+    if (!payload.name || !payload.organization || !payload.email || !payload.message) {
+      contactStatus.textContent = "필수 항목(*)을 모두 입력해 주세요.";
+      contactStatus.dataset.state = "error";
+      return;
+    }
+    if (!payload.privacyConsent) {
+      contactStatus.textContent = "개인정보 수집·이용에 동의해 주세요.";
+      contactStatus.dataset.state = "error";
+      return;
+    }
+
+    contactSubmit.disabled = true;
+    contactStatus.textContent = "전송 중입니다...";
+    contactStatus.dataset.state = "pending";
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const contentType = res.headers.get("content-type") || "";
+      const data = contentType.includes("application/json") ? await res.json() : {};
+      if (res.ok && data.ok) {
+        contactStatus.textContent = "문의가 정상 접수되었습니다. 검토 후 회신드리겠습니다.";
+        contactStatus.dataset.state = "success";
+        contactForm.reset();
+      } else if (res.status === 404 || res.status === 501) {
+        contactStatus.textContent = "로컬 정적 서버에서는 /api/contact가 비활성 상태입니다. Vercel 배포 및 RESEND_API_KEY 설정 후 자동 활성화됩니다.";
+        contactStatus.dataset.state = "error";
+      } else {
+        contactStatus.textContent = data.error || "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+        contactStatus.dataset.state = "error";
+      }
+    } catch (_) {
+      contactStatus.textContent = "네트워크 또는 배포 서버 연결을 확인해 주세요.";
+      contactStatus.dataset.state = "error";
+    } finally {
+      contactSubmit.disabled = false;
+    }
   });
 });

@@ -16,7 +16,7 @@ const EXPECTED_MEDIA = [
   "track-bio-deeptech.webp"
 ];
 
-const EXPECTED_BROCHURE = "과학기술전략연구원(ISTS)_기관소개서_2026.pdf";
+const EXPECTED_BROCHURE = "과학기술전략연구원(KISTS)_기관소개서_2026.pdf";
 
 async function exists(p) {
   try {

@@ -1,0 +1,36 @@
+name: KISTS Web CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JS/MJS syntax
+        run: |
+          node --check src/scripts/main.js
+          node --check src/scripts/grants-ui.js
+          node --check scripts/fetch_grants.mjs
+          node --check scripts/build_dist.mjs
+          node --check api/contact.js
+
+      - name: Verify grants pipeline (dry-run)
+        run: node scripts/fetch_grants.mjs --dry-run
+
+      - name: Build static dist bundle
+        run: |
+          node scripts/build_dist.mjs
+          test -f dist/index.html
+          test -f dist/privacy.html
