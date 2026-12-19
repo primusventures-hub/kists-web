@@ -730,7 +730,7 @@ export async function initHeroAccordion() {
           <div class="hacc-overlay" aria-hidden="true"></div>
           <div class="hacc-strip-label" aria-hidden="true">
             <span class="hacc-strip-num">${esc(p.num)}</span>
-            <span class="hacc-strip-text">${esc(c.strip)}</span>
+            <span class="hacc-strip-text">${esc(p.en.strip)}</span>
           </div>
           <div class="hacc-content">
             <div class="hacc-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>${esc(p.num)} / 07 · ${esc(c.strip)}</div>
@@ -766,7 +766,7 @@ export async function initHeroAccordion() {
             <div class="hacc-actions">
               <a class="hacc-btn hacc-btn-light" href="${esc(p.ctaHref)}">${esc(c.cta1)}</a>
               <a class="hacc-btn hacc-btn-ghost" href="${esc(p.cta2Href)}">${esc(c.cta2)}</a>
-              <a class="hacc-btn hacc-btn-outline" href="#inquiry">Inquire</a>
+              <a class="hacc-btn hacc-btn-outline" href="#inquiry">${esc(c.cta3 || ({ en: "Inquire", ko: "자문 문의", ja: "お問い合わせ", zh: "咨询合作", es: "Consultar", fr: "Nous contacter" }[lang] || "Inquire"))}</a>
             </div>
           </div>
         </article>

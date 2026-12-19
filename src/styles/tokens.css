@@ -1321,7 +1321,7 @@ html[lang="zh"] .brand-full {
   align-items: center;
   justify-content: flex-end;
   gap: 14px;
-  padding: 26px 8px 34px;
+  padding: 26px 8px 72px;
   color: #f8fafc;
   opacity: 1;
   transition: opacity 0.25s ease;
@@ -1337,9 +1337,9 @@ html[lang="zh"] .brand-full {
 .hacc-strip-text {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   white-space: nowrap;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
