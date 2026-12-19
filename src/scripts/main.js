@@ -391,6 +391,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contact-form");
   const contactSubmit = document.getElementById("contact-submit");
   const contactStatus = document.getElementById("contact-status");
+  const contactTopicSelect = document.getElementById("contact-topic");
+
+  const selectInquiryTopic = (topic) => {
+    if (!contactTopicSelect || !topic) return;
+    const match = Array.from(contactTopicSelect.options).find(
+      (opt) => opt.value === topic || opt.value.toLowerCase().includes(String(topic).toLowerCase())
+    );
+    if (match) contactTopicSelect.value = match.value;
+  };
+  window.kistsSelectInquiryTopic = (topic, scroll = true) => {
+    selectInquiryTopic(topic);
+    if (scroll) {
+      document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+  const initialTopicParam = new URLSearchParams(window.location.search).get("topic");
+  if (initialTopicParam) {
+    selectInquiryTopic(initialTopicParam);
+  }
 
   const setStatus = (key, state, customText = "") => {
     if (!contactStatus) return;

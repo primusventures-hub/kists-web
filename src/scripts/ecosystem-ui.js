@@ -263,6 +263,13 @@ export async function initEcosystemSection() {
     });
   };
 
+  window.kistsFocusEcosystem = (sector = "all") => {
+    activeSector = sector || "all";
+    activeStage = "all";
+    render();
+    document.getElementById("ecosystem")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   window.addEventListener("kists:langchange", render);
   render();
 }

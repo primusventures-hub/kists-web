@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI semiconductor supply chains, advanced packaging, clean energy grids, and climate-tech policy mixes at KISTS." />
+  <title>06 · Semiconductor & Climate Tech | KISTS</title>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+</head>
+<body data-domain-slug="semicon-energy">
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="KISTS Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="kistsPrismSub" x1="12" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7DD3FC"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <rect x="8.5" y="7" width="4.4" height="22" rx="1.6" fill="#FFFFFF"/>
+            <path d="M15.4 18L25 7.6C25.5 7.1 26.2 7 26.9 7H29.6L19.6 18L29.6 29H26.9C26.2 29 25.4 28.7 24.9 28.1L15.4 18Z" fill="url(#kistsPrismSub)"/>
+            <circle cx="26.8" cy="18" r="2.1" fill="#E0F2FE"/>
+          </svg>
+        </span>
+        <span class="brand-lockup">
+          <span class="brand-mark">KISTS</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-titles">
+            <span class="brand-full" data-i18n="brand.full">Korea Institute for Science and Technology Strategy</span>
+            <span class="brand-en-sub" aria-hidden="true">Korea Institute for Science and Technology Strategy</span>
+          </span>
+        </span>
+      </a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <div id="primary-nav" class="nav-wrap">
+        <nav aria-label="Primary Navigation">
+          <ul class="gnb">
+            <li><a href="./index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="./index.html#methods" data-i18n="nav.methods">Methodologies</a></li>
+            <li><a href="./index.html#research" data-i18n="nav.research">Domains</a></li>
+            <li><a href="./index.html#advisory" data-i18n="nav.advisory">Advisory</a></li>
+            <li><a href="./index.html#grants" data-i18n="nav.grants">Programs</a></li>
+            <li><a href="./index.html#insights" data-i18n="nav.insights">Insights</a></li>
+            <li><a href="./index.html#inquiry" class="btn-nav" data-i18n="nav.cta">Inquire</a></li>
+          </ul>
+        </nav>
+        <label class="lang-select-wrap">
+          <span class="sr-only">Language</span>
+          <select id="lang-select" class="lang-select" aria-label="Select Language">
+            <option value="en">EN · English</option>
+            <option value="ko">KO · 한국어</option>
+            <option value="ja">JA · 日本語</option>
+            <option value="zh">ZH · 中文</option>
+            <option value="es">ES · Español</option>
+            <option value="fr">FR · Français</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="domain-page-root"></main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title" data-i18n="footer.org.title">Korea Institute for Science and Technology Strategy (KISTS)</div>
+          <div data-i18n="footer.org.sub">Independent Research &amp; Advisory Institute</div>
+          <div data-i18n="footer.leadership">President &amp; Principal Director: Dae-Han Park</div>
+        </div>
+        <div>
+          <div class="footer-title">Contact</div>
+          <div>E. director@kists.or.kr (active upon domain launch)</div>
+          <div>
+            <a href="./privacy.html" class="footer-link" data-i18n="footer.privacy">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <div class="footer-copy">© 2026 Korea Institute for Science and Technology Strategy (KISTS). All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./scripts/main.js"></script>
+  <script type="module">
+    import { initI18n } from "./scripts/i18n.js";
+    import { initDomainPage } from "./scripts/domain-page.js";
+    await initI18n();
+    await initDomainPage();
+  </script>
+</body>
+</html>

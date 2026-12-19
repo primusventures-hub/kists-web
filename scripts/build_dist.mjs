@@ -23,6 +23,14 @@ const EXPECTED_MEDIA = [
 const REWRITE_TARGETS = [
   "index.html",
   "admin.html",
+  "privacy.html",
+  "domain-physical-ai.html",
+  "domain-ai-bio.html",
+  "domain-smart-logistics.html",
+  "domain-national-rd.html",
+  "domain-valuation-ir.html",
+  "domain-semicon-energy.html",
+  "domain-living-twin.html",
   path.join("scripts", "grants-ui.js"),
   path.join("scripts", "i18n.js"),
   path.join("scripts", "main.js"),
@@ -30,6 +38,7 @@ const REWRITE_TARGETS = [
   path.join("scripts", "living-engine.js"),
   path.join("scripts", "hero-accordion.js"),
   path.join("scripts", "ecosystem-ui.js"),
+  path.join("scripts", "domain-page.js"),
   path.join("scripts", "admin.js")
 ];
 

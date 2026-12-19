@@ -1,12 +1,16 @@
 // KISTS Horizontal Expanding Accordion Hero (A.com kinetic architecture adapted for a global S&T strategy institute)
+// Every panel 01–07 links to its own dedicated non-overlapping page, sector-filtered DB, and unique action.
 
 const PANELS = [
   {
     id: "ai-robotics",
     num: "01",
     image: "../assets/media/track-ai-robotics.webp",
-    ctaHref: "#research",
+    ctaHref: "./domain-physical-ai.html",
     cta2Href: "#ecosystem",
+    cta2Sector: "mobility",
+    cta3Href: "#inquiry",
+    cta3Topic: "Physical AI, Robotics & Autonomous Logistics",
     metric1Key: "robotDensity",
     metric2Val: "603K",
     srcUrl: "https://ifr.org/worldrobotics/report-2026",
@@ -21,8 +25,9 @@ const PANELS = [
       badge: "VERIFIED SIGNAL",
       cardTitle: "7.0× Global Robot Density",
       cardBody: "South Korea leads globally at 1,066 robots per 10,000 workers vs. 152 average (IFR).",
-      cta1: "Explore Track",
-      cta2: "Digital-Twin DB"
+      cta1: "Physical AI Page →",
+      cta2: "Mobility & Robot DB",
+      cta3: "Robotics Advisory"
     },
     ko: {
       strip: "피지컬 AI",
@@ -35,8 +40,9 @@ const PANELS = [
       badge: "실증 시그널",
       cardTitle: "글로벌 평균 7.0배 로봇 밀도",
       cardBody: "대한민국 제조업 로봇 밀도는 근로자 1만 명당 1,066대로 세계 1위입니다 (IFR 기준).",
-      cta1: "트랙 상세 보기",
-      cta2: "디지털트윈 DB"
+      cta1: "피지컬 AI 상세 페이지 →",
+      cta2: "모빌리티·로봇 DB",
+      cta3: "로보틱스 자문 문의"
     },
     ja: {
       strip: "フィジカルAI",
@@ -49,8 +55,9 @@ const PANELS = [
       badge: "実証シグナル",
       cardTitle: "世界平均の7.0倍のロボット密度",
       cardBody: "韓国の製造業ロボット密度は1万人あたり1,066台で世界首位 (IFR)。",
-      cta1: "トラック詳細",
-      cta2: "デジタルツイン"
+      cta1: "フィジカルAI専用ページ →",
+      cta2: "モビリティDB",
+      cta3: "ロボティクス相談"
     },
     zh: {
       strip: "具身智能",
@@ -63,8 +70,9 @@ const PANELS = [
       badge: "实证信号",
       cardTitle: "全球均值7.0倍机器人密度",
       cardBody: "韩国制造业每万名工人拥有1,066台机器人，位居全球第一 (IFR)。",
-      cta1: "查看轨道",
-      cta2: "数字孪生库"
+      cta1: "具身智能专题页 →",
+      cta2: "出行与机器人库",
+      cta3: "机器人咨询"
     },
     es: {
       strip: "IA FÍSICA",
@@ -77,8 +85,9 @@ const PANELS = [
       badge: "SEÑAL VERIFICADA",
       cardTitle: "7.0× Densidad Robótica Global",
       cardBody: "Corea lidera con 1,066 robots por cada 10,000 trabajadores frente a 152 (IFR).",
-      cta1: "Ver línea",
-      cta2: "Matriz Digital"
+      cta1: "Página IA Física →",
+      cta2: "DB Movilidad",
+      cta3: "Asesoría Robótica"
     },
     fr: {
       strip: "IA PHYSIQUE",
@@ -91,16 +100,20 @@ const PANELS = [
       badge: "SIGNAL VÉRIFIÉ",
       cardTitle: "Densité robotique 7,0× moyenne",
       cardBody: "La Corée mène avec 1 066 robots pour 10 000 employés contre 152 (IFR).",
-      cta1: "Voir l’axe",
-      cta2: "Jumeau Numérique"
+      cta1: "Page IA Physique →",
+      cta2: "DB Mobilité",
+      cta3: "Conseil Robotique"
     }
   },
   {
     id: "ai-bio",
     num: "02",
     image: "../assets/media/team-bio-sdl.webp",
-    ctaHref: "#research",
+    ctaHref: "./domain-ai-bio.html",
     cta2Href: "#ecosystem",
+    cta2Sector: "bio",
+    cta3Href: "#inquiry",
+    cta3Topic: "AI x Bio, Self-Driving Labs & Healthcare",
     metric1Val: "$101B",
     metric2Val: "5 Tracks",
     srcUrl: "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech",
@@ -115,8 +128,9 @@ const PANELS = [
       badge: "GLOBAL TREND",
       cardTitle: "AI for Science Inflection",
       cardBody: "McKinsey tracks $101B in bioengineering investment momentum driving automated labs.",
-      cta1: "Explore Track",
-      cta2: "Digital-Twin DB"
+      cta1: "AI × Bio & SDL Page →",
+      cta2: "Bio & SDL Tracks",
+      cta3: "Bio Hub Advisory"
     },
     ko: {
       strip: "AI×바이오·SDL",
@@ -129,8 +143,9 @@ const PANELS = [
       badge: "글로벌 동향",
       cardTitle: "AI for Science 구조적 전환",
       cardBody: "McKinsey 기준 글로벌 바이오엔지니어링 투자 규모는 1,010억 달러에 달합니다.",
-      cta1: "트랙 상세 보기",
-      cta2: "디지털트윈 DB"
+      cta1: "AI×바이오 상세 페이지 →",
+      cta2: "바이오·SDL 트랙 DB",
+      cta3: "바이오 자문 문의"
     },
     ja: {
       strip: "AI×バイオ",
@@ -143,8 +158,9 @@ const PANELS = [
       badge: "世界動向",
       cardTitle: "AI for Scienceの転換点",
       cardBody: "McKinsey報告ではバイオ工学投資は1,010億ドル規模に達しています。",
-      cta1: "トラック詳細",
-      cta2: "デジタルツイン"
+      cta1: "AI×バイオ専用ページ →",
+      cta2: "バイオ・SDL DB",
+      cta3: "バイオ相談"
     },
     zh: {
       strip: "AI×生物",
@@ -157,8 +173,9 @@ const PANELS = [
       badge: "全球趋势",
       cardTitle: "AI驱动科学拐点",
       cardBody: "麦肯锡数据显示生物工程投资动能达1,010亿美元。",
-      cta1: "查看轨道",
-      cta2: "数字孪生库"
+      cta1: "AI×生物专题页 →",
+      cta2: "生物与SDL库",
+      cta3: "生物领域咨询"
     },
     es: {
       strip: "IA × BIO",
@@ -171,8 +188,9 @@ const PANELS = [
       badge: "TENDENCIA GLOBAL",
       cardTitle: "Inflexión en AI for Science",
       cardBody: "McKinsey registra $101B en capital de bioingeniería impulsando laboratorios autónomos.",
-      cta1: "Ver línea",
-      cta2: "Matriz Digital"
+      cta1: "Página IA × Bio →",
+      cta2: "DB Bio y SDL",
+      cta3: "Asesoría Bio"
     },
     fr: {
       strip: "IA × BIO",
@@ -185,16 +203,19 @@ const PANELS = [
       badge: "TENDANCE MONDIALE",
       cardTitle: "Tournant AI for Science",
       cardBody: "McKinsey recense 101 Md$ d’investissements en bio-ingénierie.",
-      cta1: "Voir l’axe",
-      cta2: "Jumeau Numérique"
+      cta1: "Page IA × Bio →",
+      cta2: "DB Bio & SDL",
+      cta3: "Conseil Bio"
     }
   },
   {
     id: "logistics-twin",
     num: "03",
     image: "../assets/media/track-logistics-twin.webp",
-    ctaHref: "#research",
+    ctaHref: "./domain-smart-logistics.html",
     cta2Href: "#ecosystem",
+    cta2Sector: "logistics",
+    cta3Href: "#advisory",
     metric1Val: "117.5K",
     metric2Val: "+21%",
     srcUrl: "https://ifr.org/worldrobotics/report-2026",
@@ -209,8 +230,9 @@ const PANELS = [
       badge: "SECTOR GROWTH",
       cardTitle: "Logistics Automation Surge",
       cardBody: "Professional logistics robotics reached 117.5K units globally, growing +21% YoY (IFR).",
-      cta1: "Explore Track",
-      cta2: "Digital-Twin DB"
+      cta1: "Smart Logistics Page →",
+      cta2: "Logistics Track DB",
+      cta3: "4-Stage Validation"
     },
     ko: {
       strip: "스마트 물류",
@@ -223,8 +245,9 @@ const PANELS = [
       badge: "성장 지표",
       cardTitle: "물류 자동화 로봇 급성장",
       cardBody: "IFR 기준 글로벌 전문 물류 로봇 설치량은 11.75만 대로 전년 대비 +21% 증가했습니다.",
-      cta1: "트랙 상세 보기",
-      cta2: "디지털트윈 DB"
+      cta1: "스마트 물류 상세 페이지 →",
+      cta2: "물류·AMR 트랙 DB",
+      cta3: "4단계 실증 프로세스"
     },
     ja: {
       strip: "スマート物流",
@@ -237,8 +260,9 @@ const PANELS = [
       badge: "成長指標",
       cardTitle: "物流自動化需要の急拡大",
       cardBody: "専門物流ロボットは11.75万台に達し前年比+21%成長 (IFR)。",
-      cta1: "トラック詳細",
-      cta2: "デジタルツイン"
+      cta1: "スマート物流専用ページ →",
+      cta2: "物流トラックDB",
+      cta3: "4段階実証プロセス"
     },
     zh: {
       strip: "智慧物流",
@@ -251,8 +275,9 @@ const PANELS = [
       badge: "行业增长",
       cardTitle: "物流自动化高速增长",
       cardBody: "IFR报告显示专业物流机器人达11.75万台，同比增长21%。",
-      cta1: "查看轨道",
-      cta2: "数字孪生库"
+      cta1: "智慧物流专题页 →",
+      cta2: "物流轨道库",
+      cta3: "4阶段实证流程"
     },
     es: {
       strip: "LOGÍSTICA TWIN",
@@ -265,8 +290,9 @@ const PANELS = [
       badge: "CRECIMIENTO",
       cardTitle: "Auge de Logística Robótica",
       cardBody: "Los robots logísticos alcanzaron 117.5K unidades (+21% YoY, IFR).",
-      cta1: "Ver línea",
-      cta2: "Matriz Digital"
+      cta1: "Página Logística →",
+      cta2: "DB Logística",
+      cta3: "Proceso 4 Etapas"
     },
     fr: {
       strip: "LOGISTIQUE TWIN",
@@ -279,16 +305,18 @@ const PANELS = [
       badge: "CROISSANCE",
       cardTitle: "Essor de la logistique AMR",
       cardBody: "117,5K robots logistiques installés dans le monde (+21 % YoY, IFR).",
-      cta1: "Voir l’axe",
-      cta2: "Jumeau Numérique"
+      cta1: "Page Logistique →",
+      cta2: "DB Logistique",
+      cta3: "Processus 4 Étapes"
     }
   },
   {
     id: "national-rd",
     num: "04",
     image: "../assets/media/team-policy-roundtable.webp",
-    ctaHref: "#grants",
-    cta2Href: "#evidence-dashboard",
+    ctaHref: "./domain-national-rd.html",
+    cta2Href: "#grants",
+    cta3Href: "#methods",
     metric1Key: "rdBudget",
     metric2Val: "+19.3%",
     srcUrl: "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159",
@@ -303,8 +331,9 @@ const PANELS = [
       badge: "POLICY BENCHMARK",
       cardTitle: "Historic 2026 R&D Rebound",
       cardBody: "Korea's 2026 national R&D budget reaches 35.3T KRW (+19.3% YoY), led by AI (+106.1%).",
-      cta1: "View Programs",
-      cta2: "Evidence Data"
+      cta1: "National R&D Page →",
+      cta2: "Live Grant Feed",
+      cta3: "6 Methodologies"
     },
     ko: {
       strip: "국가 R&D 정책",
@@ -317,8 +346,9 @@ const PANELS = [
       badge: "정책 벤치마크",
       cardTitle: "2026 국가 R&D 예산 반등",
       cardBody: "과기정통부 기준 2026년 국가 R&D 예산은 35.3조 원(+19.3%), AI 분야 +106.1% 확대.",
-      cta1: "공고 피드 보기",
-      cta2: "실증 통계 DB"
+      cta1: "국가 R&D 상세 페이지 →",
+      cta2: "과제 공고 피드",
+      cta3: "6대 연구방법론"
     },
     ja: {
       strip: "国家R&D政策",
@@ -331,8 +361,9 @@ const PANELS = [
       badge: "政策基準",
       cardTitle: "2026年R&D予算の大幅拡大",
       cardBody: "韓国国家R&D予算は35.3兆ウォン(+19.3%)、AI分野は+106.1%。",
-      cta1: "公募フィード",
-      cta2: "統計データ"
+      cta1: "国家R&D専用ページ →",
+      cta2: "公募フィード",
+      cta3: "6大研究手法"
     },
     zh: {
       strip: "国家研发政策",
@@ -345,8 +376,9 @@ const PANELS = [
       badge: "政策基准",
       cardTitle: "2026国家研发预算扩张",
       cardBody: "韩国2026年国家R&D预算达35.3万亿韩元(+19.3%)，AI领域增长106.1%。",
-      cta1: "浏览课题",
-      cta2: "实证数据"
+      cta1: "国家R&D专题页 →",
+      cta2: "课题公报动态",
+      cta3: "6大研究方法论"
     },
     es: {
       strip: "POLÍTICA I+D",
@@ -359,8 +391,9 @@ const PANELS = [
       badge: "REFERENCIA POLÍTICA",
       cardTitle: "Expansión I+D Corea 2026",
       cardBody: "El presupuesto nacional alcanza 35.3T KRW (+19.3% YoY), liderado por IA (+106.1%).",
-      cta1: "Ver programas",
-      cta2: "Ver evidencia"
+      cta1: "Página I+D Nacional →",
+      cta2: "Convocatorias",
+      cta3: "6 Metodologías"
     },
     fr: {
       strip: "POLITIQUE R&D",
@@ -373,16 +406,19 @@ const PANELS = [
       badge: "REPÈRE POLITIQUE",
       cardTitle: "Rebond R&D Corée 2026",
       cardBody: "Le budget national atteint 35,3T KRW (+19,3 % YoY), porté par l’IA (+106,1 %).",
-      cta1: "Voir programmes",
-      cta2: "Voir données"
+      cta1: "Page R&D Nationale →",
+      cta2: "Appels à projets",
+      cta3: "6 Méthodologies"
     }
   },
   {
     id: "valuation",
     num: "05",
     image: "../assets/media/team-valuation-advisory.webp",
-    ctaHref: "#research",
-    cta2Href: "#inquiry",
+    ctaHref: "./domain-valuation-ir.html",
+    cta2Href: "#insights",
+    cta3Href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
+    cta3External: true,
     metric1Val: "$21B",
     metric2Val: "$1T+",
     srcUrl: "https://www.marketscale.com/industries/industrial-iot/physical-ai-value-may-move-from-robot-hardware-to-deployment-mckinsey-finds",
@@ -397,8 +433,9 @@ const PANELS = [
       badge: "CAPITAL SIGNAL",
       cardTitle: "From Hardware to Deployment",
       cardBody: "McKinsey notes Physical AI value shifting toward real-world deployment ecosystems ($1T+ by 2035).",
-      cta1: "Explore Track",
-      cta2: "Advisory Inquiry"
+      cta1: "Valuation & IR Page →",
+      cta2: "Valuation Insights",
+      cta3: "Institute Profile PDF"
     },
     ko: {
       strip: "가치평가·IR",
@@ -411,8 +448,9 @@ const PANELS = [
       badge: "자본 시그널",
       cardTitle: "하드웨어에서 현장 배치 가치로",
       cardBody: "McKinsey는 피지컬 AI 가치가 2035년 1조 달러 이상 규모로 확대될 것으로 전망합니다.",
-      cta1: "트랙 상세 보기",
-      cta2: "자문 문의"
+      cta1: "가치평가·IR 상세 페이지 →",
+      cta2: "밸류에이션 인사이트",
+      cta3: "기관소개서 PDF"
     },
     ja: {
       strip: "技術価値評価",
@@ -425,8 +463,9 @@ const PANELS = [
       badge: "資本シグナル",
       cardTitle: "現場実装価値へのシフト",
       cardBody: "McKinsey予測でフィジカルAI市場は2035年に1兆ドル超規模へ。",
-      cta1: "トラック詳細",
-      cta2: "相談する"
+      cta1: "価値評価・IR専用ページ →",
+      cta2: "評価インサイト",
+      cta3: "機関紹介PDF"
     },
     zh: {
       strip: "技术估值",
@@ -439,8 +478,9 @@ const PANELS = [
       badge: "资本信号",
       cardTitle: "从硬件转向现场部署价值",
       cardBody: "麦肯锡预测2035年具身智能价值将突破1万亿美元。",
-      cta1: "查看轨道",
-      cta2: "咨询合作"
+      cta1: "技术估值专题页 →",
+      cta2: "估值洞察简报",
+      cta3: "机构简介 PDF"
     },
     es: {
       strip: "VALORACIÓN IR",
@@ -453,8 +493,9 @@ const PANELS = [
       badge: "SEÑAL DE CAPITAL",
       cardTitle: "Valor en Despliegue Real",
       cardBody: "McKinsey estima el valor de la IA física en más de $1T hacia 2035.",
-      cta1: "Ver línea",
-      cta2: "Consultar"
+      cta1: "Página Valoración →",
+      cta2: "Notas de Valoración",
+      cta3: "PDF Institucional"
     },
     fr: {
       strip: "VALORISATION",
@@ -467,16 +508,20 @@ const PANELS = [
       badge: "SIGNAL CAPITAL",
       cardTitle: "Vers la valeur de déploiement",
       cardBody: "McKinsey estime l’écosystème IA physique à plus de 1 000 Md$ d’ici 2035.",
-      cta1: "Voir l’axe",
-      cta2: "Nous contacter"
+      cta1: "Page Valorisation →",
+      cta2: "Analyses IR",
+      cta3: "PDF Institutionnel"
     }
   },
   {
     id: "semicon-energy",
     num: "06",
     image: "../assets/media/hero-atrium.webp",
-    ctaHref: "#ecosystem",
-    cta2Href: "#inquiry",
+    ctaHref: "./domain-semicon-energy.html",
+    cta2Href: "#ecosystem",
+    cta2Sector: "semicon",
+    cta3Href: "#inquiry",
+    cta3Topic: "S&T Policy, Foresight & Regulatory Research",
     metric1Val: "10 Tracks",
     metric2Val: "2026–2040",
     srcUrl: "https://www.isi.fraunhofer.de/en/competence-center/foresight.html",
@@ -491,8 +536,9 @@ const PANELS = [
       badge: "ECOSYSTEM MATRIX",
       cardTitle: "Dual Industrial Backbone",
       cardBody: "5 semiconductor & materials tracks + 5 energy & climate tracks inside KISTS Digital Twin.",
-      cta1: "Open Matrix",
-      cta2: "Advisory Inquiry"
+      cta1: "Semicon & Energy Page →",
+      cta2: "Semicon & MPE DB",
+      cta3: "Policy & Foresight Inquiry"
     },
     ko: {
       strip: "반도체·에너지",
@@ -505,8 +551,9 @@ const PANELS = [
       badge: "디지털트윈 매트릭스",
       cardTitle: "양대 국가 전략 인프라",
       cardBody: "반도체·소부장 5개 트랙과 에너지·기후테크 5개 트랙이 상시 연동됩니다.",
-      cta1: "매트릭스 보기",
-      cta2: "자문 문의"
+      cta1: "반도체·에너지 상세 페이지 →",
+      cta2: "반도체·소부장 DB",
+      cta3: "정책·공급망 자문 문의"
     },
     ja: {
       strip: "半導体・環境",
@@ -519,8 +566,9 @@ const PANELS = [
       badge: "エコシステム",
       cardTitle: "二大戦略インフラ",
       cardBody: "半導体5トラック・エネルギー5トラックを常時追跡。",
-      cta1: "マトリクスを見る",
-      cta2: "相談する"
+      cta1: "半導体・環境専用ページ →",
+      cta2: "半導体・素材DB",
+      cta3: "政策・供給網相談"
     },
     zh: {
       strip: "半导体·能源",
@@ -533,8 +581,9 @@ const PANELS = [
       badge: "生态矩阵",
       cardTitle: "两大战略产业底座",
       cardBody: "数字孪生矩阵内含5个半导体轨道与5个能源气候轨道。",
-      cta1: "查看矩阵",
-      cta2: "咨询合作"
+      cta1: "半导体与能源专题页 →",
+      cta2: "半导体轨道库",
+      cta3: "政策与供应链咨询"
     },
     es: {
       strip: "SEMICON / ENERGÍA",
@@ -547,8 +596,9 @@ const PANELS = [
       badge: "MATRIZ ECOSISTEMA",
       cardTitle: "Doble Columna Industrial",
       cardBody: "5 líneas de semiconductores + 5 de energía y clima integradas en el gemelo digital.",
-      cta1: "Ver matriz",
-      cta2: "Consultar"
+      cta1: "Página Semicon/Energía →",
+      cta2: "DB Semiconductores",
+      cta3: "Consulta Política"
     },
     fr: {
       strip: "SEMICON / ÉNERGIE",
@@ -561,16 +611,19 @@ const PANELS = [
       badge: "MATRICE ÉCOSYSTÈME",
       cardTitle: "Double socle industriel",
       cardBody: "5 axes semi-conducteurs + 5 axes énergie/climat intégrés au jumeau numérique.",
-      cta1: "Ouvrir la matrice",
-      cta2: "Nous contacter"
+      cta1: "Page Semicon/Énergie →",
+      cta2: "DB Semi-conducteurs",
+      cta3: "Conseil Politique"
     }
   },
   {
     id: "digital-twin",
     num: "07",
     image: "../assets/media/team-ai-robotics.webp",
-    ctaHref: "#ecosystem",
+    ctaHref: "./domain-living-twin.html",
     cta2Href: "#evidence-dashboard",
+    cta3Href: "#ecosystem",
+    cta3Sector: "all",
     metric1Key: "partners",
     metric2Val: "180 mo",
     srcUrl: "https://www.rand.org/topics/research-methods.html",
@@ -585,8 +638,9 @@ const PANELS = [
       badge: "LIVING ENGINE",
       cardTitle: "180-Month Living Architecture",
       cardBody: "Annual concepts, seasonal moods, and longitudinal statistics updated via /admin.",
-      cta1: "Open 32-Track DB",
-      cta2: "Evidence DB"
+      cta1: "15-Yr Living Page →",
+      cta2: "Empirical Stats DB",
+      cta3: "Full 32-Track Matrix"
     },
     ko: {
       strip: "15년 디지털트윈",
@@ -599,8 +653,9 @@ const PANELS = [
       badge: "리빙 엔진",
       cardTitle: "180개월 살아있는 아키텍처",
       cardBody: "연간 컨셉·계절 톤·종단 통계를 관리자 백엔드(/admin)에서 상시 추적·업데이트합니다.",
-      cta1: "32개 매트릭스",
-      cta2: "실증 통계 DB"
+      cta1: "15년 리빙 아키텍처 페이지 →",
+      cta2: "실증 통계 DB",
+      cta3: "32개 전체 매트릭스"
     },
     ja: {
       strip: "15年ツインDB",
@@ -613,8 +668,9 @@ const PANELS = [
       badge: "リビングエンジン",
       cardTitle: "180か月の縦断アーキテクチャ",
       cardBody: "年次テーマ・季節表現・統計を管理画面(/admin)から継続更新。",
-      cta1: "32トラックDB",
-      cta2: "統計データ"
+      cta1: "15年リビング専用ページ →",
+      cta2: "実証統計DB",
+      cta3: "全32トラック"
     },
     zh: {
       strip: "15年数字孪生",
@@ -627,8 +683,9 @@ const PANELS = [
       badge: "活态引擎",
       cardTitle: "180个月活态架构",
       cardBody: "年度主题、季节风格与纵向统计可通过管理后台(/admin)实时更新。",
-      cta1: "32轨道矩阵",
-      cta2: "实证数据"
+      cta1: "15年活态架构页 →",
+      cta2: "实证统计库",
+      cta3: "全部32轨道矩阵"
     },
     es: {
       strip: "GEMELO 15 AÑOS",
@@ -641,8 +698,9 @@ const PANELS = [
       badge: "MOTOR VIVO",
       cardTitle: "Arquitectura de 180 Meses",
       cardBody: "Conceptos anuales, estaciones y estadísticas gestionadas desde /admin.",
-      cta1: "Abrir Matriz 32",
-      cta2: "Ver evidencia"
+      cta1: "Página Gemelo 15 Años →",
+      cta2: "Estadísticas Empíricas",
+      cta3: "Matriz 32 Líneas"
     },
     fr: {
       strip: "JUMEAU 15 ANS",
@@ -655,8 +713,9 @@ const PANELS = [
       badge: "MOTEUR VIVANT",
       cardTitle: "Architecture sur 180 mois",
       cardBody: "Thèmes annuels, saisons et statistiques pilotés depuis /admin.",
-      cta1: "Matrice 32 axes",
-      cta2: "Voir données"
+      cta1: "Page Jumeau 15 Ans →",
+      cta2: "Statistiques Empiriques",
+      cta3: "Matrice 32 Axes"
     }
   }
 ];
@@ -724,6 +783,15 @@ export async function initHeroAccordion() {
       const c = p[lang] || p.en;
       const isActive = idx === activeIndex;
       const m1 = getMetric1(p, lang);
+      const cta2Attr = p.cta2Sector ? ` data-eco-jump="${esc(p.cta2Sector)}"` : "";
+      const cta3Attr = p.cta3Topic
+        ? ` data-inquiry-topic="${esc(p.cta3Topic)}"`
+        : p.cta3Sector
+          ? ` data-eco-jump="${esc(p.cta3Sector)}"`
+          : p.cta3External
+            ? ' target="_blank" rel="noopener"'
+            : "";
+
       return `
         <article class="hacc-panel${isActive ? " is-active" : ""}" data-hacc-idx="${idx}" role="tab" aria-selected="${isActive}" tabindex="${isActive ? "0" : "-1"}">
           <img class="hacc-bg" src="${esc(p.image)}" alt="${esc(c.title)}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" />
@@ -765,8 +833,8 @@ export async function initHeroAccordion() {
             </div>
             <div class="hacc-actions">
               <a class="hacc-btn hacc-btn-light" href="${esc(p.ctaHref)}">${esc(c.cta1)}</a>
-              <a class="hacc-btn hacc-btn-ghost" href="${esc(p.cta2Href)}">${esc(c.cta2)}</a>
-              <a class="hacc-btn hacc-btn-outline" href="#inquiry">${esc(c.cta3 || ({ en: "Inquire", ko: "자문 문의", ja: "お問い合わせ", zh: "咨询合作", es: "Consultar", fr: "Nous contacter" }[lang] || "Inquire"))}</a>
+              <a class="hacc-btn hacc-btn-ghost" href="${esc(p.cta2Href)}"${cta2Attr}>${esc(c.cta2)}</a>
+              <a class="hacc-btn hacc-btn-outline" href="${esc(p.cta3Href)}"${cta3Attr}>${esc(c.cta3)}</a>
             </div>
           </div>
         </article>
@@ -788,6 +856,24 @@ export async function initHeroAccordion() {
         if (Number.isNaN(idx) || idx === activeIndex) return;
         activeIndex = idx;
         render();
+      });
+    });
+
+    root.querySelectorAll("[data-eco-jump]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (typeof window.kistsFocusEcosystem === "function") {
+          e.preventDefault();
+          window.kistsFocusEcosystem(link.dataset.ecoJump || "all");
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-inquiry-topic]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (typeof window.kistsSelectInquiryTopic === "function") {
+          e.preventDefault();
+          window.kistsSelectInquiryTopic(link.dataset.inquiryTopic, true);
+        }
       });
     });
 

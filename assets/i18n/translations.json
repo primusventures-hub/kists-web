@@ -135,7 +135,14 @@
     "info.label.leadership": "Leadership",
     "info.label.email": "Official Email",
     "info.label.location": "Location",
-    "track.cta": "Explore Research Team & Process →"
+    "track.cta": "Explore Research Team & Process →",
+    "media.d1.title": "Physical AI, Robotics & Autonomy",
+    "media.d1.desc": "Autonomous mobility software verification, industrial robotics testbeds, and national R&D roadmaps.",
+    "media.d2.title": "Smart Robotics Logistics & Digital Twin",
+    "media.d2.desc": "AMR fulfillment center pilots, throughput simulation, safety standards, and industrial ROI modeling.",
+    "media.d3.title": "AI × Bio Hubs & Deep-Tech Commercialization",
+    "media.d3.desc": "Bio-foundation model data hubs, automated lab infrastructure strategy, and deep-tech valuation.",
+    "media.cta": "Explore Dedicated Page →"
   },
   "ko": {
     "meta.title": "과학기술전략연구원 (KISTS) | Korea Institute for Science and Technology Strategy",
@@ -273,7 +280,14 @@
     "info.label.leadership": "대표원장",
     "info.label.email": "공식 이메일",
     "info.label.location": "소재지",
-    "track.cta": "연구팀·수행 과정 보기 →"
+    "track.cta": "연구팀·수행 과정 보기 →",
+    "media.d1.title": "피지컬 AI · 로보틱스 및 자율 모빌리티",
+    "media.d1.desc": "자율주행 소프트웨어 검증, 산업용 로봇 테스트베드 실증 및 국가 R&D 로드맵을 설계합니다.",
+    "media.d2.title": "스마트 로보틱스 물류 및 디지털 트윈",
+    "media.d2.desc": "AMR 풀필먼트 센터 실증, 물동량 시뮬레이션, 안전 표준 및 산업 ROI 모델링을 수행합니다.",
+    "media.d3.title": "AI × 바이오 허브 및 딥테크 사업화",
+    "media.d3.desc": "바이오 파운데이션 모델 데이터 허브, 자율실험실(SDL) 인프라 전략 및 딥테크 가치평가를 지원합니다.",
+    "media.cta": "전용 상세 페이지 보기 →"
   },
   "ja": {
     "meta.title": "KISTS | 韓国科学技術戦略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -411,7 +425,14 @@
     "info.label.leadership": "代表院長",
     "info.label.email": "公式メール",
     "info.label.location": "所在地",
-    "track.cta": "研究チーム・プロセスを見る →"
+    "track.cta": "研究チーム・プロセスを見る →",
+    "media.d1.title": "フィジカルAI・ロボティクス・自律モビリティ",
+    "media.d1.desc": "自動運転ソフトウェア検証、産業用ロボット実証および国家R&Dロードマップを設計します。",
+    "media.d2.title": "スマートロボティクス物流・デジタルツイン",
+    "media.d2.desc": "AMR物流拠点実証、処理量シミュレーション、安全基準および投資回収モデルを構築します。",
+    "media.d3.title": "AI × バイオ拠点およびディープテック事業化",
+    "media.d3.desc": "バイオ基盤モデルデータ拠点、自律実験室(SDL)構想および技術価値評価を支援します。",
+    "media.cta": "専用ページを見る →"
   },
   "zh": {
     "meta.title": "KISTS | 韩国科学技术战略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -549,7 +570,14 @@
     "info.label.leadership": "代表院长",
     "info.label.email": "官方邮箱",
     "info.label.location": "地址",
-    "track.cta": "查看研究团队与流程 →"
+    "track.cta": "查看研究团队与流程 →",
+    "media.d1.title": "具身智能、机器人与自主出行",
+    "media.d1.desc": "开展自动驾驶软件验证、工业机器人测试床实证及国家研发路线图规划。",
+    "media.d2.title": "智慧机器人物流与数字孪生",
+    "media.d2.desc": "提供AMR履约中心试点、吞吐量仿真、安全标准对齐与工业投资回报建模。",
+    "media.d3.title": "AI × 生物枢纽与硬科技商业化",
+    "media.d3.desc": "布局生物基础模型数据枢纽、自主实验室(SDL)基础设施与硬科技估值。",
+    "media.cta": "进入专题详情页 →"
   },
   "es": {
     "meta.title": "KISTS | Korea Institute for Science and Technology Strategy",
@@ -687,7 +715,14 @@
     "info.label.leadership": "Dirección",
     "info.label.email": "Correo oficial",
     "info.label.location": "Ubicación",
-    "track.cta": "Ver equipo y proceso →"
+    "track.cta": "Ver equipo y proceso →",
+    "media.d1.title": "IA Física, Robótica y Autonomía",
+    "media.d1.desc": "Verificación de software autónomo, bancos de pruebas robóticos y hojas de ruta nacionales de I+D.",
+    "media.d2.title": "Logística Robótica Inteligente y Gemelo Digital",
+    "media.d2.desc": "Pilotos AMR en centros logísticos, simulación de flujo, normas de seguridad y modelado de ROI.",
+    "media.d3.title": "Hubs IA × Bio y Comercialización Deep-Tech",
+    "media.d3.desc": "Nodos de datos bio-fundacionales, laboratorios autónomos (SDL) y valoración deep-tech.",
+    "media.cta": "Ver página dedicada →"
   },
   "fr": {
     "meta.title": "KISTS | Institut Coréen de Stratégie Scientifique et Technologique",
@@ -825,6 +860,13 @@
     "info.label.leadership": "Direction",
     "info.label.email": "E-mail officiel",
     "info.label.location": "Localisation",
-    "track.cta": "Explorer l’équipe et le processus →"
+    "track.cta": "Explorer l’équipe et le processus →",
+    "media.d1.title": "IA Physique, Robotique & Autonomie",
+    "media.d1.desc": "Vérification de logiciels autonomes, bancs d’essai robotiques et feuilles de route R&D nationales.",
+    "media.d2.title": "Logistique Robotisée & Jumeau Numérique",
+    "media.d2.desc": "Pilotes d’entrepôts AMR, simulation de flux, normes de sécurité et modélisation du ROI industriel.",
+    "media.d3.title": "Hubs IA × Bio & Valorisation Deep-Tech",
+    "media.d3.desc": "Hubs de données bio, stratégie de laboratoires autonomes (SDL) et valorisation deep-tech.",
+    "media.cta": "Voir la page dédiée →"
   }
 }
