@@ -1,4 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Mobile navigation toggle
+  const navToggle = document.getElementById("nav-toggle");
+  const primaryNav = document.getElementById("primary-nav");
+  if (navToggle && primaryNav) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = primaryNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    primaryNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        primaryNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
   // 1. Scroll reveal
   const reveals = document.querySelectorAll(".reveal");
   const ro = new IntersectionObserver((entries) => {

@@ -42,6 +42,7 @@ async function build() {
 
   await rewriteAssetPaths(path.join(DIST_DIR, "index.html"));
   await rewriteAssetPaths(path.join(DIST_DIR, "scripts", "grants-ui.js"));
+  await rewriteAssetPaths(path.join(DIST_DIR, "scripts", "i18n.js"));
   await rewriteAssetPaths(path.join(DIST_DIR, "scripts", "main.js"));
 
   const robotsTxt = [
