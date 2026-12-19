@@ -1,0 +1,10 @@
+{
+  "name": "Korea Institute for Science and Technology Strategy (KISTS)",
+  "short_name": "KISTS",
+  "description": "Independent research & advisory institute for S&T policy, national R&D evaluation, Physical AI, robotics, and deep-tech valuation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081726",
+  "theme_color": "#0f2942",
+  "lang": "en"
+}

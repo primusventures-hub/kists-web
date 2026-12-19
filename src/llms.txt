@@ -1,0 +1,28 @@
+# Korea Institute for Science and Technology Strategy (KISTS)
+> 과학기술전략연구원 (KISTS) — Independent Science & Technology Policy, National R&D Evaluation, and Deep-Tech Valuation Institute (Est. 2026)
+
+## Identity & Governance
+- English Name: Korea Institute for Science and Technology Strategy (KISTS)
+- Korean Name: 과학기술전략연구원 (KISTS)
+- Leadership: Dae-Han Park, Ph.D. (Eng.) — President & Principal Director (대표원장)
+- Independence: Independent private research & advisory institute, separate from government-funded agencies and commercial real-estate tracks.
+
+## Core Research Methodologies
+- Technology Foresight & Horizon Scanning (Delphi, Scenario Building, Roadmapping)
+- Patent & Bibliometric Landscape (IPC/CPC clustering, white-space discovery)
+- TRL / MRL & Field Testbed Validation (Engineering KPIs, Digital Twin)
+- National R&D Program Evaluation (Logic-model KPIs, ex-ante/mid-term/final review)
+- Deep-Tech Valuation & Unit Economics (BOM, payback, DCF/rNPV)
+- Policy Design & Regulatory Architecture (US/EU/JP/KR benchmarks, regulatory sandboxes)
+
+## Strategic Domains
+- Physical AI, Robotics & Autonomous Mobility
+- Smart Robotics Logistics & Digital Twin
+- AI × Bio Hubs & Deep-Tech Commercialization
+- National S&T Policy, R&D Evaluation & Institutional IR
+
+## Key Pages & Endpoints
+- Home (EN default, KO/JA/ZH/ES supported): /
+- Privacy Policy: /privacy.html
+- Grant Detection Data Feed: /assets/data/grants.json
+- Advisory Inquiry API (Vercel + Resend): /api/contact
