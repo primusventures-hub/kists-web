@@ -268,6 +268,8 @@
           </figure>
         </div>
 
+        <div id="evidence-dashboard" class="evidence-dashboard" aria-label="Empirical Evidence Dashboard"></div>
+
         <div class="filter-bar" role="group" aria-label="Research Domain Filter">
           <button type="button" class="filter-btn active" data-filter="all">All Tracks</button>
           <button type="button" class="filter-btn" data-filter="ai">Physical AI &amp; Robotics</button>
@@ -277,7 +279,7 @@
         </div>
 
         <div class="grid-2">
-          <article class="card research-item" data-category="ai">
+          <article class="card research-item track-card-interactive" data-category="ai" data-track-open="ai" role="button" tabindex="0">
             <span class="tag">Physical AI &amp; Robotics</span>
             <h3>Physical AI &amp; Autonomous Industrial Robotics</h3>
             <p>Technology intelligence, field verification, and national/corporate R&amp;D roadmaps for autonomous mobility and smart logistics.</p>
@@ -285,8 +287,9 @@
               <li>AMR &amp; cobot field KPI alignment and certified test-report auditing</li>
               <li>Digital-twin throughput simulation and industrial payback analysis</li>
             </ul>
+            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
           </article>
-          <article class="card research-item" data-category="bio">
+          <article class="card research-item track-card-interactive" data-category="bio" data-track-open="bio" role="button" tabindex="0">
             <span class="tag">AI × Bio</span>
             <h3>Bio-Cluster &amp; Research Data Hub Architecture</h3>
             <p>Strategic planning for AI-driven drug discovery ecosystems, bio-foundation models, and regional research data centers.</p>
@@ -294,8 +297,9 @@
               <li>Public-hospital-institute bio data hub governance masterplans</li>
               <li>Pre-clinical technical &amp; commercial feasibility assessments</li>
             </ul>
+            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
           </article>
-          <article class="card research-item" data-category="policy">
+          <article class="card research-item track-card-interactive" data-category="policy" data-track-open="policy" role="button" tabindex="0">
             <span class="tag">S&amp;T Policy</span>
             <h3>National R&amp;D Program Design &amp; Evaluation</h3>
             <p>End-to-end RFP design, ex-ante feasibility, and mid-term/final evaluation frameworks across Korean &amp; global programs.</p>
@@ -303,8 +307,9 @@
               <li>MSIT, MOTIE &amp; MSS large-scale R&amp;D program architecture</li>
               <li>Mock evaluation panels and quantitative indicator verification</li>
             </ul>
+            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
           </article>
-          <article class="card research-item" data-category="biz">
+          <article class="card research-item track-card-interactive" data-category="biz" data-track-open="biz" role="button" tabindex="0">
             <span class="tag">Valuation &amp; IR</span>
             <h3>Deep-Tech Valuation &amp; Institutional IR</h3>
             <p>IP defensibility scoring, unit-economics modeling, and capital-raising strategy for deep-tech ventures and investors.</p>
@@ -312,6 +317,7 @@
               <li>rNPV / DCF modeling grounded in engineering BOM &amp; adoption curves</li>
               <li>Institutional VC, policy finance (TIPS/TCB), and global partner IR</li>
             </ul>
+            <span class="track-card-cta" data-track-cta>Explore Research Team &amp; Process →</span>
           </article>
         </div>
       </div>
@@ -593,12 +599,28 @@
     </div>
   </div>
 
+  <div
+    id="track-detail-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="track-modal-box">
+      <button type="button" id="track-modal-close" class="track-modal-close" aria-label="Close track detail">&times;</button>
+      <div id="track-modal-content"></div>
+    </div>
+  </div>
+
   <script src="./scripts/main.js"></script>
   <script type="module">
     import { initI18n } from "./scripts/i18n.js";
     import { initGrantsSection } from "./scripts/grants-ui.js";
+    import { initTracksExperience } from "./scripts/tracks-data.js";
     initI18n();
     initGrantsSection();
+    initTracksExperience();
   </script>
 </body>
 </html>
