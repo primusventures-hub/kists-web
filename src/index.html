@@ -60,51 +60,10 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-media" data-media-container="hero-atrium" aria-hidden="true">
-        <img
-          src="../assets/media/hero-atrium.webp"
-          alt=""
-          loading="eager"
-          decoding="async"
-          data-media-slot="hero-atrium"
-        />
-      </div>
-      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <section id="hero-accordion" class="hero-accordion-section" aria-label="KISTS Strategic Showcase"></section>
+
+    <section class="hero-telemetry-bar">
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Korea Institute for Science and Technology Strategy</span></div>
-            <h1 data-i18n="hero.title" data-i18n-html="true">Decoding Frontier Tech,<br />Designing Policy, Opening Markets.</h1>
-            <p class="hero-lead" data-i18n="hero.lead">An independent science &amp; technology strategy institute delivering R&amp;D program design, national policy research, engineering validation, and deep-tech valuation across Physical AI, Robotics, Autonomous Logistics, and Bio.</p>
-            <div class="hero-actions">
-              <a href="#grants" class="btn btn-primary" data-i18n="hero.cta.grants">Explore R&amp;D Programs</a>
-              <a
-                href="../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf"
-                class="btn btn-outline"
-                data-brochure-link
-                data-brochure-name="과학기술전략연구원(KISTS)_기관소개서_2026.pdf"
-                data-i18n="hero.cta.brochure"
-              >Institute Profile PDF</a>
-              <a href="#inquiry" class="btn btn-outline" data-i18n="hero.cta.inquiry">Advisory Inquiry</a>
-            </div>
-          </div>
-
-          <aside class="hero-panel" aria-label="Institute Summary">
-            <div class="hero-panel-label" data-i18n="hero.panel.label">Independent Research &amp; Advisory Track</div>
-            <h2 data-i18n="hero.panel.title">Bridging Engineering Rigor with Policy &amp; Capital</h2>
-            <ul class="hero-panel-list">
-              <li data-i18n="hero.panel.li1">National R&amp;D program design, RFP architecture &amp; evaluation defense</li>
-              <li data-i18n="hero.panel.li2">Physical AI, autonomous mobility &amp; smart robotics logistics validation</li>
-              <li data-i18n="hero.panel.li3">AI×Bio data hub strategy &amp; deep-tech valuation (rNPV / Unit Economics)</li>
-            </ul>
-            <div class="hero-panel-meta">
-              <span data-i18n="hero.panel.lead">President &amp; Principal Director: Dae-Han Park, Ph.D. (Eng.)</span>
-              <span data-i18n="hero.panel.est">Est. 2026 · Independent Institute</span>
-            </div>
-          </aside>
-        </div>
-
         <div id="living-ribbon" class="living-ribbon" aria-label="15-Year Annual & Seasonal Concept"></div>
 
         <div id="hero-kpi-strip" class="kpi-strip" aria-label="Empirical Tracking Metrics">
@@ -646,10 +605,12 @@
     import { initGrantsSection } from "./scripts/grants-ui.js";
     import { initTracksExperience } from "./scripts/tracks-data.js";
     import { initLivingEngine } from "./scripts/living-engine.js";
+    import { initHeroAccordion } from "./scripts/hero-accordion.js";
     import { initEcosystemSection } from "./scripts/ecosystem-ui.js";
     initI18n();
     initGrantsSection();
     initTracksExperience();
+    initHeroAccordion();
     initLivingEngine();
     initEcosystemSection();
   </script>
