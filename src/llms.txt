@@ -24,5 +24,6 @@
 ## Key Pages & Endpoints
 - Home (EN default, KO/JA/ZH/ES supported): /
 - Privacy Policy: /privacy.html
+- Institutional IR Profile (8-Page PDF): /assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf
 - Grant Detection Data Feed: /assets/data/grants.json
 - Advisory Inquiry API (Vercel + Resend): /api/contact

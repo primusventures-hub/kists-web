@@ -1,4 +1,4 @@
-# 안전가드 및 운영 정책 (ISTS)
+# 안전가드 및 운영 정책 (KISTS)
 
 1. 작업 범위 격리: 모든 수정은 $HOME/Projects/ists-web 내부로 한정합니다.
 2. 백업·롤백: 파괴적 명령(rm -rf, git reset --hard, git clean -fd)을 금지합니다.
