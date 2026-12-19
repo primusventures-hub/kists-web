@@ -101,7 +101,11 @@
     "topic.valuation": "Deep-Tech Valuation, Tech Transfer & IR",
     "topic.global": "Global Consortium & International Cooperation",
     "topic.speaking": "Executive Briefing, Workshop & Speaking",
-    "topic.media": "Media, Press & Publications"
+    "topic.media": "Media, Press & Publications",
+    "inquiry.info.institute": "Korea Institute for Science and Technology Strategy (KISTS)",
+    "inquiry.info.leadership": "Dae-Han Park, Ph.D. · President & Principal Director",
+    "footer.org.sub": "Independent Research & Advisory Institute",
+    "footer.leadership": "President & Principal Director: Dae-Han Park, Ph.D."
   },
   "ko": {
     "meta.title": "과학기술전략연구원 (KISTS) | Korea Institute for Science and Technology Strategy",
@@ -205,7 +209,11 @@
     "topic.valuation": "딥테크 기술가치평가·기술이전·투자 IR",
     "topic.global": "글로벌 컨소시엄 및 해외 기관 공동 협력",
     "topic.speaking": "임원 브리핑·워크숍·초청 강연",
-    "topic.media": "언론·미디어 취재 및 간행물 문의"
+    "topic.media": "언론·미디어 취재 및 간행물 문의",
+    "inquiry.info.institute": "과학기술전략연구원 (KISTS)",
+    "inquiry.info.leadership": "대표원장 박대한 (공학박사)",
+    "footer.org.sub": "과학기술전략연구원 (KISTS)",
+    "footer.leadership": "대표원장: 박대한 (공학박사)"
   },
   "ja": {
     "meta.title": "KISTS | 韓国科学技術戦略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -309,7 +317,11 @@
     "topic.valuation": "ディープテック技術価値評価・技術移転・IR",
     "topic.global": "国際コンソーシアム・海外機関連携",
     "topic.speaking": "エグゼクティブブリーフィング・講演・研修",
-    "topic.media": "メディア取材・刊行物のお問い合わせ"
+    "topic.media": "メディア取材・刊行物のお問い合わせ",
+    "inquiry.info.institute": "韓国科学技術戦略研究院 (KISTS)",
+    "inquiry.info.leadership": "代表院長 朴大韓（工学博士）",
+    "footer.org.sub": "韓国科学技術戦略研究院 (KISTS)",
+    "footer.leadership": "代表院長: 朴大韓（工学博士）"
   },
   "zh": {
     "meta.title": "KISTS | 韩国科学技术战略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -413,7 +425,11 @@
     "topic.valuation": "硬科技价值评估、技术转移与投融资 IR",
     "topic.global": "全球联合体与国际机构合作",
     "topic.speaking": "高管简报、研讨会与专题演讲",
-    "topic.media": "媒体采访与出版物咨询"
+    "topic.media": "媒体采访与出版物咨询",
+    "inquiry.info.institute": "韩国科学技术战略研究院 (KISTS)",
+    "inquiry.info.leadership": "代表院长 朴大韩（工学博士）",
+    "footer.org.sub": "韩国科学技术战略研究院 (KISTS)",
+    "footer.leadership": "代表院长: 朴大韩（工学博士）"
   },
   "es": {
     "meta.title": "KISTS | Korea Institute for Science and Technology Strategy",
@@ -517,6 +533,10 @@
     "topic.valuation": "Valoración Deep-Tech, Transferencia e IR",
     "topic.global": "Consorcios Globales y Cooperación Internacional",
     "topic.speaking": "Sesiones Ejecutivas, Talleres y Conferencias",
-    "topic.media": "Medios, Prensa y Publicaciones"
+    "topic.media": "Medios, Prensa y Publicaciones",
+    "inquiry.info.institute": "Korea Institute for Science and Technology Strategy (KISTS)",
+    "inquiry.info.leadership": "Dae-Han Park, Ph.D. · Presidente y Director Principal",
+    "footer.org.sub": "Instituto Independiente de Investigación y Asesoría",
+    "footer.leadership": "Presidente y Director Principal: Dae-Han Park, Ph.D."
   }
 }
