@@ -1,0 +1,5 @@
+.env
+.bak-snapshot/
+dist/
+*.log
+.DS_Store
