@@ -29,6 +29,7 @@ function resolveInitialLang() {
 
 export async function initI18n() {
   const dictMap = await loadTranslations();
+  const selectEl = document.getElementById("lang-select");
   const buttons = document.querySelectorAll("[data-lang-btn]");
 
   const applyLang = (lang) => {
@@ -48,6 +49,10 @@ export async function initI18n() {
       }
     });
 
+    if (selectEl) {
+      selectEl.value = safeLang;
+    }
+
     buttons.forEach((btn) => {
       const active = btn.dataset.langBtn === safeLang;
       btn.classList.toggle("active", active);
@@ -59,6 +64,7 @@ export async function initI18n() {
     } catch (_) {}
   };
 
+  selectEl?.addEventListener("change", (e) => applyLang(e.target.value));
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => applyLang(btn.dataset.langBtn));
   });

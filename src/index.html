@@ -27,13 +27,16 @@
             <li><a href="#inquiry" class="btn-nav" data-i18n="nav.cta">Inquire</a></li>
           </ul>
         </nav>
-        <div class="lang-switcher" role="group" aria-label="Language Selector">
-          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false">KO</button>
-          <button type="button" class="lang-btn" data-lang-btn="ja" aria-pressed="false">JA</button>
-          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">ZH</button>
-          <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="false">ES</button>
-        </div>
+        <label class="lang-select-wrap">
+          <span class="sr-only">Language</span>
+          <select id="lang-select" class="lang-select" aria-label="Select Language">
+            <option value="en">EN · English</option>
+            <option value="ko">KO · 한국어</option>
+            <option value="ja">JA · 日本語</option>
+            <option value="zh">ZH · 中文</option>
+            <option value="es">ES · Español</option>
+          </select>
+        </label>
       </div>
     </div>
   </header>
