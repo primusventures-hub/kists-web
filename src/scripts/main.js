@@ -475,7 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(
           "form.offline",
           "error",
-          "The online inquiry endpoint is currently unavailable. Please email dhpark@kists.kr directly."
+          "The online inquiry endpoint is currently unavailable. Please email research@kists.kr directly."
         );
       } else {
         setStatus("form.error", "error", data.error || "Submission failed. Please try again shortly.");
