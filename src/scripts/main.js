@@ -475,7 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(
           "form.offline",
           "error",
-          "The /api/contact endpoint is inactive on a local static server. It activates automatically after Vercel deployment with RESEND_API_KEY configured."
+          "The online inquiry endpoint is currently unavailable. Please email dhpark@kists.kr directly."
         );
       } else {
         setStatus("form.error", "error", data.error || "Submission failed. Please try again shortly.");

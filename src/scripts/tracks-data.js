@@ -500,7 +500,7 @@ const TRACKS_DETAIL = {
       },
       zh: {
         tag: "技术估值与IR",
-        title: "硬科技估值与机构投资 IR 策略",
+        title: "深科技估值与机构投资 IR 策略",
         mission: "将工程技术壁垒转化为严谨的财务模型，连接研发突破与机构资本。",
         vision: "为创业团队、VC及政策性金融建立透明、可审计的估值基准。",
         steps: [
@@ -509,7 +509,7 @@ const TRACKS_DETAIL = {
           ["03 · rNPV / DCF估值", "结合TRL演进与采纳曲线的情景化估值。"],
           ["04 · 机构级数据室", "构建服务VC尽调与全球合作的一体化IR资料。"]
         ],
-        deliverables: ["硬科技估值报告", "单位经济测算模型", "机构投资IR数据室"]
+        deliverables: ["深科技估值报告", "单位经济测算模型", "机构投资IR数据室"]
       },
       es: {
         tag: "Valoración e IR",

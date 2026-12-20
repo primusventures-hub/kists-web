@@ -489,7 +489,7 @@ const DOMAIN_HERO_I18N = {
   },
   "valuation-ir": {
     ja: { title: "ディープテック技術価値評価・知財防御力・機関IR", tagline: "工学BOMデータから投資適格rNPVモデルまで。", lead: "特許防御力スコアリング、ユニットエコノミクス、政策金融(TIPS/TCB)対応および機関投資家向けIRデータルームを構築します。" },
-    zh: { title: "硬科技技术估值、知识产权壁垒与机构IR", tagline: "从工程BOM数据到机构投资级rNPV估值模型。", lead: "将硬科技工程与专利资产转化为透明的IP壁垒评分、单位经济模型、政策金融(TIPS/TCB)与机构VC路演数据室。" },
+    zh: { title: "深科技技术估值、知识产权壁垒与机构IR", tagline: "从工程BOM数据到机构投资级rNPV估值模型。", lead: "将深科技工程与专利资产转化为透明的IP壁垒评分、单位经济模型、政策金融(TIPS/TCB)与机构VC路演数据室。" },
     es: { title: "Valoración Deep-Tech, Defensibilidad PI e IR Institucional", tagline: "Del BOM de ingeniería al modelo rNPV de grado inversor.", lead: "Traducimos activos de ingeniería en puntajes de PI, economía unitaria, preparación TIPS/TCB y data rooms para capital institucional." },
     fr: { title: "Valorisation Deep-Tech, Défendabilité PI & IR Institutionnel", tagline: "Du BOM ingénierie à la valorisation rNPV institutionnelle.", lead: "Structuration de scores PI, économie unitaire, préparation TIPS/TCB et data rooms pour investisseurs institutionnels." }
   },
