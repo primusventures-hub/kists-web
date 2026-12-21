@@ -71,14 +71,47 @@ async function build() {
     await rewriteAssetPaths(path.join(DIST_DIR, rel));
   }
 
+  const siteOrigin = "https://www.kists.kr";
   const robotsTxt = [
     "User-agent: *",
     "Allow: /",
     "Disallow: /admin",
     "Disallow: /admin.html",
+    "",
+    "User-agent: Googlebot",
+    "Allow: /",
+    "",
+    "User-agent: Yeti",
+    "Allow: /",
+    "",
+    `Sitemap: ${siteOrigin}/sitemap.xml`,
     ""
   ].join("\n");
   await fs.writeFile(path.join(DIST_DIR, "robots.txt"), robotsTxt, "utf8");
+
+  const today = new Date().toISOString().slice(0, 10);
+  const sitemapEntries = [
+    { loc: `${siteOrigin}/`, changefreq: "weekly", priority: "1.0" },
+    { loc: `${siteOrigin}/domain-physical-ai`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${siteOrigin}/domain-ai-bio`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${siteOrigin}/domain-smart-logistics`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${siteOrigin}/domain-national-rd`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${siteOrigin}/domain-valuation-ir`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${siteOrigin}/domain-semicon-energy`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${siteOrigin}/domain-living-twin`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${siteOrigin}/privacy`, changefreq: "yearly", priority: "0.3" }
+  ];
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapEntries.map(
+      (entry) =>
+        `  <url>\n    <loc>${entry.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
+    ),
+    "</urlset>",
+    ""
+  ].join("\n");
+  await fs.writeFile(path.join(DIST_DIR, "sitemap.xml"), sitemapXml, "utf8");
   await fs.writeFile(path.join(DIST_DIR, ".nojekyll"), "", "utf8");
 
   const mediaStatus = {};

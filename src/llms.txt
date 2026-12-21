@@ -4,7 +4,8 @@
 ## Identity & Governance
 - English Name: Korea Institute for Science and Technology Strategy (KISTS)
 - Korean Name: 과학기술전략연구원(KISTS)
-- Leadership: DaeHan Park — Principal Research Fellow (수석연구위원)
+- Governance: Research Advisory Committee (연구자문위원회)
+- Official Email: research@kists.kr
 - Independence: Independent private research & advisory institute, separate from government-funded agencies and commercial real-estate tracks.
 
 ## Core Research Methodologies
@@ -22,8 +23,17 @@
 - National S&T Policy, R&D Evaluation & Institutional IR
 
 ## Key Pages & Endpoints
-- Home (EN default, KO/JA/ZH/ES supported): /
-- Privacy Policy: /privacy.html
+- Home (EN/KO/JA/ZH/ES/FR): /
+- Sitemap: /sitemap.xml
+- Robots: /robots.txt
+- Domain 01 (Physical AI & Robotics): /domain-physical-ai
+- Domain 02 (AI x Bio & Self-Driving Labs): /domain-ai-bio
+- Domain 03 (Smart Robotics Logistics & Digital Twin): /domain-smart-logistics
+- Domain 04 (National R&D Policy & Evaluation): /domain-national-rd
+- Domain 05 (Deep-Tech Valuation & Institutional IR): /domain-valuation-ir
+- Domain 06 (Semiconductor & Climate Tech): /domain-semicon-energy
+- Domain 07 (15-Year Living Digital Twin & Governance): /domain-living-twin
+- Privacy Policy: /privacy
 - Institutional IR Profile (8-Page PDF): /assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf
 - Grant Detection Data Feed: /assets/data/grants.json
 - Advisory Inquiry API (Vercel + Resend): /api/contact
