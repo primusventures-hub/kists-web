@@ -855,7 +855,7 @@ export async function initHeroAccordion() {
       if (Number.isNaN(nextIdx) || nextIdx < 0 || nextIdx >= PANELS.length || nextIdx === activeIndex) return;
       activeIndex = nextIdx;
       const np = PANELS[activeIndex];
-      const nc = getCopy(np, lang);
+      const nc = np[lang] || np.en;
       root.querySelectorAll(".hacc-panel").forEach((panel) => {
         const isOn = Number(panel.dataset.haccIdx) === activeIndex;
         panel.classList.toggle("is-active", isOn);
@@ -864,7 +864,7 @@ export async function initHeroAccordion() {
       });
       root.querySelectorAll(".hacc-mtab").forEach((tab) => {
         const isOn = Number(tab.dataset.haccIdx) === activeIndex;
-        tab.classList.toggle("is-active", isOn);
+        tab.classList.toggle("active", isOn);
         tab.setAttribute("aria-selected", String(isOn));
         if (isOn && tab.scrollIntoView) {
           tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
@@ -885,7 +885,7 @@ export async function initHeroAccordion() {
           const idx = Number(el.dataset.haccIdx);
           if (idx === activeIndex) return;
           clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(() => setActive(idx), 45);
+          hoverTimer = setTimeout(() => setActive(idx), 35);
         };
         el.addEventListener("pointerenter", triggerHover);
         el.addEventListener("mouseenter", triggerHover);
