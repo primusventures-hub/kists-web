@@ -1,4 +1,4 @@
-import { t, getLang } from "./i18n.js";
+import { t, getCurrentLang } from "./i18n.js";
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -24,7 +24,7 @@ export async function initGrantsSection() {
   const items = payload.items?.length ? payload.items : [];
 
   const render = () => {
-    const lang = typeof getLang === "function" ? getLang() : "en";
+    const lang = typeof getCurrentLang === "function" ? getCurrentLang() : "en";
     const isKo = lang === "ko";
     const ag = agencySel?.value || "all";
     const tr = trackSel?.value || "all";
@@ -33,7 +33,7 @@ export async function initGrantsSection() {
     const deadlineLabel = t("grants.deadline");
     const ctaLabel = t("grants.cta");
     const emptyLabel = t("grants.empty");
-    const portalLabel = isKo ? "공식 포털 ↗" : "Portal ↗";
+    const portalLabel = lang === "ko" ? "공식 포털 ↗" : lang === "ja" ? "公式ポータル ↗" : lang === "zh" ? "官方门户 ↗" : "Portal ↗";
 
     const filtered = items.filter((i) => {
       const agencyOk = ag === "all" || i.agency === ag;
@@ -46,7 +46,7 @@ export async function initGrantsSection() {
     listEl.innerHTML = filtered.map((i) => {
       const score = Math.max(0, Math.min(100, Number(i.fitScore) || 0));
       const targetUrl = i.url === "#contact" ? "#inquiry" : (i.url || "#inquiry");
-      const title = isKo ? i.title : (i.titleEn || i.title);
+      const title = lang === "ko" ? i.title : lang === "ja" ? (i.titleJa || i.titleEn || i.title) : lang === "zh" ? (i.titleZh || i.titleEn || i.title) : (i.titleEn || i.title);
       const summary = isKo ? (i.summary || "") : (i.summaryEn || i.summary || "");
       return `
         <article class="card">

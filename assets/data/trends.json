@@ -22,7 +22,9 @@
       "date": "2026-09",
       "titleEn": "2026 Tech Trends: AI Infra $145B, Specialized Chips $41.6B, Agentic AI Jobs +952%",
       "titleKo": "맥킨지 2026 기술 트렌드: AI 인프라 1,450억$ · 특화 반도체 416억$ · 에이전틱 AI 채용 +952%",
-      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech"
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech",
+      "titleJa": "マッキンゼー2026：AI基盤1,450億$・特化半導体416億$・エージェンティックAI求人+952%",
+      "titleZh": "麦肯锡2026：AI基建1,450亿$·专用芯片416亿$·智能体AI岗位+952%"
     },
     {
       "id": "T-2026-02",
@@ -31,7 +33,9 @@
       "date": "2026-10",
       "titleEn": "State of AI Q3'26: $103.3B Funding, 85% in Mega-Rounds, 42 New AI Unicorns",
       "titleKo": "CB Insights Q3'26: AI 투자 1,033억$ · 메가라운드 85% 집중 · 신규 유니콘 42곳 탄생",
-      "url": "https://www.cbinsights.com/research/report/ai-trends-q3-2026/"
+      "url": "https://www.cbinsights.com/research/report/ai-trends-q3-2026/",
+      "titleJa": "CB Insights Q3'26：AI投資1,033億$・メガラウンド85%集中・新規ユニコーン42社",
+      "titleZh": "CB Insights Q3'26：AI融资1,033亿$·巨额轮占85%·新增42家独角兽"
     },
     {
       "id": "T-2026-03",
@@ -40,7 +44,9 @@
       "date": "2026-04",
       "titleEn": "2026 AI Index: Industry Built >90% of Notable Frontier Models Reaching PhD-Level Science",
       "titleKo": "스탠퍼드 HAI 2026: 산업계 프런티어 모델 90%+ 주도 · 박사급 과학 문제 인간 수준 도달",
-      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "titleJa": "スタンフォードHAI 2026：産業界が主要モデル90%超を主導し博士級科学水準へ",
+      "titleZh": "斯坦福HAI 2026：产业界主导超90%前沿模型，达博士级科学水平"
     },
     {
       "id": "T-2026-04",
@@ -49,7 +55,9 @@
       "date": "2025-10",
       "titleEn": "OECD STI Outlook 2025: 7 Policy Reforms for Convergence Spaces & Agile Governance",
       "titleKo": "OECD STI Outlook 2025: 융합 공간·기술 확산·민첩한 거버넌스 7대 개혁 방향",
-      "url": "https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2025_5fe57b90-en.html"
+      "url": "https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2025_5fe57b90-en.html",
+      "titleJa": "OECD STI Outlook 2025：融合空間・技術拡散・俊敏なガバナンス7大改革",
+      "titleZh": "OECD STI Outlook 2025：融合空间·技术扩散·敏捷治理7项改革"
     },
     {
       "id": "T-2026-05",
@@ -58,7 +66,9 @@
       "date": "2026-12",
       "titleEn": "2026 Korea National R&D Budget Reaches KRW 35.3T (+19.3% YoY) with AI Pillar +106.1%",
       "titleKo": "2026년 대한민국 국가 R&D 예산 35.3조 원(+19.3%) 및 AI 분야 2.3조 원(+106.1%) 확대",
-      "url": "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159"
+      "url": "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159",
+      "titleJa": "韓国2026年国家R&D予算35.3兆ウォン(+19.3%)・AI分野2.3兆ウォン(+106.1%)",
+      "titleZh": "韩国2026国家研发预算35.3万亿韩元(+19.3%)·AI增至2.3万亿(+106.1%)"
     },
     {
       "id": "T-2026-06",
@@ -67,7 +77,9 @@
       "date": "2026-11",
       "titleEn": "Global Industrial Robot Installations Hit 603,000 (+11%); Korea Leads World Robot Density at 1,066",
       "titleKo": "글로벌 산업용 로봇 설치 60.3만 대(+11%) 돌파 · 한국 로봇 밀도 1,066대 세계 1위",
-      "url": "https://ifr.org/worldrobotics/report-2026"
+      "url": "https://ifr.org/worldrobotics/report-2026",
+      "titleJa": "世界産業用ロボット導入60.3万台(+11%)・韓国密度1,066台世界1位",
+      "titleZh": "全球工业机器人安装60.3万台(+11%)·韩国密度1,066台全球第1"
     },
     {
       "id": "T-2026-07",
@@ -76,7 +88,9 @@
       "date": "2026-11",
       "titleEn": "Strategic Foresight & Horizon Scanning Methods for Mission-Oriented Innovation Policy",
       "titleKo": "임무지향적 혁신정책을 위한 프라운호퍼 ISI 기술예측·호라이즌 스캐닝 방법론",
-      "url": "https://www.isi.fraunhofer.de/en/competence-center/foresight.html"
+      "url": "https://www.isi.fraunhofer.de/en/competence-center/foresight.html",
+      "titleJa": "フラウンホーファーISI：ミッション志向政策の技術予測・ホライズンスキャニング",
+      "titleZh": "弗劳恩霍夫ISI：任务导向政策的技术前瞻与地平线扫描方法论"
     },
     {
       "id": "T-2026-08",
@@ -85,7 +99,9 @@
       "date": "2026-06",
       "titleEn": "AI Agents Expand Offensive Cyber Access; Independent Evaluation Gates Needed",
       "titleKo": "RAND: AI 에이전트 사이버 리스크 확산 · 독립 검증 및 보안 거버넌스 필수",
-      "url": "https://www.rand.org/pubs/research_reports/RRA3892-2.html"
+      "url": "https://www.rand.org/pubs/research_reports/RRA3892-2.html",
+      "titleJa": "RAND：AIエージェントのサイバーリスク拡大・独立評価ゲートが必要",
+      "titleZh": "兰德公司：AI智能体网络风险扩散·需建立独立评估门控"
     },
     {
       "id": "T-2026-09",
@@ -94,7 +110,9 @@
       "date": "2026-09",
       "titleEn": "Science and Technology Indicators & Delphi Foresight Survey Methodology",
       "titleKo": "일본 NISTEP 과학기술지표 및 델파이(Delphi) 미래기술예측 조사 체계",
-      "url": "https://www.nistep.go.jp/en/?page_id=56"
+      "url": "https://www.nistep.go.jp/en/?page_id=56",
+      "titleJa": "日本NISTEP科学技術指標・デルファイ未来技術予測調査体系",
+      "titleZh": "日本NISTEP科技指标与德尔菲未来技术预测体系"
     }
   ]
 }

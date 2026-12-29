@@ -124,6 +124,7 @@ function resolveInitialLang() {
 export function getCurrentLang() {
   return currentLang;
 }
+export const getLang = getCurrentLang;
 
 export function t(key, vars = {}) {
   const dict = translationsCache?.[currentLang] || {};

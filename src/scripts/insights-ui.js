@@ -1,4 +1,4 @@
-import { getLang } from "./i18n.js";
+import { getCurrentLang } from "./i18n.js";
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -79,7 +79,7 @@ export async function initInsightsSection() {
   };
 
   const renderGrid = () => {
-    const lang = typeof getLang === "function" ? getLang() : "en";
+    const lang = typeof getCurrentLang === "function" ? getCurrentLang() : "en";
     const isKo = lang === "ko";
     const labels = CAT_LABELS[lang] || CAT_LABELS.en;
     renderFilters(lang);
@@ -90,8 +90,9 @@ export async function initInsightsSection() {
 
     gridEl.innerHTML = filtered.map((item) => {
       const title = pickTitle(item, lang);
-      const summary = isKo ? (item.summaryKo || item.summaryEn) : (item.summaryEn || item.summaryKo);
-      const body = isKo ? (item.bodyKo || item.bodyEn) : (item.bodyEn || item.bodyKo);
+      const cap = lang === "ko" ? "Ko" : lang === "ja" ? "Ja" : lang === "zh" ? "Zh" : "En";
+      const summary = item["summary" + cap] || item.summaryEn || item.summaryKo;
+      const body = item["body" + cap] || item.bodyEn || item.bodyKo;
       const isExternal = /^https?:\/\//i.test(item.url || "");
       const bodyWithSource = isExternal ? `${body}\n\nSource: ${item.url}` : body;
 

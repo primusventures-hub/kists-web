@@ -295,7 +295,7 @@ export async function initLivingEngine() {
       };
       const label = tickerLabels[lang] || tickerLabels.en;
       const itemsHtml = trends.items.map((item) => {
-        const title = isKo ? (item.titleKo || item.titleEn) : (item.titleEn || item.titleKo);
+        const title = pickLoc(item, "title", lang);
         return `<a class="trend-pill" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
           <span class="trend-src">${escapeHtml(item.source)}</span>
           <span class="trend-txt">${escapeHtml(title)}</span>

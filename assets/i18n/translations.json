@@ -149,7 +149,18 @@
     "caption.grants": "Source Note: Program notices are aggregated from official public portals (NTIS, IRIS, MSIT, MOTIE, MSS). Applicants should confirm final RFP criteria and submission deadlines directly on each issuing agency's official website.",
     "caption.insights": "Basis Note: Analytical briefs synthesize publicly released research from McKinsey, CB Insights, Stanford HAI, OECD STI, Fraunhofer ISI, RAND, IFR, and MSIT alongside KISTS engineering evaluation practice.",
     "footer.brn": "Business Reg. No.",
-    "footer.address": "Suite 1001, 10F, Woosung Avenue Tower, 127-9 Dongtansunhwan-daero, Hwaseong-si, Gyeonggi-do 18505, Republic of Korea"
+    "footer.address": "Suite 1001, 10F, Woosung Avenue Tower, 127-9 Dongtansunhwan-daero, Hwaseong-si, Gyeonggi-do 18505, Republic of Korea",
+    "media.d4.title": "National R&D Policy & Evaluation",
+    "media.d4.desc": "RFP architecture, logic-model KPI engineering, mock evaluation panels, and regulatory sandboxes.",
+    "media.d5.title": "Deep-Tech Valuation & Institutional IR",
+    "media.d5.desc": "IP defensibility scoring, engineering BOM unit economics, rNPV/DCF modeling, and VC/policy finance IR.",
+    "media.d6.title": "Semiconductor & Climate Tech",
+    "media.d6.desc": "AI chip supply chains, advanced packaging, data-center power grids, and net-zero policy mixes.",
+    "media.d7.title": "15-Year Living Digital Twin & Governance",
+    "media.d7.desc": "2026–2040 longitudinal tracking platform, 4 governance councils, and 32 joint R&D tracks.",
+    "filter.logistics": "Smart Logistics",
+    "filter.semicon": "Semicon & Energy",
+    "filter.twin": "Living Twin"
   },
   "ko": {
     "meta.title": "과학기술전략연구원(KISTS) | Korea Institute for Science and Technology Strategy",
@@ -301,7 +312,18 @@
     "caption.grants": "출처 안내: 국가 R&D 공고 피드는 과기정통부·산업부·중기부·NTIS·IRIS 등 공식 공공 포털 자료를 기반으로 구조화되며, 최종 신청 요건 및 마감 일정은 주관기관 원문 공고를 반드시 확인해 주시기 바랍니다.",
     "caption.insights": "근거 안내: 본 인사이트 브리프는 McKinsey·CB Insights·Stanford HAI·OECD·Fraunhofer ISI·RAND·IFR·MSIT 공개 자료와 KISTS 공학·평가 실무 방법론을 종합한 참고 자료입니다.",
     "footer.brn": "사업자등록번호:",
-    "footer.address": "경기도 화성시 동탄순환대로 127-9, 10층 1001호 (산척동, 우성애비뉴타워, 18505)"
+    "footer.address": "경기도 화성시 동탄순환대로 127-9, 10층 1001호 (산척동, 우성애비뉴타워, 18505)",
+    "media.d4.title": "국가 R&D 정책·기획 및 성과평가",
+    "media.d4.desc": "RFP 설계, 논리모형 KPI 아키텍처, 모의 평가 패널 및 규제 샌드박스를 지원합니다.",
+    "media.d5.title": "딥테크 기술가치평가 및 기관투자 IR",
+    "media.d5.desc": "IP 방어력 평가, 공학 BOM 유닛이코노믹스, rNPV/DCF 모델링 및 VC·정책금융 IR을 수행합니다.",
+    "media.d6.title": "차세대 반도체 및 기후·에너지 전략",
+    "media.d6.desc": "AI 반도체 공급망, 첨단 패키징, 데이터센터 전력망 및 탄소중립 정책 믹스를 연구합니다.",
+    "media.d7.title": "15년 리빙 디지털 트윈 및 거버넌스",
+    "media.d7.desc": "2026–2040 종단 추적 플랫폼, 4대 거버넌스 위원회 및 32개 공동 R&D 트랙을 운영합니다.",
+    "filter.logistics": "스마트 물류",
+    "filter.semicon": "반도체·에너지",
+    "filter.twin": "디지털트윈·거버넌스"
   },
   "ja": {
     "meta.title": "KISTS | 韓国科学技術戦略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -453,7 +475,18 @@
     "caption.grants": "出典注記：公募情報はNTIS・IRISおよび各省庁（MSIT・MOTIE・MSS）の公式発表に基づき集計されています。最終的な応募要件・締切は各公募機関の公式ページでご確認ください。",
     "caption.insights": "根拠注記：各ブリーフはMcKinsey・CB Insights・Stanford HAI・OECD・Fraunhofer ISI・RAND・IFR・MSITの公開資料およびKISTSの工学評価実務知見を統合した参考資料です。",
     "footer.brn": "事業者登録番号:",
-    "footer.address": "大韓民国 京畿道 華城市 東灘循環大路 127-9, 10階 1001号 (ウソンアベニュータワー, 18505)"
+    "footer.address": "大韓民国 京畿道 華城市 東灘循環大路 127-9, 10階 1001号 (ウソンアベニュータワー, 18505)",
+    "media.d4.title": "国家R&D政策・企画・評価",
+    "media.d4.desc": "RFP設計、ロジックモデルKPI、模擬審査パネルおよび規制サンドボックスを支援します。",
+    "media.d5.title": "ディープテック価値評価・機関投資IR",
+    "media.d5.desc": "知財防御力、BOM採算性分析、rNPV/DCF算定およびVC・政策金融IRを実施します。",
+    "media.d6.title": "次世代半導体・気候エネルギー戦略",
+    "media.d6.desc": "AI半導体供給網、先端パッケージング、データセンター電力網と脱炭素政策を研究します。",
+    "media.d7.title": "15年リビングデジタルツイン・統治",
+    "media.d7.desc": "2026–2040縦断追跡基盤、4大ガバナンス委員会および32共同R&Dトラックを運営します。",
+    "filter.logistics": "スマート物流",
+    "filter.semicon": "半導体・エネルギー",
+    "filter.twin": "デジタルツイン"
   },
   "zh": {
     "meta.title": "KISTS | 韩国科学技术战略研究院 (Korea Institute for Science and Technology Strategy)",
@@ -605,7 +638,18 @@
     "caption.grants": "来源说明：项目公报整理自 NTIS、IRIS 及韩国各部委（MSIT、MOTIE、MSS）官方公开渠道，最终申报条件与截止时间请以发布机构原文公告为准。",
     "caption.insights": "依据说明：本洞察简报综合McKinsey、CB Insights、Stanford HAI、OECD、Fraunhofer ISI、RAND、IFR与MSIT公开报告及KISTS工程评估实践撰写。",
     "footer.brn": "营业执照号:",
-    "footer.address": "韩国 京畿道 华城市 东滩循环大路 127-9, 10层 1001室 (宇成大道塔, 18505)"
+    "footer.address": "韩国 京畿道 华城市 东滩循环大路 127-9, 10层 1001室 (宇成大道塔, 18505)",
+    "media.d4.title": "国家研发政策策划与评估",
+    "media.d4.desc": "支持RFP架构、逻辑模型KPI设计、模拟评审答辩与监管沙盒。",
+    "media.d5.title": "硬科技估值与机构投资IR",
+    "media.d5.desc": "开展专利护城河评估、工程BOM单位经济、rNPV/DCF建模及机构VC与政策金融IR。",
+    "media.d6.title": "下一代半导体与气候能源战略",
+    "media.d6.desc": "研究AI芯片供应链、先进封装、数据中心电网与净零政策组合。",
+    "media.d7.title": "15年动态数字孪生与治理",
+    "media.d7.desc": "运营2026–2040纵向追踪平台、4大治理委员会及32条联合研发轨道。",
+    "filter.logistics": "智能物流",
+    "filter.semicon": "半导体与能源",
+    "filter.twin": "数字孪生治理"
   },
   "es": {
     "meta.title": "KISTS | Instituto Coreano de Estrategia en Ciencia y Tecnología",

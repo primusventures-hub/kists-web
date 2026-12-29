@@ -12,7 +12,9 @@ const ALLOWED_TARGETS = {
   "site-config": "assets/data/site-config.json",
   statistics: "assets/data/statistics.json",
   ecosystem: "assets/data/ecosystem.json",
-  trends: "assets/data/trends.json"
+  trends: "assets/data/trends.json",
+  insights: "assets/data/insights.json",
+  grants: "assets/data/grants.json"
 };
 
 export default async function handler(req, res) {
@@ -27,11 +29,13 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, mode: "preview-only", githubPersistence: false });
     }
     try {
-      const [siteConfig, statistics, ecosystem, trends, auditLogs] = await Promise.all([
+      const [siteConfig, statistics, ecosystem, trends, insights, grants, auditLogs] = await Promise.all([
         readRepoJson("assets/data/site-config.json"),
         readRepoJson("assets/data/statistics.json"),
         readRepoJson("assets/data/ecosystem.json"),
         readRepoJson("assets/data/trends.json"),
+        readRepoJson("assets/data/insights.json"),
+        readRepoJson("assets/data/grants.json"),
         readRepoJson("assets/data/audit-logs.json")
       ]);
       return res.status(200).json({
@@ -43,6 +47,8 @@ export default async function handler(req, res) {
           statistics: statistics?.data || null,
           ecosystem: ecosystem?.data || null,
           trends: trends?.data || null,
+          insights: insights?.data || null,
+          grants: grants?.data || null,
           "audit-logs": auditLogs?.data || null
         }
       });

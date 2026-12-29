@@ -13,7 +13,9 @@
       "deadline": "2027-01-24",
       "fitScore": 96,
       "portalUrl": "https://www.iris.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "Autonomous Logistics Robotics Field Validation & Standards",
+      "titleZh": "Autonomous Logistics Robotics Field Validation & Standards"
     },
     {
       "id": "G-02",
@@ -27,7 +29,9 @@
       "deadline": "2027-02-05",
       "fitScore": 94,
       "portalUrl": "https://www.ntis.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "National R&D Investment Portfolio Design for Physical AI",
+      "titleZh": "National R&D Investment Portfolio Design for Physical AI"
     },
     {
       "id": "G-03",
@@ -41,7 +45,9 @@
       "deadline": "2027-01-31",
       "fitScore": 92,
       "portalUrl": "https://www.k-startup.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "Deep-Tech Valuation & Private Capital Syndication Track",
+      "titleZh": "Deep-Tech Valuation & Private Capital Syndication Track"
     },
     {
       "id": "G-04",
@@ -55,7 +61,9 @@
       "deadline": "2027 Q1 공고 예정",
       "fitScore": 90,
       "portalUrl": "https://www.iris.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "AI×Bio Closed-Loop Self-Driving Lab (SDL) Pipeline",
+      "titleZh": "AI×Bio Closed-Loop Self-Driving Lab (SDL) Pipeline"
     },
     {
       "id": "G-05",
@@ -69,7 +77,9 @@
       "deadline": "2027 Q1 공고 예정",
       "fitScore": 88,
       "portalUrl": "https://www.iris.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "Advanced Packaging & Edge NPU Reliability Validation",
+      "titleZh": "Advanced Packaging & Edge NPU Reliability Validation"
     },
     {
       "id": "G-06",
@@ -83,7 +93,9 @@
       "deadline": "2027 H1 모니터링",
       "fitScore": 85,
       "portalUrl": "https://www.ntis.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "Multi-Hospital Bio-Data Governance & Regulatory Track",
+      "titleZh": "Multi-Hospital Bio-Data Governance & Regulatory Track"
     },
     {
       "id": "G-07",
@@ -97,7 +109,9 @@
       "deadline": "2027 Q1 공고 예정",
       "fitScore": 86,
       "portalUrl": "https://www.iris.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "Smart-City Autonomy & Urban Delivery Robot Testbed",
+      "titleZh": "Smart-City Autonomy & Urban Delivery Robot Testbed"
     },
     {
       "id": "G-08",
@@ -111,7 +125,9 @@
       "deadline": "2027 H1 모니터링",
       "fitScore": 82,
       "portalUrl": "https://www.ntis.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "Net-Zero Manufacturing Digital Twin & LCA Evaluation",
+      "titleZh": "Net-Zero Manufacturing Digital Twin & LCA Evaluation"
     },
     {
       "id": "G-09",
@@ -125,7 +141,9 @@
       "deadline": "2027 상시·분기별",
       "fitScore": 84,
       "portalUrl": "https://www.k-startup.go.kr",
-      "url": "#inquiry"
+      "url": "#inquiry",
+      "titleJa": "Lab-to-Market Spinout & Global Scale-Up TDD Track",
+      "titleZh": "Lab-to-Market Spinout & Global Scale-Up TDD Track"
     }
   ]
 }
