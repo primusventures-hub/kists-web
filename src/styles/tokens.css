@@ -2140,3 +2140,6 @@ html[lang="fr"] .brand-full {
   color: rgba(203, 213, 225, 0.76);
   letter-spacing: -0.005em;
 }
+
+.footer-brn { font-size: 0.82rem; color: #94a3b8; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.contact-brn { font-size: 0.78rem; color: #64748b; margin-top: 4px; font-variant-numeric: tabular-nums; }
