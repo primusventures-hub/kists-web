@@ -220,7 +220,7 @@ export async function initEcosystemSection() {
         </div>
         ${lead ? `
         <article class="eco-lead-card">
-          <div class="eco-lead-avatar" aria-hidden="true">${escapeHtml(lead.monogram || "DK")}</div>
+          ${lead.avatar ? `<img class="eco-lead-avatar-img" src="${avatarBase}${escapeHtml(lead.avatar)}" alt="${escapeHtml(pickLoc(lead, "name"))}" width="56" height="56" loading="lazy" decoding="async" />` : `<div class="eco-lead-avatar" aria-hidden="true">${escapeHtml(lead.monogram || "DK")}</div>`}
           <div class="eco-lead-body">
             <div class="eco-fellow-name-row">
               <strong>${escapeHtml(pickLoc(lead, "name"))}</strong>

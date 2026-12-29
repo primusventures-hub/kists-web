@@ -1213,6 +1213,16 @@ html[lang="fr"] .brand-full {
   color: #f8fafc;
   box-shadow: 0 12px 28px rgba(8, 23, 38, 0.12);
 }
+.eco-lead-avatar-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid var(--ists-cyan);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  background: #07182b;
+  flex-shrink: 0;
+}
 .eco-lead-avatar {
   width: 56px;
   height: 56px;

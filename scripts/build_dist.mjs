@@ -18,6 +18,7 @@ const EXPECTED_MEDIA = [
   "team-bio-sdl.webp",
   "team-policy-roundtable.webp",
   "team-valuation-advisory.webp",
+  "fellow-lead.webp",
   "fellow-jung.webp",
   "fellow-yeo.webp",
   "fellow-moon.webp",
