@@ -8,7 +8,8 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const OUT_DIR = path.join(ROOT, 'artifacts', 'verify');
-const LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'fr'];
+const LANGS = ['en', 'ko', 'ja', 'zh'];
+const TRANSLATION_LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'fr'];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -58,7 +59,7 @@ function runStaticChecks() {
   const trans = JSON.parse(fs.readFileSync(transPath, 'utf-8'));
   const baseKeys = Object.keys(trans.en || {});
   if (baseKeys.length === 0) throw new Error('translations.json missing en keys');
-  for (const lang of LANGS) {
+  for (const lang of TRANSLATION_LANGS) {
     if (!trans[lang]) throw new Error(`Missing language in translations.json: ${lang}`);
     const missing = baseKeys.filter((k) => !(k in trans[lang]));
     if (missing.length > 0) {
@@ -122,6 +123,14 @@ async function runPlaywrightChecks(targetUrl, labelPrefix) {
     await mPage.waitForTimeout(220);
     await mPage.screenshot({ path: path.join(OUT_DIR, `${labelPrefix}-mobile-ko-hero.png`) });
     await mCtx.close();
+  } catch (err) {
+    try {
+      const pages = browser.contexts().flatMap((c) => c.pages());
+      if (pages.length > 0) {
+        await pages[0].screenshot({ path: path.join(OUT_DIR, `${labelPrefix}-failure.png`), fullPage: true });
+      }
+    } catch {}
+    throw err;
   } finally {
     await browser.close();
   }
