@@ -14,3 +14,23 @@
   for = "/assets/data/grants.json"
   [headers.values]
     Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+
+[[headers]]
+  for = "/privacy*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+
+[[headers]]
+  for = "/assets/data/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, noarchive, nosnippet"

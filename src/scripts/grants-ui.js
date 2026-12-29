@@ -1,4 +1,4 @@
-import { t } from "./i18n.js";
+import { t, getLang } from "./i18n.js";
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -21,13 +21,11 @@ export async function initGrantsSection() {
     if (res.ok) payload = await res.json();
   } catch (_) {}
 
-  const items = payload.items?.length ? payload.items : [
-    { id: "G-01", agency: "산업통상자원부", track: "로봇물류·자율주행", title: "자율주행 기반 물류로봇 현장실증 및 표준화 전략", deadline: "2027-01-24", fitScore: 95, url: "#inquiry" },
-    { id: "G-02", agency: "과학기술정보통신부", track: "정책연구", title: "피지컬 AI 시대 국가 R&D 투자 포트폴리오 재설계", deadline: "2027-02-05", fitScore: 90, url: "#inquiry" },
-    { id: "G-03", agency: "중소벤처기업부", track: "사업화·평가", title: "딥테크 기술가치평가 및 민간투자 연계 고도화", deadline: "2027-01-31", fitScore: 80, url: "#inquiry" }
-  ];
+  const items = payload.items?.length ? payload.items : [];
 
   const render = () => {
+    const lang = typeof getLang === "function" ? getLang() : "en";
+    const isKo = lang === "ko";
     const ag = agencySel?.value || "all";
     const tr = trackSel?.value || "all";
     const kw = (keywordInput?.value || "").trim().toLowerCase();
@@ -35,27 +33,35 @@ export async function initGrantsSection() {
     const deadlineLabel = t("grants.deadline");
     const ctaLabel = t("grants.cta");
     const emptyLabel = t("grants.empty");
+    const portalLabel = isKo ? "공식 포털 ↗" : "Portal ↗";
 
     const filtered = items.filter((i) => {
       const agencyOk = ag === "all" || i.agency === ag;
       const trackOk = tr === "all" || i.track === tr;
-      const kwOk = !kw || `${i.agency} ${i.track} ${i.title}`.toLowerCase().includes(kw);
+      const haystack = `${i.agency} ${i.track} ${i.title} ${i.titleEn || ""} ${i.summary || ""} ${i.summaryEn || ""} ${i.programType || ""}`.toLowerCase();
+      const kwOk = !kw || haystack.includes(kw);
       return agencyOk && trackOk && kwOk;
     });
 
     listEl.innerHTML = filtered.map((i) => {
       const score = Math.max(0, Math.min(100, Number(i.fitScore) || 0));
-      const targetUrl = i.url === "#contact" ? "#inquiry" : i.url;
+      const targetUrl = i.url === "#contact" ? "#inquiry" : (i.url || "#inquiry");
+      const title = isKo ? i.title : (i.titleEn || i.title);
+      const summary = isKo ? (i.summary || "") : (i.summaryEn || i.summary || "");
       return `
         <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;align-items:center;">
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;align-items:center;flex-wrap:wrap;">
             <span class="tag" style="margin-bottom:0;">${escapeHtml(i.agency)} · ${escapeHtml(i.track)}</span>
             <strong style="color:var(--ists-navy);font-size:0.84rem;">${escapeHtml(fitLabel)} ${escapeHtml(score)}</strong>
           </div>
-          <h3>${escapeHtml(i.title)}</h3>
-          <p style="margin-top:8px;font-size:0.86rem;">${escapeHtml(deadlineLabel)}: ${escapeHtml(i.deadline)}</p>
+          <h3>${escapeHtml(title)}</h3>
+          ${summary ? `<p style="margin-top:8px;font-size:0.84rem;color:#475569;line-height:1.5;">${escapeHtml(summary)}</p>` : ""}
+          <p style="margin-top:10px;font-size:0.82rem;color:#334155;">${i.programType ? `<strong>${escapeHtml(i.programType)}</strong> · ` : ""}${escapeHtml(deadlineLabel)}: ${escapeHtml(i.deadline)}</p>
           <div class="score-bar" aria-hidden="true"><div class="score-bar-fill" style="width:${score}%;"></div></div>
-          <a href="${escapeHtml(targetUrl)}" style="display:inline-block;margin-top:14px;color:var(--ists-blue);font-weight:700;font-size:0.87rem;text-decoration:none;">${escapeHtml(ctaLabel)}</a>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;">
+            <a href="${escapeHtml(targetUrl)}" style="color:var(--ists-blue);font-weight:700;font-size:0.86rem;text-decoration:none;">${escapeHtml(ctaLabel)}</a>
+            ${i.portalUrl ? `<a href="${escapeHtml(i.portalUrl)}" target="_blank" rel="noopener noreferrer" style="color:#64748b;font-weight:600;font-size:0.78rem;text-decoration:none;">${escapeHtml(portalLabel)}</a>` : ""}
+          </div>
         </article>
       `;
     }).join("") || `<p class="section-desc">${escapeHtml(emptyLabel)}</p>`;

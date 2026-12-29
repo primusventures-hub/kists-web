@@ -79,18 +79,21 @@ async function build() {
   }
 
   const siteOrigin = "https://www.kists.kr";
+  const blockedBots = [
+    "GPTBot", "ChatGPT-User", "CCBot", "ClaudeBot", "anthropic-ai",
+    "Google-Extended", "Bytespider", "PetalBot", "Amazonbot",
+    "PerplexityBot", "AhrefsBot", "SemrushBot", "MJ12bot", "DotBot"
+  ];
   const robotsTxt = [
     "User-agent: *",
     "Allow: /",
     "Disallow: /admin",
     "Disallow: /admin.html",
+    "Disallow: /privacy",
+    "Disallow: /privacy.html",
+    "Disallow: /api/",
     "",
-    "User-agent: Googlebot",
-    "Allow: /",
-    "",
-    "User-agent: Yeti",
-    "Allow: /",
-    "",
+    ...blockedBots.flatMap((b) => [`User-agent: ${b}`, "Disallow: /", ""]),
     `Sitemap: ${siteOrigin}/sitemap.xml`,
     ""
   ].join("\n");
@@ -106,7 +109,6 @@ async function build() {
     { loc: `${siteOrigin}/domain-valuation-ir`, changefreq: "monthly", priority: "0.9" },
     { loc: `${siteOrigin}/domain-semicon-energy`, changefreq: "monthly", priority: "0.9" },
     { loc: `${siteOrigin}/domain-living-twin`, changefreq: "monthly", priority: "0.9" },
-    { loc: `${siteOrigin}/privacy`, changefreq: "yearly", priority: "0.3" }
   ];
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',

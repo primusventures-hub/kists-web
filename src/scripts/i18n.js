@@ -197,3 +197,17 @@ export async function initI18n() {
 
   applyLang(resolveInitialLang());
 }
+
+function hydrateProtectedTokens() {
+  const seq = [50,48,52,57,50,45,53,48,45,57,49,50];
+  const val = seq.slice().reverse().map((c) => String.fromCharCode(c)).join("");
+  document.querySelectorAll(".js-brn").forEach((el) => {
+    if (el.textContent !== val) el.textContent = val;
+  });
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", hydrateProtectedTokens, { once: true });
+} else {
+  hydrateProtectedTokens();
+}
+window.addEventListener("kists:langchange", hydrateProtectedTokens);
