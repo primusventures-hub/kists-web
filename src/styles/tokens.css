@@ -1200,6 +1200,97 @@ html[lang="fr"] .brand-full {
   border-radius: 999px;
 }
 .eco-fellows-notice { font-size: 0.76rem; color: #64748b; margin: 0 0 14px; line-height: 1.45; }
+.eco-lead-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #0b1f33 0%, #143658 100%);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 0 0 12px;
+  color: #f8fafc;
+  box-shadow: 0 12px 28px rgba(8, 23, 38, 0.12);
+}
+.eco-lead-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #e0f2fe;
+  background: radial-gradient(circle at 30% 25%, #1d4e89 0%, #07182b 100%);
+  border: 2px solid var(--ists-cyan);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  flex-shrink: 0;
+}
+.eco-lead-body { min-width: 0; }
+.eco-lead-body .eco-fellow-name-row strong { font-size: 1.02rem; color: #ffffff; }
+.eco-lead-body .eco-fellow-pill {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(147, 197, 253, 0.25);
+}
+.eco-lead-alias {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #93c5fd;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+.eco-lead-badge {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #061321;
+  background: var(--ists-cyan);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.eco-lead-role {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ists-cyan);
+  margin: 2px 0 5px;
+  line-height: 1.35;
+}
+.eco-lead-bio {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #dbe7f4;
+}
+.eco-lead-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 240px;
+}
+.eco-lead-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .eco-lead-card { grid-template-columns: auto minmax(0, 1fr); }
+  .eco-lead-tags { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+}
+@media (max-width: 560px) {
+  .eco-lead-card { grid-template-columns: 1fr; text-align: left; }
+}
 .eco-fellow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .eco-fellow-card {
   background: #ffffff;
@@ -1252,6 +1343,44 @@ html[lang="fr"] .brand-full {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.eco-fellow-card.is-lead {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #0b1f33 0%, #143354 100%);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 10px 26px rgba(6, 19, 33, 0.14);
+}
+.eco-fellow-card.is-lead:hover {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 12px 30px rgba(6, 19, 33, 0.2);
+}
+.eco-fellow-card.is-lead .eco-fellow-name-row strong {
+  color: #ffffff;
+  font-size: 1rem;
+}
+.eco-fellow-card.is-lead .eco-fellow-role {
+  color: #7dd3fc;
+  font-size: 0.79rem;
+}
+.eco-fellow-card.is-lead .eco-fellow-bio {
+  color: #dbe7f4;
+  -webkit-line-clamp: unset;
+}
+.eco-fellow-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #0ea5e9 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-color: rgba(186, 230, 253, 0.65);
+}
+.eco-fellow-pill.is-lead {
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.48);
 }
 @media (max-width: 1024px) {
   .eco-fellow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

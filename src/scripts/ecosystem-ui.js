@@ -6,7 +6,7 @@ const ECO_I18N = {
     title: "Multi-Division Research Governance & 30+ Collaborative R&D Tracks",
     desc: "Structured as an independent multi-division research institute uniting engineering fellows, national R&D evaluation panels, deep-tech valuation committees, and 32 sectoral industry-academia-institute R&D collaboration tracks.",
     divHeading: "Core Research Divisions & Governance Councils",
-    fellowsHeading: "Core Research Fellows (4 Korea · 2 Global)",
+    fellowsHeading: "Research Leadership & Core Fellows (1 Lead · 4 Korea · 2 Global)",
     fellowsNotice: "Fictional illustrated avatars and masked surnames are used to protect privacy and portrait rights; full credentials are shared under NDA.",
     twinHeading: "Interactive R&D Collaboration Digital Twin (32 Sectoral Tracks)",
     allStages: "All Stages",
@@ -27,7 +27,7 @@ const ECO_I18N = {
     title: "분야별 연구본부·심사·투자위원회 및 30+ 산학연 협력 R&D 트랙",
     desc: "개인 중심이 아닌 분야별 연구위원, 국가 R&D 평가 심의위원회, 딥테크 기술가치평가·투자자문위원회와 6대 핵심 산업·공공 분야 32개 협력 R&D 프로세스를 디지털 트윈 구조로 운영합니다.",
     divHeading: "핵심 연구본부 및 심의·투자 자문 체계",
-    fellowsHeading: "핵심 연구위원진 (국내 4 · 글로벌 2)",
+    fellowsHeading: "연구 총괄 및 핵심 연구위원진 (수석 1 · 국내 4 · 글로벌 2)",
     fellowsNotice: "보안 및 초상권 보호를 위해 일러스트 아바타와 비식별 표기(성+OO)를 사용하며, 공식 과제·NDA 협의 시 상세 이력을 제공합니다.",
     twinHeading: "인터랙티브 산학연·대기업 협력 R&D 디지털 트윈 (32개 트랙)",
     allStages: "전체 단계",
@@ -48,7 +48,7 @@ const ECO_I18N = {
     title: "研究本部・評価・投資委員会および30+産学官連携R&Dトラック",
     desc: "分野別研究員、国家R&D評価パネル、ディープテック投資助言委員会と6大領域32の共同R&Dプロセスをデジタルツイン構造で可視化しています。",
     divHeading: "主要研究本部および審査・投資諮問体制",
-    fellowsHeading: "コア研究員 (韓国 4 · グローバル 2)",
+    fellowsHeading: "研究統括・コア研究員 (主席 1 · 韓国 4 · グローバル 2)",
     fellowsNotice: "プライバシーおよび肖像権保護のためイラストと匿名表記を使用しています。詳細経歴はNDA締結後に開示します。",
     twinHeading: "インタラクティブ産学官連携R&Dデジタルツイン (32トラック)",
     allStages: "全段階",
@@ -69,7 +69,7 @@ const ECO_I18N = {
     title: "多学部研究治理与 30+ 产学研协同研发轨道",
     desc: "由各领域研究员、国家R&D评审委员会、深科技估值与投资顾问委员会以及6大产业与公共领域32条协同研发轨道构成。",
     divHeading: "核心研究学部与评审·投资治理体系",
-    fellowsHeading: "核心研究员团队 (韩国 4 · 国际 2)",
+    fellowsHeading: "研究统筹与核心研究员团队 (首席 1 · 韩国 4 · 国际 2)",
     fellowsNotice: "为保护隐私与肖像权，本栏采用插画头像与脱敏姓名；完整履历在签署保密协议(NDA)后提供。",
     twinHeading: "交互式产学研协同 R&D 数字孪生矩阵 (32条轨道)",
     allStages: "全部阶段",
@@ -175,8 +175,14 @@ export async function initEcosystemSection() {
     const partners = eco.partnerNetwork || [];
     const stages = eco.processStages || [];
     const divisions = eco.divisions || [];
+    const lead = eco.principalLead || null;
     const fellows = eco.researchFellows || [];
     const avatarBase = "../assets/media/";
+    const pickLoc = (obj, base) => {
+      if (!obj) return "";
+      const cap = lang.charAt(0).toUpperCase() + lang.slice(1);
+      return obj[`${base}${cap}`] || obj[`${base}En`] || "";
+    };
 
     const stageCounts = {};
     stages.forEach((s) => {
@@ -206,12 +212,30 @@ export async function initEcosystemSection() {
         `).join("")}
       </div>
 
-      ${fellows.length ? `
+      ${(lead || fellows.length) ? `
       <div class="eco-fellows-wrap">
         <div class="eco-fellows-head">
           <div class="eco-subhead" style="margin-bottom:0;">${escapeHtml(t.fellowsHeading)}</div>
-          <span class="eco-fellows-badge">6 RESEARCH TRACKS</span>
+          <span class="eco-fellows-badge">${lead ? "1 LEAD + 6 FELLOWS" : "6 RESEARCH TRACKS"}</span>
         </div>
+        ${lead ? `
+        <article class="eco-lead-card">
+          <div class="eco-lead-avatar" aria-hidden="true">${escapeHtml(lead.monogram || "DK")}</div>
+          <div class="eco-lead-body">
+            <div class="eco-fellow-name-row">
+              <strong>${escapeHtml(pickLoc(lead, "name"))}</strong>
+              ${lead.alias ? `<span class="eco-lead-alias">${escapeHtml(lead.alias)}</span>` : ""}
+              <span class="eco-lead-badge">${escapeHtml(pickLoc(lead, "badge"))}</span>
+              <span class="eco-fellow-pill">${escapeHtml(lead.region || "KOREA")} · ${escapeHtml(lead.id || "RF-00")}</span>
+            </div>
+            <div class="eco-lead-role">${escapeHtml(pickLoc(lead, "role"))}</div>
+            <p class="eco-lead-bio">${escapeHtml(pickLoc(lead, "bio"))}</p>
+          </div>
+          ${Array.isArray(lead.focusTags) && lead.focusTags.length ? `
+          <div class="eco-lead-tags">
+            ${lead.focusTags.map((tag) => `<span class="eco-lead-tag">${escapeHtml(tag)}</span>`).join("")}
+          </div>` : ""}
+        </article>` : ""}
         <p class="eco-fellows-notice">${escapeHtml(t.fellowsNotice)}</p>
         <div class="eco-fellow-grid">
           ${fellows.map((f) => `

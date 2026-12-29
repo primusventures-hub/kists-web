@@ -397,6 +397,34 @@
       "status": "Global Track"
     }
   ],
+  "principalLead": {
+    "id": "RF-00",
+    "monogram": "DK",
+    "region": "KOREA",
+    "badgeEn": "LEAD · PRINCIPAL",
+    "badgeKo": "총괄 · 수석",
+    "badgeJa": "統括 · 主席",
+    "badgeZh": "统筹 · 首席",
+    "nameEn": "Park DaeHan",
+    "nameKo": "박대한",
+    "nameJa": "朴大韓",
+    "nameZh": "朴大韩",
+    "alias": "Dr.DaeCa.Khan",
+    "roleEn": "Principal Research Professor | Principal Research Fellow",
+    "roleKo": "수석연구교수 | 수석연구위원",
+    "roleJa": "主席研究教授 | 主席研究委員",
+    "roleZh": "首席研究教授 | 首席研究委员",
+    "bioEn": "Leads KISTS across independent S&T policy, national R&D planning & evaluation, Physical AI & robotics strategy, and deep-tech valuation & commercialization.",
+    "bioKo": "독립 과학기술정책, 국가 R&D 기획·성과평가, 피지컬 AI·로보틱스 전략 및 딥테크 기술가치평가·사업화 자문을 총괄합니다.",
+    "bioJa": "独立科学技術政策、国家R&D企画・評価、フィジカルAI・ロボティクス戦略、ディープテック技術評価を統括します。",
+    "bioZh": "统筹独立科技政策、国家R&D规划与评估、具身智能与机器人战略以及硬科技技术估值与商业化咨询。",
+    "focusTags": [
+      "S&T Policy",
+      "National R&D Eval",
+      "Physical AI & Robotics",
+      "Deep-Tech Valuation"
+    ]
+  },
   "researchFellows": [
     {
       "id": "RF-01",
