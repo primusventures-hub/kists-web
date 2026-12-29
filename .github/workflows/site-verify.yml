@@ -1,0 +1,76 @@
+name: KISTS UI & 6-Language Verification
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  schedule:
+    # Weekly Monday 10:00 KST (01:00 UTC)
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  verify-local-build:
+    name: Verify Local Build (6 Languages + Desktop/Mobile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build static dist bundle
+        run: node scripts/build_dist.mjs
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Run 6-Language & Living-Engine Checks
+        run: node scripts/verify-site.mjs
+
+      - name: Upload Verification Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kists-verify-local-screenshots
+          path: artifacts/verify/*.png
+          retention-days: 14
+
+  verify-live-site:
+    name: Verify Live kists.kr Deployment
+    needs: verify-local-build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Wait for deployment rollout
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Run Live URL Checks
+        env:
+          TARGET_URL: https://www.kists.kr
+        run: node scripts/verify-site.mjs
+
+      - name: Upload Live Verification Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kists-verify-live-screenshots
+          path: artifacts/verify/*.png
+          retention-days: 14
