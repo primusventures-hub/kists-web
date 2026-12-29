@@ -2,6 +2,27 @@
 
 const PREVIEW_STORAGE_KEY = "kists_admin_preview_config";
 
+function getKstDateParts(dateInput = new Date()) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  const safeDate = Number.isNaN(d.getTime()) ? new Date() : d;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(safeDate);
+    const year = Number(parts.find((p) => p.type === "year")?.value || "2026");
+    const month = Number(parts.find((p) => p.type === "month")?.value || "1");
+    const day = Number(parts.find((p) => p.type === "day")?.value || "1");
+    return { year, month, day };
+  } catch (_) {
+    const kst = new Date(safeDate.getTime() + 9 * 3600 * 1000);
+    const [year, month, day] = kst.toISOString().slice(0, 10).split("-").map(Number);
+    return { year, month, day };
+  }
+}
+
 function resolveSeason(month) {
   if (month >= 3 && month <= 5) return "spring";
   if (month >= 6 && month <= 8) return "summer";
@@ -153,19 +174,21 @@ export async function initLivingEngine() {
   const kpiStripEl = document.getElementById("hero-kpi-strip");
 
   const applyLivingState = () => {
-    const now = new Date();
+    const kst = getKstDateParts(new Date());
     const auto = config.automation || {};
     const year = (!auto.autoAnnualTheme && auto.manualYearOverride)
       ? Number(auto.manualYearOverride)
-      : Math.max(2026, Math.min(2040, now.getFullYear()));
+      : Math.max(2026, kst.year);
     const month = (!auto.autoMonthlyFocus && auto.manualMonthOverride)
       ? Number(auto.manualMonthOverride)
-      : (now.getMonth() + 1);
+      : kst.month;
     const seasonKey = (!auto.autoSeasonalTheme && auto.manualSeasonOverride)
       ? auto.manualSeasonOverride
       : resolveSeason(month);
 
-    const annual = (config.annualThemes || []).find((t) => Number(t.year) === year) || config.annualThemes?.[0];
+    const annualList = Array.isArray(config.annualThemes) ? config.annualThemes : [];
+    const annual = annualList.find((t) => Number(t.year) === year)
+      || (annualList.length > 0 ? annualList[(year - 2026) % annualList.length] : null);
     const season = config.seasonalProfiles?.[seasonKey] || config.seasonalProfiles?.winter;
     const monthly = (config.monthlyRoutines || []).find((m) => Number(m.month) === month) || config.monthlyRoutines?.[0];
 
