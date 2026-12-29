@@ -23,6 +23,12 @@ function getKstDateParts(dateInput = new Date()) {
   }
 }
 
+function pickLoc(obj, baseKey, lang) {
+  if (!obj) return "";
+  const cap = lang === "ko" ? "Ko" : lang === "ja" ? "Ja" : lang === "zh" ? "Zh" : "En";
+  return obj[baseKey + cap] || obj[baseKey + "En"] || obj[baseKey + "Ko"] || "";
+}
+
 function resolveSeason(month) {
   if (month >= 3 && month <= 5) return "spring";
   if (month >= 6 && month <= 8) return "summer";
@@ -160,12 +166,17 @@ export async function initLivingEngine() {
   } catch (_) {}
 
   try {
-    const localPreview = localStorage.getItem(PREVIEW_STORAGE_KEY);
-    if (localPreview) {
-      const parsed = JSON.parse(localPreview);
-      if (parsed && parsed.annualThemes) config = parsed;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview") === "1") {
+      const localPreview = localStorage.getItem(PREVIEW_STORAGE_KEY);
+      if (localPreview) {
+        const parsed = JSON.parse(localPreview);
+        if (parsed && parsed.annualThemes) config = parsed;
+      }
     }
-  } catch (_) {}
+  } catch (_) {
+    try { localStorage.removeItem(PREVIEW_STORAGE_KEY); } catch (__) {}
+  }
 
   if (!config) return;
 
@@ -192,13 +203,13 @@ export async function initLivingEngine() {
     const season = config.seasonalProfiles?.[seasonKey] || config.seasonalProfiles?.winter;
     const monthly = (config.monthlyRoutines || []).find((m) => Number(m.month) === month) || config.monthlyRoutines?.[0];
 
-    const accent = season?.accent || annual?.accent || "#38bdf8";
+    const accent = monthly?.accent || season?.accent || annual?.accent || "#38bdf8";
+    const glow = monthly?.glow || season?.glow || "rgba(56, 189, 248, 0.18)";
     document.documentElement.style.setProperty("--ists-cyan", accent);
-    if (season?.glow) {
-      document.documentElement.style.setProperty("--living-glow", season.glow);
-    }
+    document.documentElement.style.setProperty("--living-glow", glow);
     document.documentElement.dataset.season = seasonKey;
     document.documentElement.dataset.cycleYear = String(year);
+    document.documentElement.dataset.cycleMonth = String(month).padStart(2, "0");
 
     const lang = getLang();
     const isKo = lang === "ko";
@@ -262,9 +273,9 @@ export async function initLivingEngine() {
     }
 
     if (ribbonEl && annual && season && monthly) {
-      const concept = isKo ? annual.conceptKo : annual.conceptEn;
-      const seasonLabel = isKo ? season.labelKo : season.labelEn;
-      const monthFocus = isKo ? monthly.focusKo : monthly.focusEn;
+      const concept = pickLoc(annual, "concept", lang);
+      const seasonLabel = pickLoc(season, "label", lang);
+      const monthFocus = pickLoc(monthly, "focus", lang);
       ribbonEl.innerHTML = `
         <span class="lr-badge">${escapeHtml(annual.year)} · ${escapeHtml(annual.code)}/15</span>
         <span class="lr-concept"><strong>${escapeHtml(concept)}</strong></span>
@@ -276,7 +287,13 @@ export async function initLivingEngine() {
     }
 
     if (tickerEl && trends?.items?.length) {
-      const label = isKo ? "글로벌 연구소 트렌드 디텍션" : "Global Think-Tank Intelligence";
+      const tickerLabels = {
+        en: "Global Think-Tank Intelligence",
+        ko: "글로벌 연구소 트렌드 디텍션",
+        ja: "グローバル研究機関トレンド検知",
+        zh: "全球智库趋势实时监测"
+      };
+      const label = tickerLabels[lang] || tickerLabels.en;
       const itemsHtml = trends.items.map((item) => {
         const title = isKo ? (item.titleKo || item.titleEn) : (item.titleEn || item.titleKo);
         return `<a class="trend-pill" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
@@ -295,6 +312,25 @@ export async function initLivingEngine() {
     }
   };
 
-  window.addEventListener("kists:langchange", applyLivingState);
-  applyLivingState();
+  let lastKstStamp = "";
+  const runAndTrack = () => {
+    const nowKst = getKstDateParts(new Date());
+    lastKstStamp = `${nowKst.year}-${String(nowKst.month).padStart(2, "0")}-${String(nowKst.day).padStart(2, "0")}`;
+    applyLivingState();
+  };
+
+  window.addEventListener("kists:langchange", runAndTrack);
+  runAndTrack();
+
+  const checkKstRollover = () => {
+    const nowKst = getKstDateParts(new Date());
+    const stamp = `${nowKst.year}-${String(nowKst.month).padStart(2, "0")}-${String(nowKst.day).padStart(2, "0")}`;
+    if (lastKstStamp && stamp !== lastKstStamp) {
+      runAndTrack();
+    }
+  };
+  setInterval(checkKstRollover, 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkKstRollover();
+  });
 }

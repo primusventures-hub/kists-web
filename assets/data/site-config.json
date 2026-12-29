@@ -37,7 +37,9 @@
       "conceptEn": "Foundation of Physical AI & R&D Architecture",
       "conceptKo": "피지컬 AI 및 국가 R&D 아키텍처 원년",
       "focus": "Physical AI · Robotics · Bio-Data Hubs",
-      "accent": "#38bdf8"
+      "accent": "#38bdf8",
+      "conceptJa": "フィジカルAIおよび国家R&Dアーキテクチャ元年",
+      "conceptZh": "具身智能与国家研发架构奠基之年"
     },
     {
       "year": 2027,
@@ -45,7 +47,9 @@
       "conceptEn": "Self-Driving Labs & Autonomous Logistics Scale-Up",
       "conceptKo": "자율실험실(SDL) 및 자율물류 현장 확산",
       "focus": "SDL · AMR Fleet · National Evaluation",
-      "accent": "#22d3ee"
+      "accent": "#22d3ee",
+      "conceptJa": "自律実験室(SDL)および自律物流の現場展開",
+      "conceptZh": "自主实验室(SDL)与自主物流规模化落地"
     },
     {
       "year": 2028,
@@ -53,7 +57,9 @@
       "conceptEn": "Industrial Digital-Twin Standardization",
       "conceptKo": "산업 디지털 트윈 표준화 및 실증 고도화",
       "focus": "Digital Twin · MRL · Global Consortia",
-      "accent": "#60a5fa"
+      "accent": "#60a5fa",
+      "conceptJa": "産業デジタルツイン標準化および実証高度化",
+      "conceptZh": "工业数字孪生标准化与实证深化"
     },
     {
       "year": 2029,
@@ -157,87 +163,143 @@
       "labelEn": "Spring Cycle · New R&D Initiation",
       "labelKo": "봄 시즌 · 신규 국가 R&D 기획",
       "accent": "#2dd4bf",
-      "glow": "rgba(45, 212, 191, 0.16)"
+      "glow": "rgba(45, 212, 191, 0.16)",
+      "labelJa": "春サイクル · 新規国家R&D企画",
+      "labelZh": "春季周期 · 国家新研发立项规划"
     },
     "summer": {
       "labelEn": "Summer Cycle · Field Testbed & Validation",
       "labelKo": "여름 시즌 · 현장 테스트베드 실증",
       "accent": "#38bdf8",
-      "glow": "rgba(56, 189, 248, 0.18)"
+      "glow": "rgba(56, 189, 248, 0.18)",
+      "labelJa": "夏サイクル · 現場テストベッド実証",
+      "labelZh": "夏季周期 · 现场测试床实证验证"
     },
     "autumn": {
       "labelEn": "Autumn Cycle · Mid-Term Evaluation & IR",
       "labelKo": "가을 시즌 · 중간평가 및 투자 IR",
       "accent": "#60a5fa",
-      "glow": "rgba(96, 165, 250, 0.17)"
+      "glow": "rgba(96, 165, 250, 0.17)",
+      "labelJa": "秋サイクル · 中間評価および投資IR",
+      "labelZh": "秋季周期 · 中期评估与深科技IR"
     },
     "winter": {
       "labelEn": "Winter Cycle · Annual Foresight & Budget Strategy",
       "labelKo": "겨울 시즌 · 차년도 예산·기술예측 전략",
       "accent": "#93c5fd",
-      "glow": "rgba(147, 197, 253, 0.16)"
+      "glow": "rgba(147, 197, 253, 0.16)",
+      "labelJa": "冬サイクル · 次年度予算・技術予測",
+      "labelZh": "冬季周期 · 次年预算与技术前瞻"
     }
   },
   "monthlyRoutines": [
     {
       "month": 1,
       "focusEn": "National R&D Budget & Annual RFP Outlook",
-      "focusKo": "국가 R&D 예산 분석 및 연간 RFP 전망"
+      "focusKo": "국가 R&D 예산 분석 및 연간 RFP 전망",
+      "accent": "#22d3ee",
+      "glow": "rgba(34, 211, 238, 0.18)",
+      "focusJa": "国家R&D予算分析および年間RFP展望",
+      "focusZh": "国家研发预算分析与年度RFP前瞻"
     },
     {
       "month": 2,
       "focusEn": "Global Robotics & Physical AI Benchmarking",
-      "focusKo": "글로벌 로보틱스·피지컬 AI 벤치마킹"
+      "focusKo": "글로벌 로보틱스·피지컬 AI 벤치마킹",
+      "accent": "#38bdf8",
+      "glow": "rgba(56, 189, 248, 0.18)",
+      "focusJa": "グローバル・ロボティクス＆フィジカルAI比較",
+      "focusZh": "全球机器人与具身智能基准对标"
     },
     {
       "month": 3,
       "focusEn": "Ministry Grant Matching & Consortium Structuring",
-      "focusKo": "부처별 대형과제 매칭 및 컨소시엄 설계"
+      "focusKo": "부처별 대형과제 매칭 및 컨소시엄 설계",
+      "accent": "#2dd4bf",
+      "glow": "rgba(45, 212, 191, 0.17)",
+      "focusJa": "省庁大型課題マッチング・コンソーシアム設計",
+      "focusZh": "部委重大专项匹配与联合体架构"
     },
     {
       "month": 4,
       "focusEn": "Patent Landscape & IP Defensibility Audit",
-      "focusKo": "글로벌 특허 지형도 및 IP 방어력 진단"
+      "focusKo": "글로벌 특허 지형도 및 IP 방어력 진단",
+      "accent": "#34d399",
+      "glow": "rgba(52, 211, 153, 0.17)",
+      "focusJa": "グローバル特許マップおよびIP防御力診断",
+      "focusZh": "全球专利态势与知识产权护城河评估"
     },
     {
       "month": 5,
       "focusEn": "AI×Bio & Self-Driving Lab Infrastructure Review",
-      "focusKo": "AI×바이오 및 자율실험실(SDL) 인프라 점검"
+      "focusKo": "AI×바이오 및 자율실험실(SDL) 인프라 점검",
+      "accent": "#10b981",
+      "glow": "rgba(16, 185, 129, 0.17)",
+      "focusJa": "AI×バイオおよび自律実験室(SDL)基盤点検",
+      "focusZh": "AI×生物与自主实验室(SDL)基础设施评估"
     },
     {
       "month": 6,
       "focusEn": "H1 Field Testbed & Digital-Twin KPI Verification",
-      "focusKo": "상반기 현장 실증 및 디지털 트윈 KPI 검증"
+      "focusKo": "상반기 현장 실증 및 디지털 트윈 KPI 검증",
+      "accent": "#0ea5e9",
+      "glow": "rgba(14, 165, 233, 0.18)",
+      "focusJa": "上半期現場実証およびデジタルツインKPI検証",
+      "focusZh": "上半年现场实证与数字孪生KPI核验"
     },
     {
       "month": 7,
       "focusEn": "Mid-Year S&T Policy & Regulatory Sandbox Brief",
-      "focusKo": "하반기 과학기술 정책·규제 샌드박스 브리프"
+      "focusKo": "하반기 과학기술 정책·규제 샌드박스 브리프",
+      "accent": "#06b6d4",
+      "glow": "rgba(6, 182, 212, 0.18)",
+      "focusJa": "下半期科学技術政策・規制サンドボックス分析",
+      "focusZh": "下半年科技政策与监管沙盒简报"
     },
     {
       "month": 8,
       "focusEn": "Deep-Tech Unit Economics & BOM Cost Modeling",
-      "focusKo": "딥테크 유닛 이코노믹스·BOM 원가 모델링"
+      "focusKo": "딥테크 유닛 이코노믹스·BOM 원가 모델링",
+      "accent": "#60a5fa",
+      "glow": "rgba(96, 165, 250, 0.18)",
+      "focusJa": "ディープテック単価経済・BOM原価モデリング",
+      "focusZh": "深科技单位经济模型与BOM成本核算"
     },
     {
       "month": 9,
       "focusEn": "Global Think-Tank Forum & Cross-Border Co-R&D",
-      "focusKo": "글로벌 연구소 협력 및 국제 공동 R&D 포럼"
+      "focusKo": "글로벌 연구소 협력 및 국제 공동 R&D 포럼",
+      "accent": "#818cf8",
+      "glow": "rgba(129, 140, 248, 0.18)",
+      "focusJa": "国際シンクタンク連携および共同R&Dフォーラム",
+      "focusZh": "全球智库论坛与跨境联合研发协作"
     },
     {
       "month": 10,
       "focusEn": "National R&D Mid-Term & Final Evaluation Defense",
-      "focusKo": "국가 R&D 중간·최종 평가 모의심사 집중기간"
+      "focusKo": "국가 R&D 중간·최종 평가 모의심사 집중기간",
+      "accent": "#6366f1",
+      "glow": "rgba(99, 102, 241, 0.17)",
+      "focusJa": "国家R&D中間・最終評価 模擬審査集中期間",
+      "focusZh": "国家研发中期与结题评估模拟答辩"
     },
     {
       "month": 11,
       "focusEn": "Institutional VC / Policy Finance IR & Valuation",
-      "focusKo": "기관투자·정책금융 연계 기술가치평가 IR"
+      "focusKo": "기관투자·정책금융 연계 기술가치평가 IR",
+      "accent": "#3b82f6",
+      "glow": "rgba(59, 130, 246, 0.18)",
+      "focusJa": "機関VC・政策金融連携 技術価値評価IR",
+      "focusZh": "机构VC与政策金融联动技术估值IR"
     },
     {
       "month": 12,
       "focusEn": "Annual Horizon Scanning & Next-Year Strategy",
-      "focusKo": "연간 호라이즌 스캐닝 및 차년도 전략 수립"
+      "focusKo": "연간 호라이즌 스캐닝 및 차년도 전략 수립",
+      "accent": "#93c5fd",
+      "glow": "rgba(147, 197, 253, 0.17)",
+      "focusJa": "年間ホライズン・スキャニングと次年度戦略",
+      "focusZh": "年度地平线扫描与次年战略规划"
     }
   ]
 }

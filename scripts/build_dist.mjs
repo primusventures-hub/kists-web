@@ -17,7 +17,13 @@ const EXPECTED_MEDIA = [
   "team-ai-robotics.webp",
   "team-bio-sdl.webp",
   "team-policy-roundtable.webp",
-  "team-valuation-advisory.webp"
+  "team-valuation-advisory.webp",
+  "fellow-jung.webp",
+  "fellow-yeo.webp",
+  "fellow-moon.webp",
+  "fellow-park.webp",
+  "fellow-vijay.webp",
+  "fellow-michael.webp"
 ];
 
 const REWRITE_TARGETS = [

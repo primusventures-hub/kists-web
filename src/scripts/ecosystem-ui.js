@@ -6,6 +6,8 @@ const ECO_I18N = {
     title: "Multi-Division Research Governance & 30+ Collaborative R&D Tracks",
     desc: "Structured as an independent multi-division research institute uniting engineering fellows, national R&D evaluation panels, deep-tech valuation committees, and 32 sectoral industry-academia-institute R&D collaboration tracks.",
     divHeading: "Core Research Divisions & Governance Councils",
+    fellowsHeading: "Core Research Fellows (4 Korea · 2 Global)",
+    fellowsNotice: "Fictional illustrated avatars and masked surnames are used to protect privacy and portrait rights; full credentials are shared under NDA.",
     twinHeading: "Interactive R&D Collaboration Digital Twin (32 Sectoral Tracks)",
     allStages: "All Stages",
     allSectors: "All Sectors (32)",
@@ -25,6 +27,8 @@ const ECO_I18N = {
     title: "분야별 연구본부·심사·투자위원회 및 30+ 산학연 협력 R&D 트랙",
     desc: "개인 중심이 아닌 분야별 연구위원, 국가 R&D 평가 심의위원회, 딥테크 기술가치평가·투자자문위원회와 6대 핵심 산업·공공 분야 32개 협력 R&D 프로세스를 디지털 트윈 구조로 운영합니다.",
     divHeading: "핵심 연구본부 및 심의·투자 자문 체계",
+    fellowsHeading: "핵심 연구위원진 (국내 4 · 글로벌 2)",
+    fellowsNotice: "보안 및 초상권 보호를 위해 일러스트 아바타와 비식별 표기(성+OO)를 사용하며, 공식 과제·NDA 협의 시 상세 이력을 제공합니다.",
     twinHeading: "인터랙티브 산학연·대기업 협력 R&D 디지털 트윈 (32개 트랙)",
     allStages: "전체 단계",
     allSectors: "전체 분야 (32)",
@@ -44,6 +48,8 @@ const ECO_I18N = {
     title: "研究本部・評価・投資委員会および30+産学官連携R&Dトラック",
     desc: "分野別研究員、国家R&D評価パネル、ディープテック投資助言委員会と6大領域32の共同R&Dプロセスをデジタルツイン構造で可視化しています。",
     divHeading: "主要研究本部および審査・投資諮問体制",
+    fellowsHeading: "コア研究員 (韓国 4 · グローバル 2)",
+    fellowsNotice: "プライバシーおよび肖像権保護のためイラストと匿名表記を使用しています。詳細経歴はNDA締結後に開示します。",
     twinHeading: "インタラクティブ産学官連携R&Dデジタルツイン (32トラック)",
     allStages: "全段階",
     allSectors: "全分野 (32)",
@@ -63,6 +69,8 @@ const ECO_I18N = {
     title: "多学部研究治理与 30+ 产学研协同研发轨道",
     desc: "由各领域研究员、国家R&D评审委员会、深科技估值与投资顾问委员会以及6大产业与公共领域32条协同研发轨道构成。",
     divHeading: "核心研究学部与评审·投资治理体系",
+    fellowsHeading: "核心研究员团队 (韩国 4 · 国际 2)",
+    fellowsNotice: "为保护隐私与肖像权，本栏采用插画头像与脱敏姓名；完整履历在签署保密协议(NDA)后提供。",
     twinHeading: "交互式产学研协同 R&D 数字孪生矩阵 (32条轨道)",
     allStages: "全部阶段",
     allSectors: "全部行业 (32)",
@@ -82,6 +90,8 @@ const ECO_I18N = {
     title: "Gobernanza Multi-División y Más de 30 Líneas Colaborativas",
     desc: "Estructurado en divisiones de investigación, paneles de evaluación de I+D nacional, comités de valoración deep-tech y 32 líneas colaborativas con industria y organismos públicos.",
     divHeading: "Divisiones de Investigación y Consejos de Evaluación",
+    fellowsHeading: "Investigadores Principales (4 Corea · 2 Global)",
+    fellowsNotice: "Se utilizan avatares ilustrados y nombres parcialmente ocultos para proteger la privacidad; las credenciales completas se comparten bajo NDA.",
     twinHeading: "Gemelo Digital de Colaboración I+D (32 Líneas Sectoriales)",
     allStages: "Todas las etapas",
     allSectors: "Todos los sectores (32)",
@@ -101,6 +111,8 @@ const ECO_I18N = {
     title: "Gouvernance Multi-Divisions et 30+ Axes de R&D Collaborative",
     desc: "Structuré autour de divisions de recherche, de jurys d’évaluation de R&D nationale, de comités de valorisation deep-tech et de 32 axes collaboratifs industrie-recherche.",
     divHeading: "Divisions de recherche et conseils d’évaluation",
+    fellowsHeading: "Chercheurs Principaux (4 Corée · 2 International)",
+    fellowsNotice: "Des avatars illustrés et des noms masqués protègent la confidentialité ; les profils complets sont partagés sous NDA.",
     twinHeading: "Jumeau Numérique de Collaboration R&D (32 Axes Sectoriels)",
     allStages: "Toutes les étapes",
     allSectors: "Tous les secteurs (32)",
@@ -140,12 +152,14 @@ export async function initEcosystemSection() {
     if (res.ok) eco = await res.json();
   } catch (_) {}
 
-  // Allow local admin preview override
+  // Allow local admin preview override only when ?preview=1 is explicitly active
   try {
-    const localEco = localStorage.getItem("kists_admin_preview_ecosystem");
-    if (localEco) {
-      const parsed = JSON.parse(localEco);
-      if (parsed && parsed.partnerNetwork) eco = parsed;
+    if (new URLSearchParams(window.location.search).get("preview") === "1") {
+      const localEco = localStorage.getItem("kists_admin_preview_ecosystem");
+      if (localEco) {
+        const parsed = JSON.parse(localEco);
+        if (parsed && parsed.partnerNetwork) eco = parsed;
+      }
     }
   } catch (_) {}
 
@@ -161,6 +175,8 @@ export async function initEcosystemSection() {
     const partners = eco.partnerNetwork || [];
     const stages = eco.processStages || [];
     const divisions = eco.divisions || [];
+    const fellows = eco.researchFellows || [];
+    const avatarBase = "../assets/media/";
 
     const stageCounts = {};
     stages.forEach((s) => {
@@ -189,6 +205,33 @@ export async function initEcosystemSection() {
           </article>
         `).join("")}
       </div>
+
+      ${fellows.length ? `
+      <div class="eco-fellows-wrap">
+        <div class="eco-fellows-head">
+          <div class="eco-subhead" style="margin-bottom:0;">${escapeHtml(t.fellowsHeading)}</div>
+          <span class="eco-fellows-badge">6 RESEARCH TRACKS</span>
+        </div>
+        <p class="eco-fellows-notice">${escapeHtml(t.fellowsNotice)}</p>
+        <div class="eco-fellow-grid">
+          ${fellows.map((f) => `
+            <article class="eco-fellow-card">
+              <div class="eco-fellow-top">
+                <img class="eco-fellow-avatar" src="${avatarBase}${escapeHtml(f.avatar)}" alt="${escapeHtml(isKo ? f.nameKo : f.nameEn)}" width="48" height="48" loading="lazy" decoding="async" />
+                <div class="eco-fellow-meta">
+                  <div class="eco-fellow-name-row">
+                    <strong>${escapeHtml(isKo ? f.nameKo : f.nameEn)}</strong>
+                    <span class="eco-fellow-pill ${f.region === "GLOBAL" ? "is-global" : ""}">${escapeHtml(f.region)} · ${escapeHtml(f.division)}</span>
+                  </div>
+                  <div class="eco-fellow-role">${escapeHtml(isKo ? f.roleKo : f.roleEn)}</div>
+                </div>
+              </div>
+              <p class="eco-fellow-bio">${escapeHtml(isKo ? f.bioKo : f.bioEn)}</p>
+            </article>
+          ` ).join("")}
+        </div>
+      </div>
+      ` : ""}
 
       <div class="eco-twin-shell">
         <div class="eco-twin-top">

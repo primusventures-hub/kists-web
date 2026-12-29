@@ -1,4 +1,4 @@
-const SUPPORTED_LANGS = ["en", "ko", "ja", "zh", "es", "fr"];
+const SUPPORTED_LANGS = ["en", "ko", "ja", "zh"];
 const DEFAULT_LANG = "en";
 const STORAGE_KEY = "kists_lang";
 
