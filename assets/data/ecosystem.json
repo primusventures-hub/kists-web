@@ -438,7 +438,13 @@
       "roleEn": "Research Fellow · Physical AI & Robotics",
       "bioKo": "AMR/AGV 자율플릿 아키텍처, 산업 디지털 트윈 시뮬레이션 및 TRL/MRL 현장 실증 검증.",
       "bioEn": "AMR/AGV fleet architecture, industrial digital-twin simulation, and TRL/MRL field validation.",
-      "avatar": "fellow-jung.webp"
+      "avatar": "fellow-jung.webp",
+      "nameJa": "鄭OO",
+      "nameZh": "郑OO",
+      "roleJa": "研究委員 · フィジカルAI・自律ロボティクス",
+      "roleZh": "研究员 · 具身智能与自主机器人",
+      "bioJa": "AMR/AGV自律フリート設計、産業デジタルツインシミュレーションおよびTRL/MRL現場実証検証。",
+      "bioZh": "AMR/AGV自主车队架构、工业数字孪生仿真以及TRL/MRL现场实证验证。"
     },
     {
       "id": "RF-02",
@@ -451,7 +457,13 @@
       "roleEn": "Research Fellow · AI × Bio & SDL",
       "bioKo": "바이오 파운데이션 데이터 허브, 폐루프 자율실험실(SDL) 파이프라인 및 전임상 타당성 연구.",
       "bioEn": "Bio-foundation data hubs, closed-loop self-driving lab (SDL) pipelines, and pre-clinical feasibility.",
-      "avatar": "fellow-yeo.webp"
+      "avatar": "fellow-yeo.webp",
+      "nameJa": "呂OO",
+      "nameZh": "吕OO",
+      "roleJa": "研究委員 · AI×バイオ・自律実験室(SDL)",
+      "roleZh": "研究员 · AI×生物与自主实验室(SDL)",
+      "bioJa": "バイオ基盤データハブ、閉ループ自律実験室(SDL)パイプラインおよび前臨床妥当性研究。",
+      "bioZh": "生物基础数据中心、闭环自主实验室(SDL)管线及临床前可行性研究。"
     },
     {
       "id": "RF-03",
@@ -464,7 +476,13 @@
       "roleEn": "Research Fellow · National R&D Policy & Eval",
       "bioKo": "중앙부처 대형과제 RFP 설계, 논리모형 정량 KPI 심사 및 규제 샌드박스 전략 자문.",
       "bioEn": "National ministry RFP architecture, logic-model KPI evaluation, and regulatory sandbox design.",
-      "avatar": "fellow-moon.webp"
+      "avatar": "fellow-moon.webp",
+      "nameJa": "文OO",
+      "nameZh": "文OO",
+      "roleJa": "研究委員 · 国家R&D企画・成果評価",
+      "roleZh": "研究员 · 国家R&D规划与绩效评估",
+      "bioJa": "中央省庁大型課題のRFP設計、ロジックモデル定量KPI審査および規制サンドボックス戦略助言。",
+      "bioZh": "国家部委大型课题RFP设计、逻辑模型定量KPI评审及监管沙盒战略咨询。"
     },
     {
       "id": "RF-04",
@@ -477,7 +495,13 @@
       "roleEn": "Research Fellow · Valuation & IP Strategy",
       "bioKo": "rNPV/DCF 딥테크 기술가치평가, BOM 유닛 이코노믹스 실사 및 글로벌 산학연 IR 연계.",
       "bioEn": "rNPV/DCF deep-tech valuation, BOM unit-economics audits, and global R&D-to-IR syndication.",
-      "avatar": "fellow-park.webp"
+      "avatar": "fellow-park.webp",
+      "nameJa": "朴OO",
+      "nameZh": "朴OO",
+      "roleJa": "研究委員 · 技術価値評価・IP戦略",
+      "roleZh": "研究员 · 技术估值与知识产权战略",
+      "bioJa": "rNPV/DCFディープテック技術評価、BOMユニットエコノミクス監査およびグローバル産学官IR連携。",
+      "bioZh": "rNPV/DCF硬科技技术估值、BOM单位经济性审计及全球产学研IR联动。"
     },
     {
       "id": "RF-05",
@@ -490,7 +514,13 @@
       "roleEn": "Global Fellow · Swarm Robotics & Autonomy",
       "bioKo": "다중 로봇 군집제어, 자율비행·이동 제어 알고리즘 및 차세대 피지컬 AI 시스템 검증.",
       "bioEn": "Multi-robot swarm coordination, autonomous aerial/mobile control, and next-gen Physical AI validation.",
-      "avatar": "fellow-vijay.webp"
+      "avatar": "fellow-vijay.webp",
+      "nameJa": "Vijay OOOOO",
+      "nameZh": "Vijay OOOOO",
+      "roleJa": "グローバル研究委員 · 群制御ロボティクス・自律制御",
+      "roleZh": "国际研究员 · 群体机器人与自主控制",
+      "bioJa": "マルチロボット群制御、自律飛行・移動制御アルゴリズムおよび次世代フィジカルAIシステム検証。",
+      "bioZh": "多机器人群体协同控制、自主飞行与移动控制算法及下一代具身智能系统验证。"
     },
     {
       "id": "RF-06",
@@ -503,7 +533,13 @@
       "roleEn": "Global Fellow · Contact Dynamics & Motion AI",
       "bioKo": "접촉 역학 기반 보행·조작 로봇 제어, 머신러닝 모션 플래닝 및 Sim-to-Real 현장 검증.",
       "bioEn": "Contact-rich locomotion and manipulation control, ML motion planning, and sim-to-real verification.",
-      "avatar": "fellow-michael.webp"
+      "avatar": "fellow-michael.webp",
+      "nameJa": "Michael OOOO",
+      "nameZh": "Michael OOOO",
+      "roleJa": "グローバル研究委員 · 接触力学・モーションAI",
+      "roleZh": "国际研究员 · 接触力学与运动AI",
+      "bioJa": "接触力学ベースの歩行・操作ロボット制御、機械学習モーション計画およびSim-to-Real現場検証。",
+      "bioZh": "基于接触力学的足式与操作机器人控制、机器学习运动规划及Sim-to-Real现场验证。"
     }
   ]
 }

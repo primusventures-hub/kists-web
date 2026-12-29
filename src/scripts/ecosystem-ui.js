@@ -241,16 +241,16 @@ export async function initEcosystemSection() {
           ${fellows.map((f) => `
             <article class="eco-fellow-card">
               <div class="eco-fellow-top">
-                <img class="eco-fellow-avatar" src="${avatarBase}${escapeHtml(f.avatar)}" alt="${escapeHtml(isKo ? f.nameKo : f.nameEn)}" width="48" height="48" loading="lazy" decoding="async" />
+                <img class="eco-fellow-avatar" src="${avatarBase}${escapeHtml(f.avatar)}" alt="${escapeHtml(pickLoc(f, "name"))}" width="48" height="48" loading="lazy" decoding="async" />
                 <div class="eco-fellow-meta">
                   <div class="eco-fellow-name-row">
-                    <strong>${escapeHtml(isKo ? f.nameKo : f.nameEn)}</strong>
+                    <strong>${escapeHtml(pickLoc(f, "name"))}</strong>
                     <span class="eco-fellow-pill ${f.region === "GLOBAL" ? "is-global" : ""}">${escapeHtml(f.region)} · ${escapeHtml(f.division)}</span>
                   </div>
-                  <div class="eco-fellow-role">${escapeHtml(isKo ? f.roleKo : f.roleEn)}</div>
+                  <div class="eco-fellow-role">${escapeHtml(pickLoc(f, "role"))}</div>
                 </div>
               </div>
-              <p class="eco-fellow-bio">${escapeHtml(isKo ? f.bioKo : f.bioEn)}</p>
+              <p class="eco-fellow-bio">${escapeHtml(pickLoc(f, "bio"))}</p>
             </article>
           ` ).join("")}
         </div>
