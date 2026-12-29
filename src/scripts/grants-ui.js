@@ -38,7 +38,7 @@ export async function initGrantsSection() {
     const filtered = items.filter((i) => {
       const agencyOk = ag === "all" || i.agency === ag;
       const trackOk = tr === "all" || i.track === tr;
-      const haystack = `${i.agency} ${i.track} ${i.title} ${i.titleEn || ""} ${i.summary || ""} ${i.summaryEn || ""} ${i.programType || ""}`.toLowerCase();
+      const haystack = `${i.agency} ${i.track} ${i.title} ${i.titleEn || ""} ${i.titleJa || ""} ${i.titleZh || ""} ${i.summary || ""} ${i.summaryEn || ""} ${i.summaryJa || ""} ${i.summaryZh || ""} ${i.programType || ""}`.toLowerCase();
       const kwOk = !kw || haystack.includes(kw);
       return agencyOk && trackOk && kwOk;
     });
@@ -47,7 +47,7 @@ export async function initGrantsSection() {
       const score = Math.max(0, Math.min(100, Number(i.fitScore) || 0));
       const targetUrl = i.url === "#contact" ? "#inquiry" : (i.url || "#inquiry");
       const title = lang === "ko" ? i.title : lang === "ja" ? (i.titleJa || i.titleEn || i.title) : lang === "zh" ? (i.titleZh || i.titleEn || i.title) : (i.titleEn || i.title);
-      const summary = isKo ? (i.summary || "") : (i.summaryEn || i.summary || "");
+      const summary = lang === "ko" ? (i.summary || "") : lang === "ja" ? (i.summaryJa || i.summaryEn || i.summary || "") : lang === "zh" ? (i.summaryZh || i.summaryEn || i.summary || "") : (i.summaryEn || i.summary || "");
       return `
         <article class="card">
           <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;align-items:center;flex-wrap:wrap;">

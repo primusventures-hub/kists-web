@@ -15,7 +15,9 @@
       "portalUrl": "https://www.iris.go.kr",
       "url": "#inquiry",
       "titleJa": "Autonomous Logistics Robotics Field Validation & Standards",
-      "titleZh": "Autonomous Logistics Robotics Field Validation & Standards"
+      "titleZh": "Autonomous Logistics Robotics Field Validation & Standards",
+      "summaryJa": "複数AMR/AGV群制御、ISO安全認証の整合性検証および物流センターROI実証の連携。",
+      "summaryZh": "多机AMR/AGV集群控制、ISO安全认证一致性验证及物流中心ROI实证衔接。"
     },
     {
       "id": "G-02",
@@ -31,7 +33,9 @@
       "portalUrl": "https://www.ntis.go.kr",
       "url": "#inquiry",
       "titleJa": "National R&D Investment Portfolio Design for Physical AI",
-      "titleZh": "National R&D Investment Portfolio Design for Physical AI"
+      "titleZh": "National R&D Investment Portfolio Design for Physical AI",
+      "summaryJa": "政府R&D予算配分のロジックモデル、ミッション志向KPI設計および事前妥当性評価枠組みの構築。",
+      "summaryZh": "政府R&D预算配置逻辑模型、任务导向型KPI设计及事前可行性评估框架构建。"
     },
     {
       "id": "G-03",
@@ -47,7 +51,9 @@
       "portalUrl": "https://www.k-startup.go.kr",
       "url": "#inquiry",
       "titleJa": "Deep-Tech Valuation & Private Capital Syndication Track",
-      "titleZh": "Deep-Tech Valuation & Private Capital Syndication Track"
+      "titleZh": "Deep-Tech Valuation & Private Capital Syndication Track",
+      "summaryJa": "rNPV/DCFベース技術価値評価、BOM原価・ユニットエコノミクス技術デューデリジェンス(TDD)およびTIPS/VC連携。",
+      "summaryZh": "基于rNPV/DCF的技术价值评估、BOM成本与单位经济性技术尽调(TDD)及TIPS/VC联动。"
     },
     {
       "id": "G-04",
@@ -63,7 +69,9 @@
       "portalUrl": "https://www.iris.go.kr",
       "url": "#inquiry",
       "titleJa": "AI×Bio Closed-Loop Self-Driving Lab (SDL) Pipeline",
-      "titleZh": "AI×Bio Closed-Loop Self-Driving Lab (SDL) Pipeline"
+      "titleZh": "AI×Bio Closed-Loop Self-Driving Lab (SDL) Pipeline",
+      "summaryJa": "液体ハンドリング・実験自動化データハブ設計、分子基盤モデル連携および前臨床妥当性評価。",
+      "summaryZh": "液体处理与实验自动化数据枢纽设计、分子基础模型联动及临床前可行性评估。"
     },
     {
       "id": "G-05",
@@ -79,7 +87,9 @@
       "portalUrl": "https://www.iris.go.kr",
       "url": "#inquiry",
       "titleJa": "Advanced Packaging & Edge NPU Reliability Validation",
-      "titleZh": "Advanced Packaging & Edge NPU Reliability Validation"
+      "titleZh": "Advanced Packaging & Edge NPU Reliability Validation",
+      "summaryJa": "ファブ自律物流(AMHS)デジタルツイン、電力効率(Perf/W)ベンチマークおよび製造成熟度(MRL)認証対応。",
+      "summaryZh": "晶圆厂自主物流(AMHS)数字孪生、能效比(Perf/W)基准测试及制造成熟度(MRL)认证对接。"
     },
     {
       "id": "G-06",
@@ -95,7 +105,9 @@
       "portalUrl": "https://www.ntis.go.kr",
       "url": "#inquiry",
       "titleJa": "Multi-Hospital Bio-Data Governance & Regulatory Track",
-      "titleZh": "Multi-Hospital Bio-Data Governance & Regulatory Track"
+      "titleZh": "Multi-Hospital Bio-Data Governance & Regulatory Track",
+      "summaryJa": "上級総合病院の連合学習IRBガバナンス、FDA・韓国MFDS比較許認可およびCDMO収率最適化。",
+      "summaryZh": "大型综合医院联邦学习IRB治理、FDA/韩国MFDS对比注册及CDMO良率优化。"
     },
     {
       "id": "G-07",
@@ -111,7 +123,9 @@
       "portalUrl": "https://www.iris.go.kr",
       "url": "#inquiry",
       "titleJa": "Smart-City Autonomy & Urban Delivery Robot Testbed",
-      "titleZh": "Smart-City Autonomy & Urban Delivery Robot Testbed"
+      "titleZh": "Smart-City Autonomy & Urban Delivery Robot Testbed",
+      "summaryJa": "自治体の交通・歩行インフラ連携、規制サンドボックス企画およびマイクロフルフィルメント経済性分析。",
+      "summaryZh": "地方政府交通与步行基础设施联动、监管沙盒策划及微履约中心经济性分析。"
     },
     {
       "id": "G-08",
@@ -127,7 +141,9 @@
       "portalUrl": "https://www.ntis.go.kr",
       "url": "#inquiry",
       "titleJa": "Net-Zero Manufacturing Digital Twin & LCA Evaluation",
-      "titleZh": "Net-Zero Manufacturing Digital Twin & LCA Evaluation"
+      "titleZh": "Net-Zero Manufacturing Digital Twin & LCA Evaluation",
+      "summaryJa": "ライフサイクル評価(LCA)定量検証、エネルギー管理(EMS)最適化およびデータセンター液浸冷却政策分析。",
+      "summaryZh": "全生命周期评价(LCA)定量验证、能源管理(EMS)优化及数据中心液浸冷却政策分析。"
     },
     {
       "id": "G-09",
@@ -143,7 +159,9 @@
       "portalUrl": "https://www.k-startup.go.kr",
       "url": "#inquiry",
       "titleJa": "Lab-to-Market Spinout & Global Scale-Up TDD Track",
-      "titleZh": "Lab-to-Market Spinout & Global Scale-Up TDD Track"
+      "titleZh": "Lab-to-Market Spinout & Global Scale-Up TDD Track",
+      "summaryJa": "大学・公的研究機関の技術移転評価、特許ホワイトスペース分析およびグローバルIRパッケージ設計。",
+      "summaryZh": "高校与科研院所技术转移估值、专利空白领域分析及全球深度科技IR方案设计。"
     }
   ]
 }

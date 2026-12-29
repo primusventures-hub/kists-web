@@ -877,7 +877,7 @@ html[lang="fr"] .brand-full {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 680px) {
-  .site-header .header-inner { padding: 0 16px; gap: 8px; }
+  .site-header .header-inner { padding: 0 calc(16px + env(safe-area-inset-right, 0px)) 0 calc(16px + env(safe-area-inset-left, 0px)); gap: 8px; }
   .brand { gap: 8px; }
   .brand-lockup { gap: 8px; }
   .brand-emblem { width: 34px; height: 34px; }
@@ -1899,7 +1899,7 @@ html[lang="fr"] .brand-full {
   opacity: 0.9;
 }
 @media (max-width: 680px) {
-  .scroll-top-btn { right: 16px; bottom: 18px; width: 48px; height: 48px; }
+  .scroll-top-btn { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-top-btn, .scroll-top-arrow, .scroll-top-progress { transition: none !important; }
