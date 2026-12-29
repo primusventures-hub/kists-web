@@ -118,8 +118,11 @@ async function runPlaywrightChecks(targetUrl, labelPrefix) {
     const mPage = await mCtx.newPage();
     mPage.on('pageerror', (err) => errors.push(`[mobile pageerror] ${err.message}`));
     await mPage.goto(targetUrl, { waitUntil: 'load', timeout: 45000 });
-    await mPage.waitForSelector('#lang-select', { timeout: 15000 });
+    await mPage.waitForSelector('#nav-toggle', { timeout: 15000 });
+    await mPage.click('#nav-toggle');
+    await mPage.waitForSelector('#lang-select', { state: 'visible', timeout: 10000 });
     await mPage.selectOption('#lang-select', 'ko');
+    await mPage.click('#nav-toggle');
     await mPage.waitForTimeout(220);
     await mPage.screenshot({ path: path.join(OUT_DIR, `${labelPrefix}-mobile-ko-hero.png`) });
     await mCtx.close();
