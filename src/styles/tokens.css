@@ -1777,26 +1777,79 @@ html[lang="fr"] .brand-full {
     display: flex;
     gap: 8px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
     padding: 12px 16px;
     background: #061321;
     border-bottom: 1px solid rgba(147, 197, 253, 0.16);
   }
+  .hacc-mobile-tabs::-webkit-scrollbar { display: none; }
   .hacc-mtab {
     flex-shrink: 0;
-    padding: 6px 12px;
+    scroll-snap-align: center;
+    padding: 7px 13px;
     border-radius: 999px;
     border: 1px solid rgba(147, 197, 253, 0.24);
     background: rgba(255, 255, 255, 0.06);
     color: #cbd5e1;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
   .hacc-mtab.active { background: var(--ists-cyan); color: #061321; border-color: var(--ists-cyan); }
-  .hacc-stage { height: auto; min-height: 520px; display: block; }
-  .hacc-panel { display: none; width: 100%; border-right: none; min-height: 520px; }
-  .hacc-panel.is-active { display: block; }
+  .hacc-stage {
+    display: flex;
+    gap: 12px;
+    height: auto;
+    min-height: 510px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    padding: 12px 16px 16px;
+    touch-action: pan-x pan-y;
+  }
+  .hacc-stage::-webkit-scrollbar { display: none; }
+  .hacc-panel {
+    display: block;
+    flex: 0 0 88%;
+    min-width: 88%;
+    width: auto;
+    height: auto;
+    min-height: 492px;
+    border-right: none;
+    border-radius: 14px;
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    opacity: 0.72;
+    transform: scale(0.985);
+    transition: opacity 0.26s ease, transform 0.26s ease, border-color 0.26s ease;
+  }
+  .hacc-panel.is-active {
+    display: block;
+    flex: 0 0 88%;
+    opacity: 1;
+    transform: scale(1);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+  .hacc-panel .hacc-content {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 26px 20px 24px;
+  }
+  .hacc-panel:not(.is-active) .hacc-overlay {
+    background: linear-gradient(100deg, rgba(4, 13, 24, 0.9) 0%, rgba(7, 22, 39, 0.74) 100%);
+  }
+  .hacc-panel:not(.is-active) .hacc-bg {
+    filter: grayscale(40%) brightness(0.46) contrast(1.04);
+  }
   .hacc-strip-label { display: none; }
   .hacc-data-grid { grid-template-columns: 1fr; }
   .hacc-counter { display: none; }

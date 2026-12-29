@@ -850,42 +850,60 @@ export async function initHeroAccordion() {
     `;
 
     let hoverTimer = null;
+    let scrollSyncTimer = null;
+    const isMobileView = () => Boolean(window.matchMedia && window.matchMedia("(max-width: 960px)").matches);
     const canHover = !window.matchMedia || !window.matchMedia("(hover: none)").matches;
-    const setActive = (nextIdx) => {
-      if (Number.isNaN(nextIdx) || nextIdx < 0 || nextIdx >= PANELS.length || nextIdx === activeIndex) return;
+    const stage = root.querySelector(".hacc-stage");
+    const panels = Array.from(root.querySelectorAll(".hacc-panel"));
+    const mtabs = Array.from(root.querySelectorAll(".hacc-mtab"));
+
+    const setActive = (nextIdx, opts = {}) => {
+      const { scrollStage = true } = opts;
+      if (Number.isNaN(nextIdx) || nextIdx < 0 || nextIdx >= PANELS.length) return;
+      const changed = nextIdx !== activeIndex;
       activeIndex = nextIdx;
       const np = PANELS[activeIndex];
       const nc = np[lang] || np.en;
-      root.querySelectorAll(".hacc-panel").forEach((panel) => {
+      panels.forEach((panel) => {
         const isOn = Number(panel.dataset.haccIdx) === activeIndex;
         panel.classList.toggle("is-active", isOn);
         panel.setAttribute("aria-selected", String(isOn));
         panel.setAttribute("tabindex", isOn ? "0" : "-1");
       });
-      root.querySelectorAll(".hacc-mtab").forEach((tab) => {
+      mtabs.forEach((tab) => {
         const isOn = Number(tab.dataset.haccIdx) === activeIndex;
         tab.classList.toggle("active", isOn);
         tab.setAttribute("aria-selected", String(isOn));
-        if (isOn && tab.scrollIntoView) {
-          tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        if (isOn && tab.parentElement && typeof tab.parentElement.scrollTo === "function") {
+          const left = tab.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
+          tab.parentElement.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
         }
       });
-      const counter = root.querySelector(".hacc-counter");
-      if (counter) counter.textContent = `${np.num} / 07 · ${nc.strip}`;
+      if (scrollStage && isMobileView() && stage && typeof stage.scrollTo === "function") {
+        const targetPanel = panels[activeIndex];
+        if (targetPanel) {
+          const targetLeft = targetPanel.offsetLeft - (stage.clientWidth - targetPanel.offsetWidth) / 2;
+          stage.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
+      }
+      if (changed) {
+        const counter = root.querySelector(".hacc-counter");
+        if (counter) counter.textContent = `${np.num} / 07 · ${nc.strip}`;
+      }
     };
 
     root.querySelectorAll("[data-hacc-idx]").forEach((el) => {
       el.addEventListener("click", (e) => {
         if (e.target.closest("a")) return;
-        setActive(Number(el.dataset.haccIdx));
+        setActive(Number(el.dataset.haccIdx), { scrollStage: true });
       });
       if (canHover && el.classList.contains("hacc-panel")) {
         const triggerHover = (e) => {
-          if (e.pointerType && e.pointerType === "touch") return;
+          if (isMobileView() || (e.pointerType && e.pointerType === "touch")) return;
           const idx = Number(el.dataset.haccIdx);
           if (idx === activeIndex) return;
           clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(() => setActive(idx), 35);
+          hoverTimer = setTimeout(() => setActive(idx, { scrollStage: false }), 35);
         };
         el.addEventListener("pointerenter", triggerHover);
         el.addEventListener("mouseenter", triggerHover);
@@ -893,23 +911,26 @@ export async function initHeroAccordion() {
       }
     });
 
-    const stage = root.querySelector(".hacc-stage");
     if (stage) {
-      let touchStartX = 0;
-      let touchStartY = 0;
-      stage.addEventListener("touchstart", (e) => {
-        if (!e.touches || !e.touches[0]) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-      stage.addEventListener("touchend", (e) => {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          const dir = dx < 0 ? 1 : -1;
-          setActive((activeIndex + dir + PANELS.length) % PANELS.length);
-        }
+      stage.addEventListener("scroll", () => {
+        if (!isMobileView()) return;
+        clearTimeout(scrollSyncTimer);
+        scrollSyncTimer = setTimeout(() => {
+          const center = stage.scrollLeft + stage.clientWidth / 2;
+          let bestIdx = activeIndex;
+          let bestDist = Infinity;
+          panels.forEach((panel, idx) => {
+            const pCenter = panel.offsetLeft + panel.offsetWidth / 2;
+            const d = Math.abs(pCenter - center);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = idx;
+            }
+          });
+          if (bestIdx !== activeIndex) {
+            setActive(bestIdx, { scrollStage: false });
+          }
+        }, 60);
       }, { passive: true });
     }
 
