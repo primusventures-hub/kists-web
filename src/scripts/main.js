@@ -319,10 +319,10 @@ document.addEventListener("DOMContentLoaded", () => {
     lastFocusedEl = null;
   };
 
-  document.querySelectorAll("[data-modal-title]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      openModal(trigger.dataset.modalTitle || "", trigger.dataset.modalBody || "", trigger);
-    });
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest?.("[data-modal-title]");
+    if (!trigger) return;
+    openModal(trigger.dataset.modalTitle || "", trigger.dataset.modalBody || "", trigger);
   });
 
   modalClose?.addEventListener("click", closeModal);

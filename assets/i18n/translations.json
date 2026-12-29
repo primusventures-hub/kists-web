@@ -147,7 +147,7 @@
     "caption.hero.kpi": "Sources: MSIT 2026 National R&D Budget Announcement (35.3T KRW, +19.3% YoY; AI 2.3T KRW, +106.1% YoY); IFR World Robotics 2026 (South Korea 1,066 industrial robots per 10,000 employees vs. 152 global average); KISTS 32-Track Longitudinal Research Matrix (32 sectoral tracks, 2026–2040 horizon).",
     "caption.methods": "Reference Note: Global institutions (Fraunhofer ISI, RAND, NISTEP, STEPI/KISTEP) are cited solely as international public methodological benchmarks and do not imply formal affiliation or endorsement.",
     "caption.grants": "Source Note: Program notices are aggregated from official public portals (NTIS, IRIS, MSIT, MOTIE, MSS). Applicants should confirm final RFP criteria and submission deadlines directly on each issuing agency's official website.",
-    "caption.insights": "Basis Note: Analytical briefs synthesize publicly released official statistics (MSIT, IFR, McKinsey) alongside KISTS engineering evaluation practice for executive reference.",
+    "caption.insights": "Basis Note: Analytical briefs synthesize publicly released research from McKinsey, CB Insights, Stanford HAI, OECD STI, Fraunhofer ISI, RAND, IFR, and MSIT alongside KISTS engineering evaluation practice.",
     "footer.brn": "Business Reg. No.",
     "footer.address": "Suite 1001, 10F, Woosung Avenue Tower, 127-9 Dongtansunhwan-daero, Hwaseong-si, Gyeonggi-do 18505, Republic of Korea"
   },
@@ -299,7 +299,7 @@
     "caption.hero.kpi": "출처 및 근거: 과학기술정보통신부(MSIT) 2026년 국가 R&D 예산 발표(35.3조 원, 전년 대비 +19.3% · AI 분야 2.3조 원 +106.1%), 국제로봇연맹(IFR) World Robotics 2026(한국 제조업 로봇 밀도 1만 명당 1,066대 vs. 글로벌 평균 152대), KISTS 32개 협력 트랙 종단 추적 DB(2026–2040).",
     "caption.methods": "참고 안내: Fraunhofer ISI, RAND, NISTEP, STEPI/KISTEP은 글로벌 공공 과학기술정책 연구방법론 벤치마킹 기준을 설명하기 위한 인용이며, 해당 기관과의 공식 제휴·승인을 의미하지 않습니다.",
     "caption.grants": "출처 안내: 국가 R&D 공고 피드는 과기정통부·산업부·중기부·NTIS·IRIS 등 공식 공공 포털 자료를 기반으로 구조화되며, 최종 신청 요건 및 마감 일정은 주관기관 원문 공고를 반드시 확인해 주시기 바랍니다.",
-    "caption.insights": "근거 안내: 본 인사이트 브리프는 공식 발표 통계(MSIT·IFR·McKinsey)와 KISTS 공학·평가 실무 방법론을 종합한 참고 자료입니다.",
+    "caption.insights": "근거 안내: 본 인사이트 브리프는 McKinsey·CB Insights·Stanford HAI·OECD·Fraunhofer ISI·RAND·IFR·MSIT 공개 자료와 KISTS 공학·평가 실무 방법론을 종합한 참고 자료입니다.",
     "footer.brn": "사업자등록번호:",
     "footer.address": "경기도 화성시 동탄순환대로 127-9, 10층 1001호 (산척동, 우성애비뉴타워, 18505)"
   },
@@ -451,7 +451,7 @@
     "caption.hero.kpi": "出典・根拠：韓国科学技術情報通信部(MSIT) 2026年国家R&D予算発表（35.3兆ウォン・前年比+19.3%）、国際ロボット連盟(IFR) World Robotics 2026（韓国ロボット密度1万人あたり1,066台・世界平均152台）、KISTS 32トラック縦断DB（2026–2040）。",
     "caption.methods": "注記：Fraunhofer ISI、RAND、NISTEP、STEPI/KISTEPは国際的な研究手法ベンチマークとしての参照であり、各機関との公式提携・認証を示すものではありません。",
     "caption.grants": "出典注記：公募情報はNTIS・IRISおよび各省庁（MSIT・MOTIE・MSS）の公式発表に基づき集計されています。最終的な応募要件・締切は各公募機関の公式ページでご確認ください。",
-    "caption.insights": "根拠注記：各ブリーフは公開公式統計（MSIT・IFR・McKinsey）およびKISTSの工学評価実務知見を統合した参考資料です。",
+    "caption.insights": "根拠注記：各ブリーフはMcKinsey・CB Insights・Stanford HAI・OECD・Fraunhofer ISI・RAND・IFR・MSITの公開資料およびKISTSの工学評価実務知見を統合した参考資料です。",
     "footer.brn": "事業者登録番号:",
     "footer.address": "大韓民国 京畿道 華城市 東灘循環大路 127-9, 10階 1001号 (ウソンアベニュータワー, 18505)"
   },
@@ -603,7 +603,7 @@
     "caption.hero.kpi": "数据来源：韩国科学技术信息通信部(MSIT) 2026年国家研发预算公告（35.3万亿韩元，同比+19.3%）；国际机器人联合会(IFR) World Robotics 2026（韩国机器人密度1,066台/万人，全球均值152台）；KISTS 32条协同轨道纵向数据库（2026–2040）。",
     "caption.methods": "参考说明：提及 Fraunhofer ISI、RAND、NISTEP 及 STEPI/KISTEP 仅作为国际公共科技政策研究方法论的学术对标参考，不代表存在官方隶属或背书关系。",
     "caption.grants": "来源说明：项目公报整理自 NTIS、IRIS 及韩国各部委（MSIT、MOTIE、MSS）官方公开渠道，最终申报条件与截止时间请以发布机构原文公告为准。",
-    "caption.insights": "依据说明：本洞察简报综合公开官方统计数据（MSIT、IFR、McKinsey）与 KISTS 工程评估实践撰写，供决策参考。",
+    "caption.insights": "依据说明：本洞察简报综合McKinsey、CB Insights、Stanford HAI、OECD、Fraunhofer ISI、RAND、IFR与MSIT公开报告及KISTS工程评估实践撰写。",
     "footer.brn": "营业执照号:",
     "footer.address": "韩国 京畿道 华城市 东滩循环大路 127-9, 10层 1001室 (宇成大道塔, 18505)"
   },

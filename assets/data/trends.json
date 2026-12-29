@@ -1,19 +1,58 @@
 {
-  "schemaVersion": "1.0",
-  "lastDetectedAt": "2026-12-19T07:25:22.963Z",
+  "schemaVersion": "1.1",
+  "lastDetectedAt": "2026-12-29T17:50:00+09:00",
   "mode": "curated+automated",
   "monitoredInstitutes": [
+    "McKinsey & Company",
+    "CB Insights",
+    "Stanford HAI",
+    "OECD STI",
     "MSIT (Korea)",
     "Fraunhofer ISI (Germany)",
     "RAND Corporation (US)",
     "NISTEP (Japan)",
-    "SRI International (US)",
     "STEPI / KISTEP (Korea)",
     "IFR World Robotics"
   ],
   "items": [
     {
       "id": "T-2026-01",
+      "source": "McKinsey Tech Trends",
+      "category": "Tech Outlook",
+      "date": "2026-09",
+      "titleEn": "2026 Tech Trends: AI Infra $145B, Specialized Chips $41.6B, Agentic AI Jobs +952%",
+      "titleKo": "맥킨지 2026 기술 트렌드: AI 인프라 1,450억$ · 특화 반도체 416억$ · 에이전틱 AI 채용 +952%",
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech"
+    },
+    {
+      "id": "T-2026-02",
+      "source": "CB Insights",
+      "category": "AI Venture & M&A",
+      "date": "2026-10",
+      "titleEn": "State of AI Q3'26: $103.3B Funding, 85% in Mega-Rounds, 42 New AI Unicorns",
+      "titleKo": "CB Insights Q3'26: AI 투자 1,033억$ · 메가라운드 85% 집중 · 신규 유니콘 42곳 탄생",
+      "url": "https://www.cbinsights.com/research/report/ai-trends-q3-2026/"
+    },
+    {
+      "id": "T-2026-03",
+      "source": "Stanford HAI",
+      "category": "Frontier AI",
+      "date": "2026-04",
+      "titleEn": "2026 AI Index: Industry Built >90% of Notable Frontier Models Reaching PhD-Level Science",
+      "titleKo": "스탠퍼드 HAI 2026: 산업계 프런티어 모델 90%+ 주도 · 박사급 과학 문제 인간 수준 도달",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+    },
+    {
+      "id": "T-2026-04",
+      "source": "OECD STI",
+      "category": "STI Policy",
+      "date": "2025-10",
+      "titleEn": "OECD STI Outlook 2025: 7 Policy Reforms for Convergence Spaces & Agile Governance",
+      "titleKo": "OECD STI Outlook 2025: 융합 공간·기술 확산·민첩한 거버넌스 7대 개혁 방향",
+      "url": "https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2025_5fe57b90-en.html"
+    },
+    {
+      "id": "T-2026-05",
       "source": "MSIT",
       "category": "National R&D",
       "date": "2026-12",
@@ -22,7 +61,7 @@
       "url": "https://www.msit.go.kr/eng/bbs/view.do?sCode=eng&mId=4&bbsSeqNo=42&nttSeqNo=1159"
     },
     {
-      "id": "T-2026-02",
+      "id": "T-2026-06",
       "source": "IFR World Robotics",
       "category": "Physical AI & Robotics",
       "date": "2026-11",
@@ -31,7 +70,7 @@
       "url": "https://ifr.org/worldrobotics/report-2026"
     },
     {
-      "id": "T-2026-03",
+      "id": "T-2026-07",
       "source": "Fraunhofer ISI",
       "category": "Foresight & Policy",
       "date": "2026-11",
@@ -40,25 +79,16 @@
       "url": "https://www.isi.fraunhofer.de/en/competence-center/foresight.html"
     },
     {
-      "id": "T-2026-04",
-      "source": "McKinsey Tech Trends",
-      "category": "AI × Bio & Robotics",
-      "date": "2026-10",
-      "titleEn": "Physical AI Deployment Value Projected at $1T+ by 2035; Bioengineering Capital Reaches $101B",
-      "titleKo": "피지컬 AI 현장 배치 가치 2035년 1조 달러 전망 · 바이오엔지니어링 투자 1,010억 달러",
-      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech"
-    },
-    {
-      "id": "T-2026-05",
+      "id": "T-2026-08",
       "source": "RAND Corporation",
-      "category": "R&D Evaluation",
-      "date": "2026-10",
-      "titleEn": "Evidence-Based Research Methods & Independent Policy Evaluation Frameworks",
-      "titleKo": "RAND 기반 근거중심 정책연구 방법론 및 독립 R&D 성과평가 프레임워크",
-      "url": "https://www.rand.org/topics/research-methods.html"
+      "category": "AI & Cyber Risk",
+      "date": "2026-06",
+      "titleEn": "AI Agents Expand Offensive Cyber Access; Independent Evaluation Gates Needed",
+      "titleKo": "RAND: AI 에이전트 사이버 리스크 확산 · 독립 검증 및 보안 거버넌스 필수",
+      "url": "https://www.rand.org/pubs/research_reports/RRA3892-2.html"
     },
     {
-      "id": "T-2026-06",
+      "id": "T-2026-09",
       "source": "NISTEP (Japan)",
       "category": "S&T Indicators",
       "date": "2026-09",

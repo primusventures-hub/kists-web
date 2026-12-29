@@ -5,17 +5,17 @@ const DASHBOARD_I18N = {
   en: {
     eyebrow: "Empirical Evidence & Benchmarks (2024–2026)",
     title: "Data-Grounded Strategic Context",
-    sub: "Animated indicators synthesized from MSIT, IFR World Robotics 2026, and McKinsey 2026 reports.",
+    sub: "Animated indicators synthesized from MSIT, IFR 2026, McKinsey 2026, CB Insights Q3'26, Stanford HAI & OECD reports.",
     c1Title: "Korea National R&D Budget",
     c1Sub: "KRW Trillion · 2026 AI Pillar: 2.3T (+106.1% YoY)",
     c2Title: "Global Robot Density (IFR)",
     c2Sub: "Industrial robots per 10,000 employees",
     c3Title: "Frontier Tech Scale & Capital",
-    c3Sub: "Verified 2025–2026 global benchmarks",
-    c3m1Label: "Bioengineering (2025)",
-    c3m2Label: "Industrial Robot Installs (2026)",
-    c3m3Label: "General-Purpose Robotics (8M 2026)",
-    c3m4Label: "Physical AI Value (2035 Est.)",
+    c3Sub: "Verified 2025–2026 global benchmarks (auto-synced)",
+    c3m1Label: "AI Infra & Models (McKinsey 2025)",
+    c3m2Label: "Global AI Funding (CB Insights Q3'26)",
+    c3m3Label: "Agentic AI Job Postings YoY (McKinsey)",
+    c3m4Label: "Industrial Robot Installs (IFR 2026)",
     koreaLabel: "Korea #1",
     sgLabel: "Singapore",
     deLabel: "Germany",
@@ -34,17 +34,17 @@ const DASHBOARD_I18N = {
   ko: {
     eyebrow: "근거 통계 및 글로벌 벤치마크 (2024–2026)",
     title: "데이터로 검증하는 4대 전략 연구 맥락",
-    sub: "과기정통부(MSIT), IFR World Robotics 2026, McKinsey 2026 공식 발표 수치를 동적 그래프로 시각화했습니다.",
+    sub: "과기정통부(MSIT), IFR 2026, McKinsey 2026, CB Insights Q3'26, Stanford HAI, OECD 최신 공식 수치를 동적 시각화합니다.",
     c1Title: "대한민국 국가 R&D 예산 추이",
     c1Sub: "조 원 · 2026년 AI 분야 2.3조 원 (+106.1% YoY)",
     c2Title: "글로벌 로봇 밀도 비교 (IFR)",
     c2Sub: "근로자 1만 명당 산업용 로봇 대수",
     c3Title: "첨단 기술 글로벌 투자·시장 지표",
-    c3Sub: "2025–2026 공식 검증 지표",
-    c3m1Label: "바이오엔지니어링 투자 (2025)",
-    c3m2Label: "연간 산업용 로봇 설치 (2026)",
-    c3m3Label: "범용 로보틱스 펀딩 (2026 8M)",
-    c3m4Label: "피지컬 AI 잠재 가치 (2035 전망)",
+    c3Sub: "2025–2026 최신 검증 지표 (테마 자동 연동)",
+    c3m1Label: "AI 인프라·모델 투자 (McKinsey)",
+    c3m2Label: "글로벌 AI 투자액 (CB Insights Q3'26)",
+    c3m3Label: "에이전틱 AI 채용 증가율 (McKinsey)",
+    c3m4Label: "연간 산업용 로봇 설치 (IFR 2026)",
     koreaLabel: "한국 1위",
     sgLabel: "싱가포르",
     deLabel: "독일",
@@ -63,17 +63,17 @@ const DASHBOARD_I18N = {
   ja: {
     eyebrow: "根拠統計・国際ベンチマーク (2024–2026)",
     title: "データに基づく4大戦略研究コンテキスト",
-    sub: "韓国MSIT、IFR World Robotics 2026、McKinsey 2026の公式データを動的グラフで可視化しています。",
+    sub: "韓国MSIT、IFR 2026、McKinsey 2026、CB Insights Q3'26、Stanford HAI、OECDの最新公式データを可視化しています。",
     c1Title: "韓国 国家R&D予算推移",
     c1Sub: "兆ウォン · 2026年AI分野 2.3兆ウォン (+106.1%)",
     c2Title: "世界ロボット密度比較 (IFR)",
     c2Sub: "従業員1万人あたりの産業用ロボット台数",
     c3Title: "先端技術 国際市場・投資指標",
     c3Sub: "2025–2026年 検証済み指標",
-    c3m1Label: "バイオ工学投資 (2025)",
-    c3m2Label: "産業用ロボット導入 (2026)",
-    c3m3Label: "汎用ロボティクス調達 (2026 8M)",
-    c3m4Label: "フィジカルAI価値 (2035予測)",
+    c3m1Label: "AI基盤・モデル投資 (McKinsey)",
+    c3m2Label: "世界AI投資額 (CB Insights Q3'26)",
+    c3m3Label: "エージェンティックAI求人増 (McKinsey)",
+    c3m4Label: "産業用ロボット導入 (IFR 2026)",
     koreaLabel: "韓国 1位",
     sgLabel: "シンガポール",
     deLabel: "ドイツ",
@@ -92,17 +92,17 @@ const DASHBOARD_I18N = {
   zh: {
     eyebrow: "实证统计与全球对标 (2024–2026)",
     title: "数据驱动的四大战略研究背景",
-    sub: "动态可视化韩国MSIT、IFR World Robotics 2026及McKinsey 2026官方核验数据。",
+    sub: "动态可视化韩国MSIT、IFR 2026、McKinsey 2026、CB Insights Q3'26、Stanford HAI与OECD最新官方数据。",
     c1Title: "韩国国家 R&D 预算趋势",
     c1Sub: "万亿韩元 · 2026年AI领域 2.3万亿 (+106.1%)",
     c2Title: "全球机器人密度对比 (IFR)",
     c2Sub: "每万名员工工业机器人保有量",
     c3Title: "前沿科技全球市场与资本指标",
     c3Sub: "2025–2026 官方核验基准",
-    c3m1Label: "生物工程投资 (2025)",
-    c3m2Label: "工业机器人年安装量 (2026)",
-    c3m3Label: "通用机器人融资 (2026 8M)",
-    c3m4Label: "具身智能价值 (2035预测)",
+    c3m1Label: "AI基建与模型投资 (McKinsey)",
+    c3m2Label: "全球AI融资额 (CB Insights Q3'26)",
+    c3m3Label: "智能体AI岗位同比 (McKinsey)",
+    c3m4Label: "工业机器人年安装量 (IFR 2026)",
     koreaLabel: "韩国 #1",
     sgLabel: "新加坡",
     deLabel: "德国",
@@ -603,11 +603,13 @@ export async function initTracksExperience() {
     const lang = getLang();
     const d = DASHBOARD_I18N[lang] || DASHBOARD_I18N.en;
     const syncedDate = String(statsData.lastDetectedAt || "").slice(0, 10);
+    const cycleYr = document.documentElement.dataset.cycleYear || "2026";
+    const cycleMo = document.documentElement.dataset.cycleMonth || "12";
 
     dashEl.innerHTML = `
       <div class="ev-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
         <div>
-          <div class="ev-eyebrow">${d.eyebrow} · ${statsData.trackingHorizon || "2026-2040"}</div>
+          <div class="ev-eyebrow">${d.eyebrow} · Cycle ${cycleYr}-M${cycleMo} · ${statsData.trackingHorizon || "2026-2040"}</div>
           <h3 class="ev-title">${d.title}</h3>
           <p class="ev-sub">${d.sub}</p>
         </div>
