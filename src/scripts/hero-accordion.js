@@ -802,7 +802,7 @@ export async function initHeroAccordion() {
           </div>
           <div class="hacc-content">
             <div class="hacc-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>${esc(p.num)} / 07 · ${esc(c.strip)}</div>
-            <h1 class="hacc-title">${esc(c.title)}</h1>
+            <h2 class="hacc-title">${esc(c.title)}</h2>
             <p class="hacc-tagline">${esc(c.tagline)}</p>
             <p class="hacc-desc">${esc(c.desc)}</p>
             <div class="hacc-data-grid">
@@ -849,15 +849,67 @@ export async function initHeroAccordion() {
       </div>
     `;
 
+    let hoverTimer = null;
+    const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const setActive = (nextIdx) => {
+      if (Number.isNaN(nextIdx) || nextIdx < 0 || nextIdx >= PANELS.length || nextIdx === activeIndex) return;
+      activeIndex = nextIdx;
+      const np = PANELS[activeIndex];
+      const nc = getCopy(np, lang);
+      root.querySelectorAll(".hacc-panel").forEach((panel) => {
+        const isOn = Number(panel.dataset.haccIdx) === activeIndex;
+        panel.classList.toggle("is-active", isOn);
+        panel.setAttribute("aria-selected", String(isOn));
+        panel.setAttribute("tabindex", isOn ? "0" : "-1");
+      });
+      root.querySelectorAll(".hacc-mtab").forEach((tab) => {
+        const isOn = Number(tab.dataset.haccIdx) === activeIndex;
+        tab.classList.toggle("is-active", isOn);
+        tab.setAttribute("aria-selected", String(isOn));
+        if (isOn && tab.scrollIntoView) {
+          tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+      const counter = root.querySelector(".hacc-counter");
+      if (counter) counter.textContent = `${np.num} / 07 · ${nc.strip}`;
+    };
+
     root.querySelectorAll("[data-hacc-idx]").forEach((el) => {
       el.addEventListener("click", (e) => {
         if (e.target.closest("a")) return;
-        const idx = Number(el.dataset.haccIdx);
-        if (Number.isNaN(idx) || idx === activeIndex) return;
-        activeIndex = idx;
-        render();
+        setActive(Number(el.dataset.haccIdx));
       });
+      if (canHover && el.classList.contains("hacc-panel")) {
+        el.addEventListener("pointerenter", (e) => {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          const idx = Number(el.dataset.haccIdx);
+          if (idx === activeIndex) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => setActive(idx), 140);
+        });
+        el.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
+      }
     });
+
+    const stage = root.querySelector(".hacc-stage");
+    if (stage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stage.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const dir = dx < 0 ? 1 : -1;
+          setActive((activeIndex + dir + PANELS.length) % PANELS.length);
+        }
+      }, { passive: true });
+    }
 
     root.querySelectorAll("[data-eco-jump]").forEach((link) => {
       link.addEventListener("click", (e) => {
@@ -881,12 +933,10 @@ export async function initHeroAccordion() {
       panel.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight") {
           e.preventDefault();
-          activeIndex = (activeIndex + 1) % PANELS.length;
-          render();
+          setActive((activeIndex + 1) % PANELS.length);
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
-          activeIndex = (activeIndex - 1 + PANELS.length) % PANELS.length;
-          render();
+          setActive((activeIndex - 1 + PANELS.length) % PANELS.length);
         }
       });
     });
