@@ -850,7 +850,7 @@ export async function initHeroAccordion() {
     `;
 
     let hoverTimer = null;
-    const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const canHover = !window.matchMedia || !window.matchMedia("(hover: none)").matches;
     const setActive = (nextIdx) => {
       if (Number.isNaN(nextIdx) || nextIdx < 0 || nextIdx >= PANELS.length || nextIdx === activeIndex) return;
       activeIndex = nextIdx;
@@ -880,13 +880,15 @@ export async function initHeroAccordion() {
         setActive(Number(el.dataset.haccIdx));
       });
       if (canHover && el.classList.contains("hacc-panel")) {
-        el.addEventListener("pointerenter", (e) => {
-          if (e.pointerType && e.pointerType !== "mouse") return;
+        const triggerHover = (e) => {
+          if (e.pointerType && e.pointerType === "touch") return;
           const idx = Number(el.dataset.haccIdx);
           if (idx === activeIndex) return;
           clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(() => setActive(idx), 140);
-        });
+          hoverTimer = setTimeout(() => setActive(idx), 45);
+        };
+        el.addEventListener("pointerenter", triggerHover);
+        el.addEventListener("mouseenter", triggerHover);
         el.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
       }
     });
