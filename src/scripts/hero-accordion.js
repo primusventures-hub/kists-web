@@ -417,7 +417,7 @@ const PANELS = [
     image: "../assets/media/team-valuation-advisory.webp",
     ctaHref: "./domain-valuation-ir.html",
     cta2Href: "#insights",
-    cta3Href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
+    cta3Href: "../assets/docs/KISTS_Institute_Profile_2026_EN.pdf",
     cta3External: true,
     metric1Val: "$21B",
     metric2Val: "$1T+",

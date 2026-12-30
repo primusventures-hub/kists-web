@@ -49,7 +49,7 @@ const REWRITE_TARGETS = [
   path.join("scripts", "admin.js")
 ];
 
-const EXPECTED_BROCHURE = "과학기술전략연구원(KISTS)_기관소개서_2026.pdf";
+const EXPECTED_BROCHURE = "KISTS_Institute_Profile_2026_EN.pdf";
 
 async function exists(p) {
   try {
@@ -71,6 +71,7 @@ async function rewriteAssetPaths(filePath) {
 
 async function build() {
   await fs.mkdir(DIST_DIR, { recursive: true });
+  await fs.rm(path.join(DIST_DIR, "assets", "docs"), { recursive: true, force: true });
   await fs.cp(SRC_DIR, DIST_DIR, { recursive: true, force: true });
   await fs.cp(ASSETS_DIR, path.join(DIST_DIR, "assets"), { recursive: true, force: true });
 
@@ -134,6 +135,29 @@ async function build() {
     path.join(DIST_DIR, "assets", "docs", EXPECTED_BROCHURE)
   );
 
+  const distDocsDir = path.join(DIST_DIR, "assets", "docs");
+  const manifestPath = path.join(distDocsDir, "dossier-manifest.json");
+  if (!(await exists(manifestPath))) {
+    throw new Error("Missing dist/assets/docs/dossier-manifest.json");
+  }
+  const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
+  const missingPdfs = [];
+  const verifiedPdfs = [];
+  for (const [editionKey, langs] of Object.entries(manifest.editions || {})) {
+    for (const [lang, meta] of Object.entries(langs || {})) {
+      if (!meta?.filename) continue;
+      const target = path.join(distDocsDir, meta.filename);
+      if (await exists(target)) {
+        verifiedPdfs.push(`${editionKey}/${lang}:${meta.filename}`);
+      } else {
+        missingPdfs.push(`${editionKey}/${lang}:${meta.filename}`);
+      }
+    }
+  }
+  if (missingPdfs.length > 0) {
+    throw new Error(`Missing manifest PDF(s) in dist/assets/docs/: ${missingPdfs.join(", ")}`);
+  }
+
   console.log(
     JSON.stringify(
       {
@@ -141,7 +165,11 @@ async function build() {
         distDir: DIST_DIR,
         rewrittenFiles: REWRITE_TARGETS.map((f) => `dist/${f}`),
         mediaStatus,
-        brochureStatus: brochurePresent ? "present" : "missing_notice_active"
+        brochureStatus: brochurePresent ? "present" : "missing_notice_active",
+        dossierStatus: {
+          verifiedCount: verifiedPdfs.length,
+          missingCount: 0
+        }
       },
       null,
       2

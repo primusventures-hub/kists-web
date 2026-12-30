@@ -706,7 +706,7 @@ export async function initDomainPage() {
             </div>
             <div class="domain-cta-actions">
               <a class="btn btn-primary" href="${esc(inquiryHref)}">${esc(ui.inquireBtn)}</a>
-              <a class="btn btn-outline" href="../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf" target="_blank" rel="noopener">${esc(ui.brochureBtn)}</a>
+              <a class="btn btn-outline" href="../assets/docs/KISTS_Institute_Profile_2026_EN.pdf" target="_blank" rel="noopener">${esc(ui.brochureBtn)}</a>
             </div>
           </div>
 

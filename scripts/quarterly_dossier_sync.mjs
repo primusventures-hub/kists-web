@@ -38,6 +38,27 @@ function getQuarterInfo(year, month) {
   };
 }
 
+function verifyManifestPdfs(manifest) {
+  const docsDir = path.join(ROOT, "assets/docs");
+  const missing = [];
+  let checked = 0;
+  for (const [editionKey, langs] of Object.entries(manifest.editions || {})) {
+    for (const [lang, meta] of Object.entries(langs || {})) {
+      if (!meta?.filename) continue;
+      checked += 1;
+      const pdfPath = path.join(docsDir, meta.filename);
+      if (!fs.existsSync(pdfPath)) {
+        missing.push(`${editionKey}/${lang}:${meta.filename}`);
+      }
+    }
+  }
+  if (missing.length > 0) {
+    console.error(`[ERROR] Missing manifest PDF(s) in assets/docs/: ${missing.join(", ")}`);
+    process.exit(1);
+  }
+  console.log(`[OK] Verified ${checked} manifest PDFs exist in assets/docs/.`);
+}
+
 function main() {
   const kst = getKstParts();
   const { quarter, season, nextScheduledSync } = getQuarterInfo(kst.year, kst.month);
@@ -48,6 +69,7 @@ function main() {
     : { schemaVersion: "1.0", defaultLang: "en", refreshCadence: "quarterly", maxRefreshMonths: 3, editions: {} };
 
   if (!force && manifest.activeQuarter === quarter) {
+    verifyManifestPdfs(manifest);
     console.log(`[SKIP] dossier-manifest.json already aligned to ${quarter} (next sync: ${manifest.nextScheduledSync}).`);
     return;
   }
@@ -91,6 +113,7 @@ function main() {
   manifest.lastSyncedAt = `${kst.year}-${String(kst.month).padStart(2, "0")}-${String(kst.day).padStart(2, "0")}`;
   manifest.nextScheduledSync = nextScheduledSync;
 
+  verifyManifestPdfs(manifest);
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n", "utf8");
   console.log(`[UPDATED] dossier-manifest.json -> ${quarter} (${themeTitleEn}, next sync: ${nextScheduledSync})`);
 }

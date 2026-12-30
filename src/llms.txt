@@ -34,6 +34,6 @@
 - Domain 06 (Semiconductor & Climate Tech): /domain-semicon-energy
 - Domain 07 (15-Year Living Digital Twin & Governance): /domain-living-twin
 - Privacy Policy: /privacy
-- Institutional IR Profile (8-Page PDF): /assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf
+- Institutional IR Profile (PDF): /assets/docs/KISTS_Institute_Profile_2026_EN.pdf
 - Grant Detection Data Feed: /assets/data/grants.json
 - Advisory Inquiry API (Vercel + Resend): /api/contact
