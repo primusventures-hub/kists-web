@@ -356,34 +356,214 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 6. Brochure PDF availability check & localized missing-file guidance
-  document.querySelectorAll("[data-brochure-link]").forEach((link) => {
-    link.addEventListener("click", async (e) => {
-      const href = link.getAttribute("href");
-      const fileName = link.dataset.brochureName || "Institute Profile PDF";
-      if (!href) return;
-      e.preventDefault();
-      try {
-        let res = await fetch(href, { method: "HEAD", cache: "no-store" });
-        if (res.status === 405) {
-          res = await fetch(href, { method: "GET", cache: "no-store" });
-        }
-        if (res.ok) {
-          window.open(href, "_blank", "noopener");
-          return;
-        }
-      } catch (_) {
-        // Fallback to localized modal guidance below
+  // 6. Tabbed In-Site PDF Preview Modal (Summary 2p / Profile 6p / Detailed 8p)
+  const pdfModal = document.getElementById("pdf-preview-modal");
+  const pdfModalBox = pdfModal?.querySelector(".pdf-modal-box");
+  const pdfModalTitle = document.getElementById("pdf-modal-title");
+  const pdfModalEyebrow = document.getElementById("pdf-modal-eyebrow");
+  const pdfModalMeta = document.getElementById("pdf-modal-meta");
+  const pdfModalIframe = document.getElementById("pdf-modal-iframe");
+  const pdfLoading = document.getElementById("pdf-loading");
+  const pdfModalOpen = document.getElementById("pdf-modal-open");
+  const pdfModalDownload = document.getElementById("pdf-modal-download");
+  const pdfModalClose = document.getElementById("pdf-modal-close");
+  const pdfMobileBadge = document.getElementById("pdf-mobile-badge");
+  const pdfMobileTitle = document.getElementById("pdf-mobile-title");
+  const pdfMobileDesc = document.getElementById("pdf-mobile-desc");
+  const pdfMobileOpen = document.getElementById("pdf-mobile-open");
+  const pdfMobileDownload = document.getElementById("pdf-mobile-download");
+  let pdfLastFocusedEl = null;
+
+  const PDF_EDITIONS = {
+    summary: {
+      href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_요약본_2026.pdf",
+      pages: 2,
+      size: "565 KB",
+      badge: "EXECUTIVE SUMMARY · 2P",
+      label: {
+        ko: "요약본 · 2p", en: "Summary · 2p", ja: "要約版 · 2p", zh: "摘要版 · 2p", es: "Resumen · 2p", fr: "Synthèse · 2p"
+      },
+      title: {
+        ko: "과학기술전략연구원(KISTS) 기관소개서 요약본 (2026)",
+        en: "KISTS Executive Summary (2026 · 2 pages)",
+        ja: "KISTS 機関紹介 要約版 (2026 · 2ページ)",
+        zh: "KISTS 机构简介摘要版 (2026 · 2页)",
+        es: "Resumen Ejecutivo KISTS (2026 · 2 páginas)",
+        fr: "Synthèse Exécutive KISTS (2026 · 2 pages)"
+      },
+      desc: {
+        ko: "4대 실행 표준, 7+2 전략 영역, 2026 글로벌 벤치마크 차트 2종 및 6개 부처·9대 국가 R&D 트랙을 2페이지로 압축한 요약본입니다.",
+        en: "Self-contained 2-page executive brief covering 4 execution standards, 7+2 strategic tracks, 2 benchmark charts, and 9 national R&D tracks.",
+        ja: "4大実行標準、7+2戦略領域、2種のベンチマークチャート、9大国家R&Dトラックを2ページに凝縮した要約版です。",
+        zh: "2页精要版涵盖4大执行标准、7+2战略领域、2张基准图表及9大国家R&D轨道。",
+        es: "Resumen ejecutivo de 2 páginas con 4 estándares, 7+2 áreas estratégicas, 2 gráficos y 9 líneas de I+D.",
+        fr: "Synthèse de 2 pages couvrant 4 standards, 7+2 axes stratégiques, 2 graphiques et 9 programmes R&D."
       }
-      openModal(
-        tr("pdf.missing.title", {}, "Institute Profile PDF Unavailable"),
-        tr(
-          "pdf.missing.body",
-          { fileName },
-          `${fileName} is not yet available at this deployment path. Please request the latest copy via the contact email or advisory inquiry form below.`
-        ),
-        link
-      );
+    },
+    profile: {
+      href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
+      pages: 6,
+      size: "607 KB",
+      badge: "INSTITUTE PROFILE · 6P",
+      label: {
+        ko: "기본 소개서 · 6p", en: "Profile · 6p", ja: "基本紹介 · 6p", zh: "标准简介 · 6p", es: "Perfil · 6p", fr: "Profil · 6p"
+      },
+      title: {
+        ko: "과학기술전략연구원(KISTS) 기관소개서 (2026)",
+        en: "KISTS Institute Profile (2026 · 6 pages)",
+        ja: "KISTS 機関紹介書 (2026 · 6ページ)",
+        zh: "KISTS 机构简介标准版 (2026 · 6页)",
+        es: "Perfil Institucional KISTS (2026 · 6 páginas)",
+        fr: "Profil Institutionnel KISTS (2026 · 6 pages)"
+      },
+      desc: {
+        ko: "연구협의회 거버넌스, 6대 연구방법론, 7+2 전략 영역 3×3 매트릭스, 3종 시각화 차트 및 국가 R&D 9대 트랙을 담은 표준 기관소개서입니다.",
+        en: "Complete 6-page institute profile with governance, 6 methodologies, 3×3 domain matrix, 3 benchmark charts, and 9 R&D tracks.",
+        ja: "ガバナンス、6大研究手法、3×3戦略領域、3種のチャート、国家R&D 9トラックを収めた標準紹介書です。",
+        zh: "6页标准版包含治理架构、6大研究方法、3×3战略领域矩阵、3张图表与9大国家R&D轨道。",
+        es: "Perfil de 6 páginas con gobernanza, 6 metodologías, matriz 3×3, 3 gráficos y 9 líneas de I+D.",
+        fr: "Profil de 6 pages avec gouvernance, 6 méthodologies, matrice 3×3, 3 graphiques et 9 axes R&D."
+      }
+    },
+    detailed: {
+      href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_상세본_2026.pdf",
+      pages: 8,
+      size: "625 KB",
+      badge: "COMPREHENSIVE DOSSIER · 8P",
+      label: {
+        ko: "상세본 · 8p", en: "Detailed · 8p", ja: "詳細版 · 8p", zh: "详版档案 · 8p", es: "Detallado · 8p", fr: "Détaillé · 8p"
+      },
+      title: {
+        ko: "과학기술전략연구원(KISTS) 기관소개서 상세본 (2026)",
+        en: "KISTS Comprehensive Dossier (2026 · 8 pages)",
+        ja: "KISTS 機関紹介 詳細版 (2026 · 8ページ)",
+        zh: "KISTS 机构综合详版档案 (2026 · 8页)",
+        es: "Dossier Integral KISTS (2026 · 8 páginas)",
+        fr: "Dossier Complet KISTS (2026 · 8 pages)"
+      },
+      desc: {
+        ko: "4개 본부·위원회 역할, 01–09 심층 프로파일, 3종 시각화 차트, 글로벌 9대 인사이트 전문, 국가 R&D 9대 트랙 및 32대 협력 디렉토리를 모두 수록한 완결판입니다.",
+        en: "Full 8-page self-contained dossier with 4 councils, deep profiles (01–09), 3 charts, 9 insight briefs, 9 R&D tracks, and 32 partner tracks.",
+        ja: "4つの委員会、01–09詳細プロファイル、3種のチャート、9件のインサイト全文、32の連携トラックを網羅した詳細版です。",
+        zh: "8页完整档案囊括4大委员会、01–09深度档案、3张图表、9篇洞察简报全文及32条合作轨道。",
+        es: "Dossier de 8 páginas con 4 comités, perfiles 01–09, 3 gráficos, 9 informes y 32 líneas de cooperación.",
+        fr: "Dossier de 8 pages avec 4 conseils, profils 01–09, 3 graphiques, 9 notes et 32 axes partenaires."
+      }
+    }
+  };
+
+  const getActiveLang = () =>
+    (window.kistsI18n && typeof window.kistsI18n.getLang === "function")
+      ? window.kistsI18n.getLang()
+      : (document.documentElement.lang || "en");
+
+  const getEditionFromHref = (href = "") => {
+    const decoded = (() => { try { return decodeURIComponent(href); } catch (_) { return href; } })();
+    if (decoded.includes("요약본")) return "summary";
+    if (decoded.includes("상세본")) return "detailed";
+    return "profile";
+  };
+
+  const selectPdfEdition = (editionKey) => {
+    const ed = PDF_EDITIONS[editionKey] || PDF_EDITIONS.profile;
+    const lang = getActiveLang();
+    const isKo = lang === "ko";
+    if (pdfModalTitle) pdfModalTitle.textContent = ed.title[lang] || ed.title.en;
+    if (pdfModalEyebrow) pdfModalEyebrow.textContent = `KISTS · ${ed.badge}`;
+    if (pdfModalMeta) {
+      pdfModalMeta.textContent = isKo
+        ? `자체 완결본 · 기준일 2026-12-29 · ${ed.pages}p · ${ed.size}`
+        : `Self-contained · 2026-12-29 · ${ed.pages}p · ${ed.size}`;
+    }
+    if (pdfModalOpen) {
+      pdfModalOpen.href = ed.href;
+      pdfModalOpen.textContent = isKo ? "새 탭 열기 ↗" : "Open in Tab ↗";
+    }
+    if (pdfModalDownload) {
+      pdfModalDownload.href = ed.href;
+      pdfModalDownload.textContent = isKo ? "PDF 다운로드 ↓" : "Download PDF ↓";
+    }
+    if (pdfMobileBadge) pdfMobileBadge.textContent = ed.badge;
+    if (pdfMobileTitle) pdfMobileTitle.textContent = ed.title[lang] || ed.title.en;
+    if (pdfMobileDesc) pdfMobileDesc.textContent = ed.desc[lang] || ed.desc.en;
+    if (pdfMobileOpen) {
+      pdfMobileOpen.href = ed.href;
+      pdfMobileOpen.textContent = isKo ? "전체 PDF 보기 ↗" : "View Full PDF ↗";
+    }
+    if (pdfMobileDownload) {
+      pdfMobileDownload.href = ed.href;
+      pdfMobileDownload.textContent = isKo ? "PDF 다운로드 ↓" : "Download PDF ↓";
+    }
+    pdfModal?.querySelectorAll("[data-pdf-edition]").forEach((tab) => {
+      const k = tab.dataset.pdfEdition;
+      const isOn = k === editionKey;
+      tab.classList.toggle("is-active", isOn);
+      tab.setAttribute("aria-selected", String(isOn));
+      if (PDF_EDITIONS[k]) {
+        tab.textContent = PDF_EDITIONS[k].label[lang] || PDF_EDITIONS[k].label.en;
+      }
+    });
+    const isDesktop = !window.matchMedia || !window.matchMedia("(max-width: 780px)").matches;
+    if (isDesktop && pdfModalIframe) {
+      if (pdfLoading) {
+        pdfLoading.hidden = false;
+        pdfLoading.textContent = isKo ? "PDF 미리보기를 불러오는 중…" : "Loading PDF preview…";
+      }
+      pdfModalIframe.src = `${ed.href}#view=FitH&toolbar=0&navpanes=0`;
+    }
+  };
+
+  pdfModalIframe?.addEventListener("load", () => {
+    if (pdfLoading) pdfLoading.hidden = true;
+  });
+
+  const openPdfModal = (editionKey, triggerEl = null) => {
+    if (!pdfModal) return;
+    pdfLastFocusedEl = triggerEl || document.activeElement;
+    selectPdfEdition(editionKey);
+    pdfModal.hidden = false;
+    pdfModal.classList.add("open");
+    pdfModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    (pdfModalClose || pdfModalBox)?.focus();
+  };
+
+  const closePdfModal = () => {
+    if (!pdfModal || pdfModal.hidden) return;
+    pdfModal.classList.remove("open");
+    pdfModal.setAttribute("aria-hidden", "true");
+    pdfModal.hidden = true;
+    document.body.style.overflow = "";
+    if (pdfModalIframe) pdfModalIframe.src = "about:blank";
+    if (pdfLastFocusedEl && typeof pdfLastFocusedEl.focus === "function") {
+      pdfLastFocusedEl.focus();
+    }
+    pdfLastFocusedEl = null;
+  };
+
+  pdfModalClose?.addEventListener("click", closePdfModal);
+  pdfModal?.addEventListener("click", (e) => {
+    if (e.target === pdfModal) closePdfModal();
+  });
+  pdfModal?.querySelectorAll("[data-pdf-edition]").forEach((tab) => {
+    tab.addEventListener("click", () => selectPdfEdition(tab.dataset.pdfEdition));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!pdfModal || pdfModal.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closePdfModal();
+    }
+  });
+
+  document.querySelectorAll("[data-brochure-link]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (!href) return;
+      if (pdfModal) {
+        e.preventDefault();
+        openPdfModal(getEditionFromHref(href), link);
+      }
     });
   });
 

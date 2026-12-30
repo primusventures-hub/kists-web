@@ -908,6 +908,53 @@
     </div>
   </div>
 
+  <div
+    id="pdf-preview-modal"
+    class="modal-backdrop pdf-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pdf-modal-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="pdf-modal-box" tabindex="-1">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-title-wrap">
+          <div class="pdf-modal-eyebrow" id="pdf-modal-eyebrow">KISTS · OFFICIAL DOSSIER 2026</div>
+          <h3 id="pdf-modal-title">Institute Profile PDF Preview</h3>
+        </div>
+        <div class="pdf-modal-header-actions">
+          <a id="pdf-modal-open" class="pdf-action-btn" href="../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf" target="_blank" rel="noopener">Open in Tab ↗</a>
+          <a id="pdf-modal-download" class="pdf-action-btn pdf-action-primary" href="../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf" download>Download PDF ↓</a>
+          <button type="button" id="pdf-modal-close" class="pdf-modal-close" aria-label="Close PDF preview">&times;</button>
+        </div>
+      </div>
+      <div class="pdf-modal-toolbar">
+        <div class="pdf-modal-tabs" role="tablist" aria-label="Document editions">
+          <button type="button" class="pdf-tab" data-pdf-edition="summary" role="tab" aria-selected="false">Executive Summary · 2p</button>
+          <button type="button" class="pdf-tab is-active" data-pdf-edition="profile" role="tab" aria-selected="true">Institute Profile · 6p</button>
+          <button type="button" class="pdf-tab" data-pdf-edition="detailed" role="tab" aria-selected="false">Comprehensive Dossier · 8p</button>
+        </div>
+        <div class="pdf-modal-meta" id="pdf-modal-meta">Self-contained · Verified 2026-12-29 · 6 pages · 607 KB</div>
+      </div>
+      <div class="pdf-modal-body">
+        <div class="pdf-frame-wrap" id="pdf-frame-wrap">
+          <div class="pdf-loading" id="pdf-loading">Loading PDF preview...</div>
+          <iframe id="pdf-modal-iframe" class="pdf-modal-iframe" title="KISTS Institutional Profile PDF Preview" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-mobile-fallback" id="pdf-mobile-fallback">
+          <div class="pdf-mobile-badge" id="pdf-mobile-badge">INSTITUTE PROFILE · 6P</div>
+          <h4 id="pdf-mobile-title">과학기술전략연구원(KISTS) 기관소개서 2026</h4>
+          <p id="pdf-mobile-desc">Self-contained offline dossier covering governance, execution standards, 7+2 strategic tracks, 3 benchmark charts, and 9 R&amp;D detection programs.</p>
+          <div class="pdf-mobile-actions">
+            <a id="pdf-mobile-open" class="btn btn-primary" href="../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf" target="_blank" rel="noopener">View Full PDF ↗</a>
+            <a id="pdf-mobile-download" class="btn btn-ghost" href="../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf" download>Download PDF ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <button
     type="button"
