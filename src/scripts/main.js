@@ -384,12 +384,12 @@ document.addEventListener("DOMContentLoaded", () => {
         en: {
           href: "../assets/docs/KISTS_Executive_Summary_2026_EN.pdf",
           filename: "KISTS_Executive_Summary_2026_EN.pdf",
-          size: "375 KB"
+          size: "410 KB"
         },
         ko: {
           href: "../assets/docs/KISTS_Executive_Summary_2026_KO.pdf",
           filename: "KISTS_Executive_Summary_2026_KO.pdf",
-          size: "416 KB"
+          size: "457 KB"
         }
       },
       label: {
@@ -411,12 +411,12 @@ document.addEventListener("DOMContentLoaded", () => {
         en: {
           href: "../assets/docs/KISTS_Institute_Profile_2026_EN.pdf",
           filename: "KISTS_Institute_Profile_2026_EN.pdf",
-          size: "444 KB"
+          size: "485 KB"
         },
         ko: {
           href: "../assets/docs/KISTS_Institute_Profile_2026_KO.pdf",
           filename: "KISTS_Institute_Profile_2026_KO.pdf",
-          size: "490 KB"
+          size: "537 KB"
         }
       },
       label: {
@@ -438,12 +438,12 @@ document.addEventListener("DOMContentLoaded", () => {
         en: {
           href: "../assets/docs/KISTS_Comprehensive_Dossier_2026_EN.pdf",
           filename: "KISTS_Comprehensive_Dossier_2026_EN.pdf",
-          size: "459 KB"
+          size: "505 KB"
         },
         ko: {
           href: "../assets/docs/KISTS_Comprehensive_Dossier_2026_KO.pdf",
           filename: "KISTS_Comprehensive_Dossier_2026_KO.pdf",
-          size: "507 KB"
+          size: "556 KB"
         }
       },
       label: {
@@ -473,6 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ["en", "ko"].forEach((l) => {
             if (m[l]?.href) PDF_EDITIONS[k].files[l].href = m[l].href;
             if (m[l]?.filename) PDF_EDITIONS[k].files[l].filename = m[l].filename;
+            if (m[l]?.size) PDF_EDITIONS[k].files[l].size = m[l].size;
           });
         });
       }

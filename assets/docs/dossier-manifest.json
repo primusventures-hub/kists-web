@@ -18,33 +18,45 @@
       "pages": 5,
       "en": {
         "href": "../assets/docs/KISTS_Executive_Summary_2026_EN.pdf",
-        "filename": "KISTS_Executive_Summary_2026_EN.pdf"
+        "filename": "KISTS_Executive_Summary_2026_EN.pdf",
+        "bytes": 419369,
+        "size": "410 KB"
       },
       "ko": {
         "href": "../assets/docs/KISTS_Executive_Summary_2026_KO.pdf",
-        "filename": "KISTS_Executive_Summary_2026_KO.pdf"
+        "filename": "KISTS_Executive_Summary_2026_KO.pdf",
+        "bytes": 467859,
+        "size": "457 KB"
       }
     },
     "profile": {
       "pages": 8,
       "en": {
         "href": "../assets/docs/KISTS_Institute_Profile_2026_EN.pdf",
-        "filename": "KISTS_Institute_Profile_2026_EN.pdf"
+        "filename": "KISTS_Institute_Profile_2026_EN.pdf",
+        "bytes": 496378,
+        "size": "485 KB"
       },
       "ko": {
         "href": "../assets/docs/KISTS_Institute_Profile_2026_KO.pdf",
-        "filename": "KISTS_Institute_Profile_2026_KO.pdf"
+        "filename": "KISTS_Institute_Profile_2026_KO.pdf",
+        "bytes": 549538,
+        "size": "537 KB"
       }
     },
     "detailed": {
       "pages": 10,
       "en": {
         "href": "../assets/docs/KISTS_Comprehensive_Dossier_2026_EN.pdf",
-        "filename": "KISTS_Comprehensive_Dossier_2026_EN.pdf"
+        "filename": "KISTS_Comprehensive_Dossier_2026_EN.pdf",
+        "bytes": 516834,
+        "size": "505 KB"
       },
       "ko": {
         "href": "../assets/docs/KISTS_Comprehensive_Dossier_2026_KO.pdf",
-        "filename": "KISTS_Comprehensive_Dossier_2026_KO.pdf"
+        "filename": "KISTS_Comprehensive_Dossier_2026_KO.pdf",
+        "bytes": 569343,
+        "size": "556 KB"
       }
     }
   }

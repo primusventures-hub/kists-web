@@ -2198,7 +2198,7 @@ html[lang="fr"] .brand-full {
 .contact-brn { font-size: 0.78rem; color: #64748b; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .footer-address { font-size: 0.82rem; color: #94a3b8; margin-top: 4px; line-height: 1.45; }
 
-/* === Tabbed In-Site PDF Preview Modal (Summary 2p / Profile 6p / Detailed 8p) === */
+/* === Tabbed In-Site PDF Preview Modal (Summary / Profile / Detailed) === */
 .pdf-modal-backdrop { padding: 18px; }
 .pdf-modal-box {
   background: #071626;

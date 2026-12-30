@@ -42,6 +42,7 @@ function verifyManifestPdfs(manifest) {
   const docsDir = path.join(ROOT, "assets/docs");
   const missing = [];
   let checked = 0;
+  let sizesChanged = false;
   for (const [editionKey, langs] of Object.entries(manifest.editions || {})) {
     for (const [lang, meta] of Object.entries(langs || {})) {
       if (!meta?.filename) continue;
@@ -49,6 +50,14 @@ function verifyManifestPdfs(manifest) {
       const pdfPath = path.join(docsDir, meta.filename);
       if (!fs.existsSync(pdfPath)) {
         missing.push(`${editionKey}/${lang}:${meta.filename}`);
+        continue;
+      }
+      const bytes = fs.statSync(pdfPath).size;
+      const sizeStr = `${Math.round(bytes / 1024)} KB`;
+      if (meta.bytes !== bytes || meta.size !== sizeStr) {
+        meta.bytes = bytes;
+        meta.size = sizeStr;
+        sizesChanged = true;
       }
     }
   }
@@ -57,6 +66,7 @@ function verifyManifestPdfs(manifest) {
     process.exit(1);
   }
   console.log(`[OK] Verified ${checked} manifest PDFs exist in assets/docs/.`);
+  return sizesChanged;
 }
 
 function main() {
@@ -69,8 +79,13 @@ function main() {
     : { schemaVersion: "1.0", defaultLang: "en", refreshCadence: "quarterly", maxRefreshMonths: 3, editions: {} };
 
   if (!force && manifest.activeQuarter === quarter) {
-    verifyManifestPdfs(manifest);
-    console.log(`[SKIP] dossier-manifest.json already aligned to ${quarter} (next sync: ${manifest.nextScheduledSync}).`);
+    const sizesChanged = verifyManifestPdfs(manifest);
+    if (sizesChanged) {
+      fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+      console.log("[UPDATED] Synced actual PDF byte sizes into dossier-manifest.json.");
+    } else {
+      console.log(`[SKIP] dossier-manifest.json already aligned to ${quarter} (next sync: ${manifest.nextScheduledSync}).`);
+    }
     return;
   }
 

@@ -46,7 +46,8 @@ const REWRITE_TARGETS = [
   path.join("scripts", "hero-accordion.js"),
   path.join("scripts", "ecosystem-ui.js"),
   path.join("scripts", "domain-page.js"),
-  path.join("scripts", "admin.js")
+  path.join("scripts", "admin.js"),
+  path.join("assets", "docs", "dossier-manifest.json")
 ];
 
 const EXPECTED_BROCHURE = "KISTS_Institute_Profile_2026_EN.pdf";
