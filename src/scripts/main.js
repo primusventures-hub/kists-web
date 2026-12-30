@@ -356,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 6. Tabbed In-Site PDF Preview Modal (EN default + KO, Summary 5p / Profile 8p / Detailed 10p)
+  // 6. Tabbed In-Site PDF Preview Modal (EN default + KO, Summary / Profile / Detailed)
   const pdfModal = document.getElementById("pdf-preview-modal");
   const pdfModalBox = pdfModal?.querySelector(".pdf-modal-box");
   const pdfModalTitle = document.getElementById("pdf-modal-title");
@@ -387,8 +387,8 @@ document.addEventListener("DOMContentLoaded", () => {
           size: "375 KB"
         },
         ko: {
-          href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_요약본_2026.pdf",
-          filename: "과학기술전략연구원(KISTS)_기관소개서_요약본_2026.pdf",
+          href: "../assets/docs/KISTS_Executive_Summary_2026_KO.pdf",
+          filename: "KISTS_Executive_Summary_2026_KO.pdf",
           size: "416 KB"
         }
       },
@@ -414,8 +414,8 @@ document.addEventListener("DOMContentLoaded", () => {
           size: "444 KB"
         },
         ko: {
-          href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
-          filename: "과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
+          href: "../assets/docs/KISTS_Institute_Profile_2026_KO.pdf",
+          filename: "KISTS_Institute_Profile_2026_KO.pdf",
           size: "490 KB"
         }
       },
@@ -441,8 +441,8 @@ document.addEventListener("DOMContentLoaded", () => {
           size: "459 KB"
         },
         ko: {
-          href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_상세본_2026.pdf",
-          filename: "과학기술전략연구원(KISTS)_기관소개서_상세본_2026.pdf",
+          href: "../assets/docs/KISTS_Comprehensive_Dossier_2026_KO.pdf",
+          filename: "KISTS_Comprehensive_Dossier_2026_KO.pdf",
           size: "507 KB"
         }
       },
