@@ -379,86 +379,83 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const PDF_EDITIONS = {
     summary: {
-      pages: 5,
-      badge: "EXECUTIVE SUMMARY · 5P",
+      badge: "EXECUTIVE SUMMARY",
       files: {
         en: {
           href: "../assets/docs/KISTS_Executive_Summary_2026_EN.pdf",
           filename: "KISTS_Executive_Summary_2026_EN.pdf",
-          size: "374 KB"
+          size: "375 KB"
         },
         ko: {
           href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_요약본_2026.pdf",
           filename: "과학기술전략연구원(KISTS)_기관소개서_요약본_2026.pdf",
-          size: "415 KB"
+          size: "416 KB"
         }
       },
       label: {
-        en: "Summary · 5p",
-        ko: "요약본 · 5p"
+        en: "Summary",
+        ko: "요약본"
       },
       title: {
-        en: "KISTS Executive Summary (2026 · 5 pages)",
-        ko: "과학기술전략연구원(KISTS) 기관소개서 요약본 (2026 · 5p)"
+        en: "KISTS Executive Summary (2026)",
+        ko: "과학기술전략연구원(KISTS) 기관소개서 요약본 (2026)"
       },
       desc: {
-        en: "Self-contained 5-page executive brief covering governance, 6 methodologies, 5-stage workflow, 7+2 domains, 2 benchmark charts, and 9 national R&D tracks.",
-        ko: "거버넌스, 6대 연구방법론, 5단계 프로세스, 7+2 전략 영역, 벤치마크 차트 2종 및 국가 R&D 9대 트랙을 5페이지로 담은 요약본입니다."
+        en: "Self-contained executive brief covering governance, 6 methodologies, 5-stage workflow, 7+2 domains, 2 benchmark charts, and 9 national R&D tracks.",
+        ko: "거버넌스, 6대 연구방법론, 5단계 프로세스, 7+2 전략 영역, 벤치마크 차트 2종 및 국가 R&D 9대 트랙을 담은 요약본입니다."
       }
     },
     profile: {
-      pages: 8,
-      badge: "INSTITUTE PROFILE · 8P",
+      badge: "INSTITUTE PROFILE",
       files: {
         en: {
           href: "../assets/docs/KISTS_Institute_Profile_2026_EN.pdf",
           filename: "KISTS_Institute_Profile_2026_EN.pdf",
-          size: "443 KB"
+          size: "444 KB"
         },
         ko: {
           href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
           filename: "과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
-          size: "488 KB"
+          size: "490 KB"
         }
       },
       label: {
-        en: "Profile · 8p",
-        ko: "기본 소개서 · 8p"
+        en: "Profile",
+        ko: "기본 소개서"
       },
       title: {
-        en: "KISTS Institute Profile (2026 · 8 pages)",
-        ko: "과학기술전략연구원(KISTS) 기관소개서 기본본 (2026 · 8p)"
+        en: "KISTS Institute Profile (2026)",
+        ko: "과학기술전략연구원(KISTS) 기관소개서 기본본 (2026)"
       },
       desc: {
-        en: "Standard 8-page institute profile with council governance, 6 methodologies, client deliverable matrix, 3×3 domain grid, 3 charts, 6 insight briefs, and 9 R&D tracks.",
+        en: "Standard institute profile with council governance, 6 methodologies, client deliverable matrix, 3×3 domain grid, 3 charts, 6 insight briefs, and 9 R&D tracks.",
         ko: "연구협의회 거버넌스, 6대 연구방법론, 고객군별 산출물 매트릭스, 3×3 전략 영역, 3종 시각화 차트, 6대 인사이트 및 국가 R&D 9대 트랙을 담은 표준 소개서입니다."
       }
     },
     detailed: {
-      pages: 10,
-      badge: "COMPREHENSIVE DOSSIER · 10P",
+      badge: "COMPREHENSIVE DOSSIER",
       files: {
         en: {
           href: "../assets/docs/KISTS_Comprehensive_Dossier_2026_EN.pdf",
           filename: "KISTS_Comprehensive_Dossier_2026_EN.pdf",
-          size: "457 KB"
+          size: "459 KB"
         },
         ko: {
           href: "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_상세본_2026.pdf",
           filename: "과학기술전략연구원(KISTS)_기관소개서_상세본_2026.pdf",
-          size: "505 KB"
+          size: "507 KB"
         }
       },
       label: {
-        en: "Detailed · 10p",
-        ko: "상세본 · 10p"
+        en: "Detailed",
+        ko: "상세본"
       },
       title: {
-        en: "KISTS Comprehensive Dossier (2026 · 10 pages)",
-        ko: "과학기술전략연구원(KISTS) 기관소개서 상세본 (2026 · 10p)"
+        en: "KISTS Comprehensive Dossier (2026)",
+        ko: "과학기술전략연구원(KISTS) 기관소개서 상세본 (2026)"
       },
       desc: {
-        en: "Full 10-page dossier including quarterly automation rules, 4 councils, deep profiles (01–09), 3 charts, 9 insight briefs, 9 R&D tracks, and 32 partner tracks.",
+        en: "Full dossier including quarterly automation rules, 4 councils, deep profiles (01–09), 3 charts, 9 insight briefs, 9 R&D tracks, and 32 partner tracks.",
         ko: "분기별 자동 현행화 규칙, 4개 본부·위원회, 01–09 심층 프로파일, 3종 차트, 글로벌 9대 인사이트 전문, 국가 R&D 9대 트랙 및 32대 협력 디렉토리를 완비한 상세본입니다."
       }
     }
@@ -473,7 +470,6 @@ document.addEventListener("DOMContentLoaded", () => {
         Object.keys(PDF_EDITIONS).forEach((k) => {
           const m = manifest.editions[k];
           if (!m) return;
-          if (m.pages) PDF_EDITIONS[k].pages = m.pages;
           ["en", "ko"].forEach((l) => {
             if (m[l]?.href) PDF_EDITIONS[k].files[l].href = m[l].href;
             if (m[l]?.filename) PDF_EDITIONS[k].files[l].filename = m[l].filename;
@@ -507,8 +503,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pdfModalEyebrow) pdfModalEyebrow.textContent = `KISTS · ${ed.badge} · ${lang.toUpperCase()}`;
     if (pdfModalMeta) {
       pdfModalMeta.textContent = isKo
-        ? `${dossierQuarter} · 한국어 · ${ed.pages}p · ${file.size} · 분기별 자동 현행화`
-        : `${dossierQuarter} · EN · ${ed.pages}p · ${file.size} · Quarterly Sync`;
+        ? `${dossierQuarter} · 한국어 · ${file.size} · 분기별 자동 현행화`
+        : `${dossierQuarter} · EN · ${file.size} · Quarterly Sync`;
     }
     if (pdfModalOpen) {
       pdfModalOpen.href = file.href;
