@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "defaultLang": "en",
+  "refreshCadence": "quarterly",
+  "maxRefreshMonths": 3,
+  "activeQuarter": "2026-Q4",
+  "activeTheme": {
+    "year": 2026,
+    "season": "winter",
+    "code": "Y01/15",
+    "titleEn": "Physical AI & Sovereign R&D Readiness",
+    "titleKo": "피지컬 AI 및 국가 R&D 실행 준비"
+  },
+  "lastSyncedAt": "2026-12-30",
+  "nextScheduledSync": "2027-01-01",
+  "editions": {
+    "summary": {
+      "pages": 5,
+      "en": {
+        "href": "../assets/docs/KISTS_Executive_Summary_2026_EN.pdf",
+        "filename": "KISTS_Executive_Summary_2026_EN.pdf"
+      },
+      "ko": {
+        "href": "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_요약본_2026.pdf",
+        "filename": "과학기술전략연구원(KISTS)_기관소개서_요약본_2026.pdf"
+      }
+    },
+    "profile": {
+      "pages": 8,
+      "en": {
+        "href": "../assets/docs/KISTS_Institute_Profile_2026_EN.pdf",
+        "filename": "KISTS_Institute_Profile_2026_EN.pdf"
+      },
+      "ko": {
+        "href": "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_2026.pdf",
+        "filename": "과학기술전략연구원(KISTS)_기관소개서_2026.pdf"
+      }
+    },
+    "detailed": {
+      "pages": 10,
+      "en": {
+        "href": "../assets/docs/KISTS_Comprehensive_Dossier_2026_EN.pdf",
+        "filename": "KISTS_Comprehensive_Dossier_2026_EN.pdf"
+      },
+      "ko": {
+        "href": "../assets/docs/과학기술전략연구원(KISTS)_기관소개서_상세본_2026.pdf",
+        "filename": "과학기술전략연구원(KISTS)_기관소개서_상세본_2026.pdf"
+      }
+    }
+  }
+}

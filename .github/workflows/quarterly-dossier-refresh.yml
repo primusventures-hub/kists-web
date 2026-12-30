@@ -1,0 +1,43 @@
+name: Quarterly Theme-Linked Dossier Sync
+
+on:
+  schedule:
+    # Runs once per quarter (Jan 1, Apr 1, Jul 1, Oct 1 UTC — max 3-month cadence)
+    - cron: '0 0 1 1,4,7,10 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-dossier-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync quarterly theme & dossier manifest
+        run: node scripts/quarterly_dossier_sync.mjs
+
+      - name: Rebuild dist bundle
+        run: node scripts/build_dist.mjs
+
+      - name: Verify static & 6-language parity
+        run: node scripts/verify-site.mjs --static-only
+
+      - name: Commit manifest update if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/docs/dossier-manifest.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/docs/dossier-manifest.json
+            git commit -m "chore(dossier): sync quarterly theme metadata (max 3-month cadence)"
+            git push
+          else
+            echo "No quarterly dossier manifest changes needed."
+          fi
