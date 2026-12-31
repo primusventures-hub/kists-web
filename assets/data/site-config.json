@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "updatedAt": "2026-12-19T08:25:13.344Z",
+  "updatedAt": "2026-12-31T23:49:57.866Z",
   "automation": {
     "autoAnnualTheme": true,
     "autoSeasonalTheme": true,
@@ -21,8 +21,6 @@
   },
   "heroOverride": {
     "enabled": false,
-    "eyebrowEn": "",
-    "eyebrowKo": "",
     "titleEn": "",
     "titleKo": "",
     "leadEn": "",
