@@ -14,6 +14,14 @@
   ],
   "uxChangeLogs": [
     {
+      "id": "UX-1798761002090",
+      "timestamp": "2026-12-31T23:50:00.945Z",
+      "actor": "Institute Admin",
+      "mode": "manual",
+      "scope": "site-config",
+      "summary": "Updated 15-year annual/seasonal/monthly routine settings"
+    },
+    {
       "id": "UX-1798760999171",
       "timestamp": "2026-12-31T23:49:57.866Z",
       "actor": "Institute Admin",
