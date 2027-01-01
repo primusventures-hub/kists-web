@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "lastDetectedAt": "2026-12-29T17:50:00+09:00",
+  "lastDetectedAt": "2027-01-01T01:55:39.762Z",
   "mode": "curated+automated",
   "monitoredInstitutes": [
     "McKinsey & Company",
@@ -15,6 +15,60 @@
     "IFR World Robotics"
   ],
   "items": [
+    {
+      "id": "AUTO-MIT-2026-12-1",
+      "source": "MIT Technology Review",
+      "category": "Frontier Tech",
+      "date": "2026-12",
+      "titleEn": "How Copenhagen charts a path forward for clean shipping",
+      "titleKo": "[MIT Technology Review] How Copenhagen charts a path forward for clean shipping",
+      "url": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/"
+    },
+    {
+      "id": "AUTO-MIT-2026-12-2",
+      "source": "MIT Technology Review",
+      "category": "Frontier Tech",
+      "date": "2026-12",
+      "titleEn": "Job titles of the future: Neural implant trainer",
+      "titleKo": "[MIT Technology Review] Job titles of the future: Neural implant trainer",
+      "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/"
+    },
+    {
+      "id": "AUTO-MIT-2026-12-3",
+      "source": "MIT Technology Review",
+      "category": "Frontier Tech",
+      "date": "2026-12",
+      "titleEn": "Here are the climate highs and lows of 2026",
+      "titleKo": "[MIT Technology Review] Here are the climate highs and lows of 2026",
+      "url": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/"
+    },
+    {
+      "id": "AUTO-NAT-2027-01-1",
+      "source": "Nature Research",
+      "category": "Science & Bio",
+      "date": "2027-01",
+      "titleEn": "Nature",
+      "titleKo": "[Nature Research] Nature",
+      "url": "http://feeds.nature.com/nature/rss/current"
+    },
+    {
+      "id": "AUTO-NAT-2027-01-2",
+      "source": "Nature Research",
+      "category": "Science & Bio",
+      "date": "2027-01",
+      "titleEn": "Stabilizing low work function by basic phenoxides for organic photovoltaics",
+      "titleKo": "[Nature Research] Stabilizing low work function by basic phenoxides for organic photovoltaics",
+      "url": "https://www.nature.com/articles/s41586-026-11569-2"
+    },
+    {
+      "id": "AUTO-NAT-2027-01-3",
+      "source": "Nature Research",
+      "category": "Science & Bio",
+      "date": "2027-01",
+      "titleEn": "Defective human somitogenesis in the absence of HOX genes",
+      "titleKo": "[Nature Research] Defective human somitogenesis in the absence of HOX genes",
+      "url": "https://www.nature.com/articles/s41586-026-11564-7"
+    },
     {
       "id": "T-2026-01",
       "source": "McKinsey Tech Trends",
@@ -80,39 +134,6 @@
       "url": "https://ifr.org/worldrobotics/report-2026",
       "titleJa": "世界産業用ロボット導入60.3万台(+11%)・韓国密度1,066台世界1位",
       "titleZh": "全球工业机器人安装60.3万台(+11%)·韩国密度1,066台全球第1"
-    },
-    {
-      "id": "T-2026-07",
-      "source": "Fraunhofer ISI",
-      "category": "Foresight & Policy",
-      "date": "2026-11",
-      "titleEn": "Strategic Foresight & Horizon Scanning Methods for Mission-Oriented Innovation Policy",
-      "titleKo": "임무지향적 혁신정책을 위한 프라운호퍼 ISI 기술예측·호라이즌 스캐닝 방법론",
-      "url": "https://www.isi.fraunhofer.de/en/competence-center/foresight.html",
-      "titleJa": "フラウンホーファーISI：ミッション志向政策の技術予測・ホライズンスキャニング",
-      "titleZh": "弗劳恩霍夫ISI：任务导向政策的技术前瞻与地平线扫描方法论"
-    },
-    {
-      "id": "T-2026-08",
-      "source": "RAND Corporation",
-      "category": "AI & Cyber Risk",
-      "date": "2026-06",
-      "titleEn": "AI Agents Expand Offensive Cyber Access; Independent Evaluation Gates Needed",
-      "titleKo": "RAND: AI 에이전트 사이버 리스크 확산 · 독립 검증 및 보안 거버넌스 필수",
-      "url": "https://www.rand.org/pubs/research_reports/RRA3892-2.html",
-      "titleJa": "RAND：AIエージェントのサイバーリスク拡大・独立評価ゲートが必要",
-      "titleZh": "兰德公司：AI智能体网络风险扩散·需建立独立评估门控"
-    },
-    {
-      "id": "T-2026-09",
-      "source": "NISTEP (Japan)",
-      "category": "S&T Indicators",
-      "date": "2026-09",
-      "titleEn": "Science and Technology Indicators & Delphi Foresight Survey Methodology",
-      "titleKo": "일본 NISTEP 과학기술지표 및 델파이(Delphi) 미래기술예측 조사 체계",
-      "url": "https://www.nistep.go.jp/en/?page_id=56",
-      "titleJa": "日本NISTEP科学技術指標・デルファイ未来技術予測調査体系",
-      "titleZh": "日本NISTEP科技指标与德尔菲未来技术预测体系"
     }
   ]
 }
